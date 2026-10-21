@@ -79,7 +79,7 @@ function PlanBanner() {
             ? `Your free trial ends in ${access.daysLeft} day${access.daysLeft === 1 ? "" : "s"}.`
             : `Free trial: ${access.daysLeft} days left`}
         </span>
-        {urgent && <Link to="/pay" className="shrink-0 font-bold underline">Pay ₹199</Link>}
+        {urgent && <Link to="/pay" className="shrink-0 font-bold underline">Pay ₹299</Link>}
       </div>
     );
   }

@@ -1,6 +1,6 @@
 import qr from "@/assets/upi-qr.jpg.asset.json";
 
-export const PLAN_PRICE = 199;
+export const PLAN_PRICE = 299;
 export const UPI_ID = "9606100664@ybl";
 export const UPI_PAYEE_NAME = "FeeBook";
 export const UPI_QR_URL: string | null = qr.url;

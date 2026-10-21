@@ -13,7 +13,7 @@ import { useServerFn } from "@tanstack/react-start";
 import { emailPaymentScreenshot } from "@/lib/payment-email.functions";
 
 export const Route = createFileRoute("/_authenticated/pay")({
-  head: () => ({ meta: [{ title: "Pay ₹199 — FeeBook" }] }),
+  head: () => ({ meta: [{ title: "Pay ₹299 — FeeBook" }] }),
   component: PayPage,
 });
 
@@ -47,7 +47,7 @@ function PayPage() {
   }
 
   return (
-    <AppShell title="Pay ₹199">
+    <AppShell title="Pay ₹299">
       <div className="space-y-4">
         <Card className="space-y-4 text-center">
           {UPI_QR_URL ? (
@@ -71,7 +71,7 @@ function PayPage() {
           <Button asChild variant="outline" className="w-full sm:hidden"><a href={upiLink}>Open UPI app</a></Button>
         </Card>
         <Card className="space-y-4">
-          <p className="text-sm">Pay ₹199 using any UPI app, then upload the payment screenshot below.</p>
+          <p className="text-sm">Pay ₹299 using any UPI app, then upload the payment screenshot below.</p>
           <div className="space-y-1.5">
             <Label htmlFor="shot">Payment screenshot</Label>
             <Input id="shot" type="file" accept="image/*" onChange={(e) => setFile(e.target.files?.[0] ?? null)} />

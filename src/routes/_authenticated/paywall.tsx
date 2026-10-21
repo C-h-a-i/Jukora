@@ -24,7 +24,7 @@ function Paywall() {
             </Card>
           )}
           <Card className="space-y-4 bg-hero py-8 text-center text-primary-foreground">
-            <h2 className="text-2xl font-bold">Continue for ₹199/month</h2>
+            <h2 className="text-2xl font-bold">Continue for ₹299/month</h2>
             <p className="opacity-90">
               {access.canWrite ? "Your access is active." : "Your data is safe. Renew to keep adding students and payments."}
             </p>
@@ -39,7 +39,7 @@ function Paywall() {
               </div>
             </div>
             <p className="text-sm opacity-90">Recover just one late fee and FeeBook pays for itself for months.</p>
-            <Button asChild variant="accent" size="lg" className="w-full"><Link to="/pay">Pay ₹199 with UPI</Link></Button>
+            <Button asChild variant="accent" size="lg" className="w-full"><Link to="/pay">Pay ₹299 with UPI</Link></Button>
           </Card>
         </div>
       )}

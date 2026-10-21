@@ -84,7 +84,7 @@ function SettingsPage() {
             {sub?.paid_until && <Line label="Paid month ends" value={fmtDate(sub.paid_until)} />}
             {access.mode === "pending" && access.endsAt && <Line label="Verifying until" value={fmtDate(access.endsAt)} />}
             {access.mode !== "pending" && (
-              <Button asChild className="w-full"><Link to="/pay">Renew — ₹199</Link></Button>
+              <Button asChild className="w-full"><Link to="/pay">Renew — ₹299</Link></Button>
             )}
           </Card>
 

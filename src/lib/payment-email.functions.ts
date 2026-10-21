@@ -39,7 +39,7 @@ export const emailPaymentScreenshot = createServerFn({ method: "POST" })
 
     const boundary = `fb_${crypto.randomUUID()}`;
     const body = [
-      `New FeeBook payment of ₹199 submitted.`,
+      `New FeeBook payment of ₹299 submitted.`,
       ``,
       `Name: ${name}`,
       `Email: ${email}`,
