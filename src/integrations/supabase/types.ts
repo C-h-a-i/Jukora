@@ -83,7 +83,6 @@ export type Database = {
           email: string | null
           full_name: string
           id: string
-          upi_id: string | null
           user_type: string | null
         }
         Insert: {
@@ -92,7 +91,6 @@ export type Database = {
           email?: string | null
           full_name?: string
           id: string
-          upi_id?: string | null
           user_type?: string | null
         }
         Update: {
@@ -101,7 +99,6 @@ export type Database = {
           email?: string | null
           full_name?: string
           id?: string
-          upi_id?: string | null
           user_type?: string | null
         }
         Relationships: []
@@ -284,10 +281,6 @@ export type Database = {
     }
     Functions: {
       can_write: { Args: { _uid: string }; Returns: boolean }
-      get_pay_info: {
-        Args: { _tutor: string }
-        Returns: { name: string; upi_id: string }[]
-      }
       has_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]
