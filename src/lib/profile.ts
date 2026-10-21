@@ -68,6 +68,7 @@ export interface TutorProfile {
   show_societies: boolean;
   show_retention: boolean;
   society_id: string | null;
+  og_image_url?: string | null; // link-preview image (set separately, not part of the form)
 }
 
 /** What parents see (from get_public_profile). */
@@ -80,6 +81,17 @@ export interface PublicProfile
   schools: string[];
   societies: string[];
   retention?: Retention | null;
+}
+
+/** "Best for" labels derived from the strengths a tutor picked. */
+export function bestForLevels(strengths: string[]): ("struggling" | "average" | "top" | "young")[] {
+  const has = (...k: string[]) => k.some((x) => strengths.includes(x));
+  const out: ("struggling" | "average" | "top" | "young")[] = [];
+  if (has("turnaround", "basics", "attention")) out.push("struggling");
+  if (has("boards_prep", "homework")) out.push("average");
+  if (has("toppers", "competitive")) out.push("top");
+  if (has("young")) out.push("young");
+  return out;
 }
 
 /** Computed by the database from FeeBook payment records (retention_stats). Nulls = not enough data yet. */

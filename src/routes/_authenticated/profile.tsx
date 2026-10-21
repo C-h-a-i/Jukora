@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useEffect, useMemo, useRef, useState, type ChangeEvent, type ReactNode } from "react";
-import { Camera, Check, Copy, ExternalLink, Loader2, MessageCircle, X } from "lucide-react";
+import { Camera, Check, Copy, Download, ExternalLink, Loader2, MessageCircle, X } from "lucide-react";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 import { AppShell, Card } from "@/components/AppShell";
@@ -13,7 +13,8 @@ import { Textarea } from "@/components/ui/textarea";
 import { Progress } from "@/components/ui/progress";
 import { PlacePicker } from "@/components/PlacePicker";
 import { useAppData } from "@/lib/app-data";
-import { cleanPhone, isValidPhone } from "@/lib/format";
+import { cleanPhone, isValidPhone, rupees } from "@/lib/format";
+import { downloadBlob, renderOgImage, renderPoster, type PosterInput } from "@/lib/poster";
 import { useT } from "@/lib/i18n";
 import {
   BATCH_OPTIONS,
@@ -31,6 +32,7 @@ import {
   profileCompleteness,
   suggestSlug,
   academicYear,
+  feeRange,
   type Retention,
   photoPathFromUrl,
   type TutorProfile,
@@ -151,7 +153,9 @@ function ProfilePage() {
     if (name.trim() !== (data.profile?.full_name ?? "")) {
       await supabase.from("profiles").update({ full_name: name.trim() }).eq("id", data.userId);
     }
-    const row = { ...p, user_id: data.userId, published: wantPublished, updated_at: new Date().toISOString() };
+    // og_image_url is managed by refreshOgImage(), never sent from the form (avoids overwriting a newer one).
+    const { og_image_url: _og, ...form } = p;
+    const row = { ...form, user_id: data.userId, published: wantPublished, updated_at: new Date().toISOString() };
     const { error } = await supabase.from("tutor_profiles").upsert(row, { onConflict: "user_id" });
     setSaving(false);
     if (error) {
@@ -160,8 +164,9 @@ function ProfilePage() {
     }
     // The saved photo changed: delete the old file so replaced photos don't linger.
     if (q.data?.photo_url && q.data.photo_url !== row.photo_url) removePhotoFile(q.data.photo_url);
-    setP(row);
-    qc.setQueryData(PROFILE_KEY, row);
+    setP({ ...row, og_image_url: q.data?.og_image_url ?? null });
+    qc.setQueryData(PROFILE_KEY, { ...row, og_image_url: q.data?.og_image_url ?? null });
+    if (wantPublished) void refreshOgImage(row);
     qc.invalidateQueries({ queryKey: ["app"] });
     if (publish === true) toast.success(pf.published);
     else if (publish === false) toast(pf.unpublished);
@@ -174,6 +179,62 @@ function ProfilePage() {
     const path = photoPathFromUrl(url, SUPA);
     if (path) void supabase.storage.from("profile-photos").remove([path]);
   };
+
+  // What goes on the link preview and posters.
+  function posterInput(x: TutorProfile): PosterInput {
+    const fee = feeRange(x.fee_from, x.fee_to, rupees, pf.from);
+    const stay = x.show_retention ? ret.data?.avg_stay_months : null;
+    return {
+      name: name.trim() || "Tutor",
+      headline: x.headline,
+      subjects: x.subjects.slice(0, 4).join(" · "),
+      classes: x.classes.map((c) => pf.classLabels[c] ?? c).join(", "),
+      area: x.area,
+      fee: fee ? `${fee} ${pf.perMonth}` : null,
+      badge: stay != null ? t.results.stays(stay) : null,
+      url: `https://getfeebook.in/t/${x.slug}`,
+      photoUrl: x.photo_url,
+      scanLine: pf.posterScan,
+    };
+  }
+
+  // Redraw the WhatsApp link-preview image after saving a live page. Best effort: if it fails,
+  // the page falls back to the photo or the default FeeBook image.
+  async function refreshOgImage(x: TutorProfile) {
+    const key = data?.profile?.photo_key;
+    if (!key || !x.slug || !data) return;
+    try {
+      const blob = await renderOgImage(posterInput(x));
+      const path = `${key}/og-${Date.now()}.png`;
+      const up = await supabase.storage.from("profile-photos").upload(path, blob, { contentType: "image/png" });
+      if (up.error) return;
+      const url = supabase.storage.from("profile-photos").getPublicUrl(path).data.publicUrl;
+      const { error } = await supabase.from("tutor_profiles").update({ og_image_url: url }).eq("user_id", data.userId);
+      if (error) {
+        void supabase.storage.from("profile-photos").remove([path]);
+        return;
+      }
+      const old = qc.getQueryData<TutorProfile | null>(PROFILE_KEY)?.og_image_url;
+      if (old && old !== url) removePhotoFile(old);
+      qc.setQueryData<TutorProfile | null>(PROFILE_KEY, (d) => (d ? { ...d, og_image_url: url } : d));
+    } catch {
+      // ignore
+    }
+  }
+
+  const [posterBusy, setPosterBusy] = useState<null | "a4" | "square">(null);
+  async function downloadPoster(format: "a4" | "square") {
+    if (!p.slug) return;
+    setPosterBusy(format);
+    try {
+      const blob = await renderPoster(posterInput(p), format);
+      downloadBlob(blob, `feebook-${p.slug}-${format}.png`);
+    } catch {
+      toast.error(pf.posterFailed);
+    } finally {
+      setPosterBusy(null);
+    }
+  }
 
   async function uploadPhoto(e: ChangeEvent<HTMLInputElement>) {
     const f = e.target.files?.[0];
@@ -259,6 +320,20 @@ function ProfilePage() {
               </div>
             )}
           </Card>
+
+          {isLive && p.slug && (
+            <Card className="space-y-3">
+              <p className="font-bold">{pf.posterTitle}</p>
+              <p className="text-sm text-muted-foreground">{pf.posterHelp}</p>
+              <div className="grid grid-cols-2 gap-2">
+                {(["a4", "square"] as const).map((f) => (
+                  <Button key={f} variant="outline" className="h-11" disabled={!!posterBusy} onClick={() => downloadPoster(f)}>
+                    {posterBusy === f ? <Loader2 className="animate-spin" /> : <Download />} {f === "a4" ? pf.posterA4 : pf.posterSquare}
+                  </Button>
+                ))}
+              </div>
+            </Card>
+          )}
 
           {/* Link */}
           <Section title={pf.linkTitle}>

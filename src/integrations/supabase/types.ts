@@ -466,6 +466,7 @@ export type Database = {
           languages: string[]
           modes: string[]
           photo_url: string | null
+          og_image_url: string | null
           published: boolean
           qualifications: string
           show_retention: boolean
@@ -499,6 +500,7 @@ export type Database = {
           languages?: string[]
           modes?: string[]
           photo_url?: string | null
+          og_image_url?: string | null
           published?: boolean
           qualifications?: string
           show_retention?: boolean
@@ -532,6 +534,7 @@ export type Database = {
           languages?: string[]
           modes?: string[]
           photo_url?: string | null
+          og_image_url?: string | null
           published?: boolean
           qualifications?: string
           show_retention?: boolean

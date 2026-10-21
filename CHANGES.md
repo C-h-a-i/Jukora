@@ -180,6 +180,42 @@ Migration: `0017_demand_leads.sql`.
 
 ---
 
+## Phase 4: The tutor's public page, redesigned
+
+`/t/<slug>` is now laid out the way a parent decides:
+
+1. **Hero**: photo, name, headline, subjects, area, experience, fees, and the WhatsApp button.
+2. **Verified stats strip**: average stay, how many came back this year, and students on
+   FeeBook (only at 3+), all computed from fee records.
+3. **Best for**: plain-language fit ("Children who are finding it hard") worked out from the
+   strengths the tutor picked, then the strengths themselves.
+4. **Fees**, **Classes and timings**, **Trusted locally** (schools/societies), **Results**,
+   **About**.
+5. **Reviews from parents**: an honest empty state for now (filled by Phase 7).
+6. A **sticky "Enquire on WhatsApp"** button on phones.
+
+**Every section says where it comes from**: "Said by the tutor", "Verified from FeeBook
+records" (green), or "Verified by parents" (reviews). Parents can see at a glance what's a
+claim and what's proven.
+
+The schools/societies list now uses the proper names from the shared list when a student is
+linked to it, and never shows placeholder places.
+
+**Link previews.** When a published page is saved, the tutor's browser draws a 1200×630
+preview card (name, subjects, classes, area, fees, a verified stat) and stores it in their
+photo folder. `getfeebook.in/t/<slug>/og.png` serves it from our own domain. If there isn't one,
+it falls back to `/og-default.png`. Drawing in the browser means Kannada and Hindi names render
+correctly, and the server only streams a file, which works on Cloudflare with no extra
+libraries.
+
+**Posters.** The profile editor has "Posters and QR code": an **A4 poster** to print (door,
+society notice board) and a **square image** for WhatsApp status. Both have a large QR code to
+the page, made with the existing `qrcode` package, in the tutor's chosen language.
+
+Migration: `0018_profile_page.sql`.
+
+---
+
 ## Notes on migration history (not rewritten)
 
 These are documented rather than "fixed", because rewriting already-applied history would
@@ -236,6 +272,9 @@ break Lovable's sync.
 - **Parent requests show the parent's number to matching tutors.** The spec asks for a wa.me
   handoff, which needs a number. It's limited to tutors whose subjects and classes match, with an
   active plan, and the parent agrees to exactly this on the form.
+- **The preview image is drawn in the tutor's browser, not on the server.** Server image
+  libraries need large WebAssembly files that may not run on Cloudflare's free tier, and they
+  render Kannada/Hindi poorly. The server route just serves the stored file, with a fallback.
 - **The results page itself is `noindex`.** `/find?...` has endless combinations; the clean
   `/tutors/...` pages are the ones meant for Google.
 

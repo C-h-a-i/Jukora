@@ -1,28 +1,30 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
-import { SITE_URL } from "@/lib/config";
 import {
+  BadgeCheck,
   BookOpen,
-  Clock,
+  CalendarClock,
   Copy,
   GraduationCap,
   IndianRupee,
   Languages,
   MapPin,
   MessageCircle,
-  School,
-  Sparkles,
+  MessageSquareQuote,
   ShieldCheck,
+  Sparkles,
+  Target,
   Trophy,
-  Users,
+  UserRound,
 } from "lucide-react";
 import type { ReactNode } from "react";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
-import { rupees } from "@/lib/format";
-import { DICT, useT } from "@/lib/i18n";
-import { academicYear, feeRange, type PublicProfile } from "@/lib/profile";
+import { SITE_URL } from "@/lib/config";
+import { rupees, waLink } from "@/lib/format";
+import { DICT, useT, type Dict } from "@/lib/i18n";
+import { academicYear, bestForLevels, feeRange, type PublicProfile } from "@/lib/profile";
 
 // Public tutor page: getfeebook.in/t/<slug>. Loaded on the server so link previews in WhatsApp show the tutor.
 export const Route = createFileRoute("/t/$slug")({
@@ -32,7 +34,7 @@ export const Route = createFileRoute("/t/$slug")({
     if (!/^[a-z0-9-]{3,40}$/.test(slug)) throw notFound();
     const { data, error } = await supabase.rpc("get_public_profile", { _slug: slug });
     if (error) throw error;
-    const profile = (data as unknown as PublicProfile | null) ?? null;
+    const profile = (data as unknown as (PublicProfile & { og_image_url?: string | null }) | null) ?? null;
     if (!profile) throw notFound();
     return { profile };
   },
@@ -44,6 +46,17 @@ export const Route = createFileRoute("/t/$slug")({
     const canonical = `${SITE_URL}/t/${p.slug}`;
     const title = en.metaTitle(p.name, p.subjects.slice(0, 3).join(", "));
     const desc = p.headline || en.metaDesc(p.area, p.classes.map((c) => en.classLabels[c] ?? c).join(", "));
+    // Link preview: the tutor's generated card, else their photo, else the FeeBook default.
+    const image = p.og_image_url
+      ? [
+          { property: "og:image", content: `${canonical}/og.png` },
+          { property: "og:image:width", content: "1200" },
+          { property: "og:image:height", content: "630" },
+          { name: "twitter:card", content: "summary_large_image" },
+        ]
+      : p.photo_url
+        ? [{ property: "og:image", content: p.photo_url }, { name: "twitter:card", content: "summary" }]
+        : [{ property: "og:image", content: `${SITE_URL}/og-default.png` }, { name: "twitter:card", content: "summary_large_image" }];
     return {
       meta: [
         { title },
@@ -51,15 +64,30 @@ export const Route = createFileRoute("/t/$slug")({
         { property: "og:type", content: "profile" },
         { property: "og:title", content: title },
         { property: "og:description", content: desc },
-        ...(p.photo_url ? [{ property: "og:image", content: p.photo_url }] : []),
         { property: "og:url", content: canonical },
-        { name: "twitter:card", content: "summary" },
+        ...image,
       ],
       links: [{ rel: "canonical", href: canonical }],
     };
   },
   component: TutorPage,
 });
+
+type Src = "self" | "records" | "parents";
+
+/** Where a piece of information comes from. Shown on every section so parents know what to trust. */
+function Source({ kind, t }: { kind: Src; t: Dict }) {
+  const label = kind === "self" ? t.pf.srcSelf : kind === "records" ? t.pf.srcRecords : t.pf.srcParents;
+  return kind === "self" ? (
+    <span className="inline-flex items-center gap-1 text-xs font-medium text-muted-foreground">
+      <UserRound className="size-3.5" aria-hidden /> {label}
+    </span>
+  ) : (
+    <span className="inline-flex items-center gap-1 rounded-full bg-success-soft px-2 py-0.5 text-xs font-semibold text-success">
+      <ShieldCheck className="size-3.5" aria-hidden /> {label}
+    </span>
+  );
+}
 
 function TutorPage() {
   const { profile: p } = Route.useLoaderData();
@@ -68,51 +96,55 @@ function TutorPage() {
 
   const fee = feeRange(p.fee_from, p.fee_to, rupees, pf.from);
   const classes = p.classes.map((c) => pf.classLabels[c] ?? c);
-  const waText = pf.enquiryMsg(p.name, p.subjects[0] ?? "");
-  const waHref = p.enquiry_phone ? `https://wa.me/91${p.enquiry_phone}?text=${encodeURIComponent(waText)}` : null;
+  const waHref = p.enquiry_phone ? waLink(p.enquiry_phone, pf.enquiryMsg(p.name, p.subjects[0] ?? "")) : null;
   const url = `${SITE_URL}/t/${p.slug}`;
   const since = new Date(p.member_since).toLocaleDateString(locale, { month: "long", year: "numeric" });
+  const bestFor = bestForLevels(p.strengths);
+  const localFamilies = p.schools.length + p.societies.length;
+
+  // Verified stats strip: only numbers FeeBook computes from fee records.
+  const stats: { value: string; label: string }[] = [];
+  if (p.retention?.avg_stay_months != null) stats.push({ value: String(p.retention.avg_stay_months), label: pf.statsStay });
+  if (p.retention?.reenrol_pct != null) stats.push({ value: `${p.retention.reenrol_pct}%`, label: pf.statsBack });
+  if (p.active_students >= 3) stats.push({ value: String(p.active_students), label: pf.statsStudents });
 
   return (
     <Shell>
-      {/* Header card */}
-      <div className="overflow-hidden rounded-3xl border bg-card shadow-soft">
+      {/* Hero */}
+      <section className="overflow-hidden rounded-3xl border bg-card shadow-soft" aria-labelledby="tutor-name">
         <div className="h-20 bg-hero" />
         <div className="-mt-12 space-y-3 px-5 pb-5">
           <div className="size-24 overflow-hidden rounded-full border-4 border-card bg-secondary">
             {p.photo_url ? (
-              <img src={p.photo_url} alt={p.name} className="size-full object-cover" />
+              <img src={p.photo_url} alt={p.name} width={96} height={96} className="size-full object-cover" />
             ) : (
-              <div className="flex size-full items-center justify-center font-display text-3xl font-bold text-primary">
+              <div className="flex size-full items-center justify-center font-display text-3xl font-bold text-primary" aria-hidden>
                 {p.name.slice(0, 1).toUpperCase()}
               </div>
             )}
           </div>
           <div>
-            <h1 className="text-2xl font-extrabold leading-tight">{p.name}</h1>
+            <h1 id="tutor-name" className="text-2xl font-extrabold leading-tight">
+              {p.name}
+            </h1>
             {p.headline && <p className="mt-1 text-muted-foreground">{p.headline}</p>}
           </div>
-          <div className="flex flex-wrap gap-2 text-sm">
+          <ul className="flex flex-wrap gap-2 text-sm">
             {p.subjects.slice(0, 6).map((s) => (
-              <span key={s} className="rounded-full bg-primary-soft px-3 py-1 font-semibold text-primary">
+              <li key={s} className="rounded-full bg-primary-soft px-3 py-1 font-semibold text-primary">
                 {s}
-              </span>
+              </li>
             ))}
-          </div>
+          </ul>
           <div className="flex flex-wrap gap-x-4 gap-y-1 text-sm text-muted-foreground">
             {p.area && (
               <span className="inline-flex items-center gap-1">
-                <MapPin className="size-4" /> {[p.area, p.city].filter(Boolean).join(", ")}
+                <MapPin className="size-4" aria-hidden /> {[p.area, p.city].filter(Boolean).join(", ")}
               </span>
             )}
             {p.experience_years !== null && (
               <span className="inline-flex items-center gap-1">
-                <GraduationCap className="size-4" /> {pf.yearsTeaching(p.experience_years)}
-              </span>
-            )}
-            {p.active_students >= 3 && (
-              <span className="inline-flex items-center gap-1">
-                <Users className="size-4" /> {pf.studentsCount(p.active_students)}
+                <GraduationCap className="size-4" aria-hidden /> {pf.yearsTeaching(p.experience_years)}
               </span>
             )}
           </div>
@@ -121,97 +153,78 @@ function TutorPage() {
               {fee} <span className="text-base font-medium text-muted-foreground">{pf.perMonth}</span>
             </p>
           )}
+          <Source kind="self" t={t} />
           {waHref && (
-            <Button asChild variant="whatsapp" size="lg" className="w-full">
-              <a href={waHref} target="_blank" rel="noreferrer">
-                <MessageCircle /> {pf.enquire}
+            <Button asChild variant="whatsapp" size="lg" className="hidden w-full sm:flex">
+              <a href={waHref} target="_blank" rel="noopener noreferrer">
+                <MessageCircle aria-hidden /> {pf.enquire}
               </a>
             </Button>
           )}
         </div>
-      </div>
+      </section>
 
-      {/* Retention: from FeeBook fee records, can't be typed in */}
-      {(p.retention?.avg_stay_months != null || p.retention?.reenrol_pct != null) && (
-        <section className="space-y-3 rounded-3xl border-2 border-success/40 bg-success-soft p-5">
-          <div className="grid gap-3 sm:grid-cols-2">
-            {p.retention?.avg_stay_months != null && (
-              <div>
-                <p className="font-display text-3xl font-extrabold text-success">
-                  {p.retention.avg_stay_months}{" "}
-                  <span className="text-lg font-bold">{pf.retention.months(p.retention.avg_stay_months)}</span>
-                </p>
-                <p className="font-semibold">{pf.retention.avgStayLabel}</p>
+      {/* Verified stats strip */}
+      {stats.length > 0 && (
+        <section className="space-y-3 rounded-3xl border-2 border-success/40 bg-success-soft p-5" aria-label={pf.srcRecords}>
+          <dl className={`grid gap-3 ${stats.length === 1 ? "" : stats.length === 2 ? "grid-cols-2" : "grid-cols-3"}`}>
+            {stats.map((s) => (
+              <div key={s.label}>
+                <dt className="sr-only">{s.label}</dt>
+                <dd>
+                  <span className="block font-display text-3xl font-extrabold text-success">{s.value}</span>
+                  <span className="block text-sm font-semibold leading-tight">{s.label}</span>
+                </dd>
               </div>
+            ))}
+          </dl>
+          <p className="flex flex-wrap items-center gap-x-1.5 text-sm text-muted-foreground">
+            <Source kind="records" t={t} />
+            {p.retention?.reenrol_pct != null && <span>· {pf.retention.reenrolLabel(academicYear(p.retention.reenrol_year))}</span>}
+            {p.retention?.tracked_since && (
+              <span>
+                · {pf.retention.trackedSince(new Date(p.retention.tracked_since).toLocaleDateString(locale, { month: "long", year: "numeric" }))}
+              </span>
             )}
-            {p.retention?.reenrol_pct != null && (
-              <div>
-                <p className="font-display text-3xl font-extrabold text-success">{p.retention.reenrol_pct}%</p>
-                <p className="font-semibold">{pf.retention.reenrolLabel(academicYear(p.retention.reenrol_year))}</p>
-              </div>
-            )}
-          </div>
-          <p className="inline-flex items-center gap-1.5 text-sm text-muted-foreground">
-            <ShieldCheck className="size-4 text-success" /> {pf.retention.verified}
-            {p.retention?.tracked_since &&
-              ` · ${pf.retention.trackedSince(new Date(p.retention.tracked_since).toLocaleDateString(locale, { month: "long", year: "numeric" }))}`}
           </p>
         </section>
       )}
 
-      {/* What they're best at: the differentiator */}
-      {p.strengths.length > 0 && (
-        <Block icon={<Sparkles className="size-5 text-primary" />} title={pf.bestAt}>
-          <div className="grid gap-2">
-            {p.strengths.map((k) => {
-              const [title, desc] = pf.strengthLabels[k] ?? [k, ""];
-              return (
-                <div key={k} className="rounded-xl border-2 border-primary/30 bg-primary-soft p-3">
-                  <p className="font-semibold">{title}</p>
-                  <p className="text-sm text-muted-foreground">{desc}</p>
-                </div>
-              );
-            })}
-          </div>
+      {/* Best for */}
+      {(bestFor.length > 0 || p.strengths.length > 0) && (
+        <Block icon={<Target className="size-5 text-primary" />} title={pf.bestFor} source={<Source kind="self" t={t} />}>
+          {bestFor.length > 0 && (
+            <ul className="flex flex-wrap gap-2">
+              {bestFor.map((b) => (
+                <li key={b} className="rounded-full border-2 border-primary/30 bg-primary-soft px-3 py-1 text-sm font-semibold">
+                  {pf.bestForLabels[b]}
+                </li>
+              ))}
+            </ul>
+          )}
+          {p.strengths.length > 0 && (
+            <div className="grid gap-2">
+              {p.strengths.map((k) => {
+                const [title, desc] = pf.strengthLabels[k] ?? [k, ""];
+                return (
+                  <div key={k} className="flex gap-3 rounded-xl border p-3">
+                    <Sparkles className="mt-0.5 size-4 shrink-0 text-primary" aria-hidden />
+                    <div>
+                      <p className="font-semibold">{title}</p>
+                      <p className="text-sm text-muted-foreground">{desc}</p>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          )}
           {p.strengths_note && <p className="whitespace-pre-line">{p.strengths_note}</p>}
         </Block>
       )}
 
-      {p.bio && (
-        <Block icon={<BookOpen className="size-5 text-primary" />} title={pf.about}>
-          <p className="whitespace-pre-line">{p.bio}</p>
-          {p.qualifications && <p className="text-sm text-muted-foreground">{p.qualifications}</p>}
-        </Block>
-      )}
-
-      <Block icon={<School className="size-5 text-primary" />} title={pf.teaches}>
-        <Facts
-          rows={[
-            [pf.subjects, p.subjects.join(", ")],
-            [pf.classes, classes.join(", ")],
-            [pf.boards, p.boards.map((b) => pf.boardLabels[b] ?? b).join(", ")],
-          ]}
-        />
-      </Block>
-
-      <Block icon={<Clock className="size-5 text-primary" />} title={pf.howWhere}>
-        <Facts
-          rows={[
-            [pf.modes, p.modes.map((m) => pf.modeLabels[m] ?? m).join(", ")],
-            [pf.batch, p.batch_size ? (pf.batchLabels[p.batch_size] ?? "") : ""],
-            [pf.timings, p.timings],
-            [pf.area, [p.area, p.society].filter(Boolean).join(" · ")],
-          ]}
-        />
-        {p.languages.length > 0 && (
-          <p className="inline-flex items-center gap-2 text-sm text-muted-foreground">
-            <Languages className="size-4" /> {p.languages.map((l) => pf.langLabels[l] ?? l).join(", ")}
-          </p>
-        )}
-      </Block>
-
+      {/* Fees */}
       {(fee || p.fee_note) && (
-        <Block icon={<IndianRupee className="size-5 text-primary" />} title={pf.fees}>
+        <Block icon={<IndianRupee className="size-5 text-primary" />} title={pf.fees} source={<Source kind="self" t={t} />}>
           {fee && (
             <p className="font-semibold">
               {fee} {pf.perMonth}
@@ -221,34 +234,72 @@ function TutorPage() {
         </Block>
       )}
 
-      {p.achievements && (
-        <Block icon={<Trophy className="size-5 text-primary" />} title={pf.secResults}>
-          <p className="whitespace-pre-line">{p.achievements}</p>
-        </Block>
-      )}
+      {/* Schedule */}
+      <Block icon={<CalendarClock className="size-5 text-primary" />} title={pf.schedule} source={<Source kind="self" t={t} />}>
+        <Facts
+          rows={[
+            [pf.subjects, p.subjects.join(", ")],
+            [pf.classes, classes.join(", ")],
+            [pf.boards, p.boards.map((b) => pf.boardLabels[b] ?? b).join(", ")],
+            [pf.modes, p.modes.map((m) => pf.modeLabels[m] ?? m).join(", ")],
+            [pf.batch, p.batch_size ? (pf.batchLabels[p.batch_size] ?? "") : ""],
+            [pf.timings, p.timings],
+            [pf.area, [p.area, p.society].filter(Boolean).join(" · ")],
+          ]}
+        />
+        {p.languages.length > 0 && (
+          <p className="inline-flex items-center gap-2 text-sm text-muted-foreground">
+            <Languages className="size-4" aria-hidden /> {p.languages.map((l) => pf.langLabels[l] ?? l).join(", ")}
+          </p>
+        )}
+      </Block>
 
-      {(p.schools.length > 0 || p.societies.length > 0) && (
-        <Block icon={<MapPin className="size-5 text-primary" />} title={pf.trustedLocally}>
+      {/* Schools and societies: counted from FeeBook student records (2+ consenting students each) */}
+      {localFamilies > 0 && (
+        <Block icon={<MapPin className="size-5 text-primary" />} title={pf.trustedLocally} source={<Source kind="records" t={t} />}>
           {p.schools.length > 0 && <TagList label={pf.fromSchools} items={p.schools} />}
           {p.societies.length > 0 && <TagList label={pf.fromSocieties} items={p.societies} />}
         </Block>
       )}
+
+      {/* Results */}
+      {p.achievements && (
+        <Block icon={<Trophy className="size-5 text-primary" />} title={pf.secResults} source={<Source kind="self" t={t} />}>
+          <p className="whitespace-pre-line">{p.achievements}</p>
+        </Block>
+      )}
+
+      {p.bio && (
+        <Block icon={<BookOpen className="size-5 text-primary" />} title={pf.about} source={<Source kind="self" t={t} />}>
+          <p className="whitespace-pre-line">{p.bio}</p>
+          {p.qualifications && <p className="text-sm text-muted-foreground">{p.qualifications}</p>}
+        </Block>
+      )}
+
+      {/* Reviews (verified by parents; filled in by invited parents of paying students) */}
+      <Block icon={<MessageSquareQuote className="size-5 text-primary" />} title={pf.reviewsTitle} source={<Source kind="parents" t={t} />}>
+        <p className="flex items-start gap-2 text-sm text-muted-foreground">
+          <BadgeCheck className="mt-0.5 size-4 shrink-0" aria-hidden />
+          {pf.reviewsEmpty}
+        </p>
+      </Block>
 
       <div className="space-y-3 rounded-3xl border bg-card p-5">
         <p className="font-semibold">{pf.sharePage}</p>
         <div className="grid gap-2 min-[400px]:grid-cols-2">
           <Button
             variant="outline"
+            className="h-11"
             onClick={() => {
               navigator.clipboard?.writeText(url);
               toast.success(pf.linkCopied);
             }}
           >
-            <Copy /> {pf.copyLink}
+            <Copy aria-hidden /> {pf.copyLink}
           </Button>
-          <Button asChild variant="whatsapp">
-            <a href={`https://wa.me/?text=${encodeURIComponent(`${p.name}: ${url}`)}`} target="_blank" rel="noreferrer">
-              <MessageCircle /> {pf.shareWa}
+          <Button asChild variant="whatsapp" className="h-11">
+            <a href={`https://wa.me/?text=${encodeURIComponent(`${p.name}: ${url}`)}`} target="_blank" rel="noopener noreferrer">
+              <MessageCircle aria-hidden /> {pf.shareWa}
             </a>
           </Button>
         </div>
@@ -258,11 +309,12 @@ function TutorPage() {
         {pf.tutorProvided} · FeeBook · {since}
       </p>
 
+      {/* Sticky enquire (mobile) */}
       {waHref && (
-        <div className="fixed inset-x-0 bottom-0 z-20 border-t bg-background/95 p-3 backdrop-blur sm:hidden">
+        <div className="fixed inset-x-0 bottom-0 z-20 border-t bg-background/95 p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] backdrop-blur sm:hidden">
           <Button asChild variant="whatsapp" size="lg" className="w-full">
-            <a href={waHref} target="_blank" rel="noreferrer">
-              <MessageCircle /> {pf.enquire}
+            <a href={waHref} target="_blank" rel="noopener noreferrer">
+              <MessageCircle aria-hidden /> {pf.enquire}
             </a>
           </Button>
         </div>
@@ -278,6 +330,9 @@ function NotFoundPage() {
       <div className="rounded-3xl border bg-card p-8 text-center">
         <p className="font-display text-xl font-bold">{t.pf.notFoundTitle}</p>
         <p className="mt-2 text-muted-foreground">{t.pf.notFoundBody}</p>
+        <Link to="/" className="mt-4 inline-flex min-h-11 items-center font-semibold text-primary underline">
+          {t.find.heroTitle}
+        </Link>
       </div>
     </Shell>
   );
@@ -295,7 +350,7 @@ function Shell({ children }: { children: ReactNode }) {
       </header>
       <main className="mx-auto max-w-xl space-y-4 px-4 pb-28">
         {children}
-        <Link to="/for-tutors" className="block text-center text-sm font-semibold text-primary underline">
+        <Link to="/for-tutors" className="block min-h-11 text-center text-sm font-semibold text-primary underline">
           {t.pf.tutorCta}
         </Link>
       </main>
@@ -303,13 +358,16 @@ function Shell({ children }: { children: ReactNode }) {
   );
 }
 
-function Block({ icon, title, children }: { icon: ReactNode; title: string; children: ReactNode }) {
+function Block({ icon, title, source, children }: { icon: ReactNode; title: string; source?: ReactNode; children: ReactNode }) {
   return (
     <section className="space-y-3 rounded-3xl border bg-card p-5">
-      <h2 className="flex items-center gap-2 text-lg font-bold">
-        {icon}
-        {title}
-      </h2>
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <h2 className="flex items-center gap-2 text-lg font-bold">
+          {icon}
+          {title}
+        </h2>
+        {source}
+      </div>
       {children}
     </section>
   );
@@ -334,13 +392,13 @@ function TagList({ label, items }: { label: string; items: string[] }) {
   return (
     <div className="space-y-2">
       <p className="text-sm text-muted-foreground">{label}</p>
-      <div className="flex flex-wrap gap-2">
+      <ul className="flex flex-wrap gap-2">
         {items.map((s) => (
-          <span key={s} className="rounded-full border bg-background px-3 py-1 text-sm font-medium">
+          <li key={s} className="rounded-full border bg-background px-3 py-1 text-sm font-medium">
             {s}
-          </span>
+          </li>
         ))}
-      </div>
+      </ul>
     </div>
   );
 }

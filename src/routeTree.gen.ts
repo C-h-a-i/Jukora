@@ -30,6 +30,7 @@ import { Route as PTutorIdRouteImport } from './routes/p.$tutorId'
 import { Route as TSlugRouteImport } from './routes/t.$slug'
 import { Route as AuthenticatedStudentsIndexRouteImport } from './routes/_authenticated/students.index'
 import { Route as AuthenticatedStudentsIdRouteImport } from './routes/_authenticated/students.$id'
+import { Route as TSlugOgDotpngRouteImport } from './routes/t.$slug.og[.]png'
 import { Route as TutorsKindPlaceClsSubjectRouteImport } from './routes/tutors.$kind.$place.$cls.$subject'
 
 const IndexRoute = IndexRouteImport.update({
@@ -137,6 +138,11 @@ const AuthenticatedStudentsIdRoute = AuthenticatedStudentsIdRouteImport.update({
   path: '/students/$id',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const TSlugOgDotpngRoute = TSlugOgDotpngRouteImport.update({
+  id: '/og.png',
+  path: '/og.png',
+  getParentRoute: () => TSlugRoute,
+} as any)
 const TutorsKindPlaceClsSubjectRoute =
   TutorsKindPlaceClsSubjectRouteImport.update({
     id: '/tutors/$kind/$place/$cls/$subject',
@@ -162,8 +168,9 @@ export interface FileRoutesByFullPath {
   '/settings': typeof AuthenticatedSettingsRoute
   '/summary': typeof AuthenticatedSummaryRoute
   '/p/$tutorId': typeof PTutorIdRoute
-  '/t/$slug': typeof TSlugRoute
+  '/t/$slug': typeof TSlugRouteWithChildren
   '/students/$id': typeof AuthenticatedStudentsIdRoute
+  '/t/$slug/og.png': typeof TSlugOgDotpngRoute
   '/students/': typeof AuthenticatedStudentsIndexRoute
   '/tutors/$kind/$place/$cls/$subject': typeof TutorsKindPlaceClsSubjectRoute
 }
@@ -185,8 +192,9 @@ export interface FileRoutesByTo {
   '/settings': typeof AuthenticatedSettingsRoute
   '/summary': typeof AuthenticatedSummaryRoute
   '/p/$tutorId': typeof PTutorIdRoute
-  '/t/$slug': typeof TSlugRoute
+  '/t/$slug': typeof TSlugRouteWithChildren
   '/students/$id': typeof AuthenticatedStudentsIdRoute
+  '/t/$slug/og.png': typeof TSlugOgDotpngRoute
   '/students': typeof AuthenticatedStudentsIndexRoute
   '/tutors/$kind/$place/$cls/$subject': typeof TutorsKindPlaceClsSubjectRoute
 }
@@ -210,8 +218,9 @@ export interface FileRoutesById {
   '/_authenticated/settings': typeof AuthenticatedSettingsRoute
   '/_authenticated/summary': typeof AuthenticatedSummaryRoute
   '/p/$tutorId': typeof PTutorIdRoute
-  '/t/$slug': typeof TSlugRoute
+  '/t/$slug': typeof TSlugRouteWithChildren
   '/_authenticated/students/$id': typeof AuthenticatedStudentsIdRoute
+  '/t/$slug/og.png': typeof TSlugOgDotpngRoute
   '/_authenticated/students/': typeof AuthenticatedStudentsIndexRoute
   '/tutors/$kind/$place/$cls/$subject': typeof TutorsKindPlaceClsSubjectRoute
 }
@@ -237,6 +246,7 @@ export interface FileRouteTypes {
     | '/p/$tutorId'
     | '/t/$slug'
     | '/students/$id'
+    | '/t/$slug/og.png'
     | '/students/'
     | '/tutors/$kind/$place/$cls/$subject'
   fileRoutesByTo: FileRoutesByTo
@@ -260,6 +270,7 @@ export interface FileRouteTypes {
     | '/p/$tutorId'
     | '/t/$slug'
     | '/students/$id'
+    | '/t/$slug/og.png'
     | '/students'
     | '/tutors/$kind/$place/$cls/$subject'
   id:
@@ -284,6 +295,7 @@ export interface FileRouteTypes {
     | '/p/$tutorId'
     | '/t/$slug'
     | '/_authenticated/students/$id'
+    | '/t/$slug/og.png'
     | '/_authenticated/students/'
     | '/tutors/$kind/$place/$cls/$subject'
   fileRoutesById: FileRoutesById
@@ -298,7 +310,7 @@ export interface RootRouteChildren {
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   TermsRoute: typeof TermsRoute
   PTutorIdRoute: typeof PTutorIdRoute
-  TSlugRoute: typeof TSlugRoute
+  TSlugRoute: typeof TSlugRouteWithChildren
   TutorsKindPlaceClsSubjectRoute: typeof TutorsKindPlaceClsSubjectRoute
 }
 
@@ -451,6 +463,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedStudentsIdRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/t/$slug/og.png': {
+      id: '/t/$slug/og.png'
+      path: '/og.png'
+      fullPath: '/t/$slug/og.png'
+      preLoaderRoute: typeof TSlugOgDotpngRouteImport
+      parentRoute: typeof TSlugRoute
+    }
     '/tutors/$kind/$place/$cls/$subject': {
       id: '/tutors/$kind/$place/$cls/$subject'
       path: '/tutors/$kind/$place/$cls/$subject'
@@ -492,6 +511,16 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
 const AuthenticatedRouteRouteWithChildren =
   AuthenticatedRouteRoute._addFileChildren(AuthenticatedRouteRouteChildren)
 
+interface TSlugRouteChildren {
+  TSlugOgDotpngRoute: typeof TSlugOgDotpngRoute
+}
+
+const TSlugRouteChildren: TSlugRouteChildren = {
+  TSlugOgDotpngRoute: TSlugOgDotpngRoute,
+}
+
+const TSlugRouteWithChildren = TSlugRoute._addFileChildren(TSlugRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
@@ -502,7 +531,7 @@ const rootRouteChildren: RootRouteChildren = {
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   TermsRoute: TermsRoute,
   PTutorIdRoute: PTutorIdRoute,
-  TSlugRoute: TSlugRoute,
+  TSlugRoute: TSlugRouteWithChildren,
   TutorsKindPlaceClsSubjectRoute: TutorsKindPlaceClsSubjectRoute,
 }
 export const routeTree = rootRouteImport
