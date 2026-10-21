@@ -1,0 +1,111 @@
+import { useState } from "react";
+import { toast } from "sonner";
+import { supabase } from "@/integrations/supabase/client";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Sheet, SheetContent, SheetHeader, SheetTitle } from "@/components/ui/sheet";
+import { todayISO, type Student } from "@/lib/fees";
+import { cleanPhone, isValidPhone } from "@/lib/format";
+import { useAppData, useRefresh } from "@/lib/app-data";
+
+export function StudentForm({ open, onOpenChange, student }: { open: boolean; onOpenChange: (o: boolean) => void; student?: Student | null }) {
+  const { data, usesBatches } = useAppData();
+  const refresh = useRefresh();
+  const [f, setF] = useState(() => init(student));
+  const [saving, setSaving] = useState(false);
+
+  function init(s?: Student | null) {
+    return {
+      name: s?.name ?? "",
+      parent_name: s?.parent_name ?? "",
+      parent_phone: s?.parent_phone ?? "",
+      subjects: s?.subjects.join(", ") ?? "",
+      batch_id: s?.batch_id ?? "",
+      monthly_fee: s ? String(s.monthly_fee) : "",
+      due_day: s ? String(s.due_day) : "5",
+      joining_date: s?.joining_date ?? todayISO(),
+    };
+  }
+  const set = (k: keyof typeof f) => (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => setF({ ...f, [k]: e.target.value });
+
+  async function save(e: React.FormEvent) {
+    e.preventDefault();
+    const phone = cleanPhone(f.parent_phone);
+    if (!f.name.trim()) return toast.error("Enter student name");
+    if (!isValidPhone(phone)) return toast.error("Enter a 10-digit WhatsApp number");
+    const fee = Number(f.monthly_fee);
+    if (!(fee >= 0) || f.monthly_fee === "") return toast.error("Enter monthly fee");
+    const due = Number(f.due_day);
+    if (!(due >= 1 && due <= 28)) return toast.error("Due day must be between 1 and 28");
+    const row = {
+      name: f.name.trim(),
+      parent_name: f.parent_name.trim(),
+      parent_phone: phone,
+      subjects: f.subjects.split(",").map((s) => s.trim()).filter(Boolean),
+      batch_id: f.batch_id || null,
+      monthly_fee: Math.round(fee),
+      due_day: due,
+      joining_date: f.joining_date,
+    };
+    setSaving(true);
+    const { error } = student
+      ? await supabase.from("students").update(row).eq("id", student.id)
+      : await supabase.from("students").insert(row);
+    setSaving(false);
+    if (error) return toast.error("Could not save. Your plan may have ended.");
+    toast.success(student ? "Student updated" : "Student added");
+    refresh();
+    onOpenChange(false);
+  }
+
+  return (
+    <Sheet
+      open={open}
+      onOpenChange={(o) => {
+        if (o) setF(init(student));
+        onOpenChange(o);
+      }}
+    >
+      <SheetContent side="bottom" className="mx-auto max-h-[92vh] max-w-xl overflow-y-auto rounded-t-3xl">
+        <SheetHeader>
+          <SheetTitle>{student ? "Edit student" : "Add student"}</SheetTitle>
+        </SheetHeader>
+        <form onSubmit={save} className="space-y-3 px-4 pb-6">
+          <Field label="Student name"><Input value={f.name} onChange={set("name")} className="h-11" /></Field>
+          <Field label="Parent name"><Input value={f.parent_name} onChange={set("parent_name")} className="h-11" /></Field>
+          <Field label="Parent WhatsApp number">
+            <div className="flex">
+              <span className="flex items-center rounded-l-md border border-r-0 bg-secondary px-3 text-sm">+91</span>
+              <Input inputMode="numeric" maxLength={14} value={f.parent_phone} onChange={set("parent_phone")} className="h-11 rounded-l-none" placeholder="98765 43210" />
+            </div>
+          </Field>
+          <Field label="Subject(s)"><Input value={f.subjects} onChange={set("subjects")} placeholder="Maths, Science" className="h-11" /></Field>
+          {usesBatches && (
+            <Field label="Batch (optional)">
+              <select value={f.batch_id} onChange={set("batch_id")} className="h-11 w-full rounded-md border bg-card px-3">
+                <option value="">No batch</option>
+                {data?.batches.map((b) => <option key={b.id} value={b.id}>{b.name}</option>)}
+              </select>
+            </Field>
+          )}
+          <div className="grid grid-cols-2 gap-3">
+            <Field label="Monthly fee (₹)"><Input inputMode="numeric" value={f.monthly_fee} onChange={set("monthly_fee")} className="h-11" /></Field>
+            <Field label="Due day of month"><Input inputMode="numeric" value={f.due_day} onChange={set("due_day")} className="h-11" /></Field>
+          </div>
+          <Field label="Joining date"><Input type="date" value={f.joining_date} onChange={set("joining_date")} className="h-11" /></Field>
+          <Button type="submit" size="lg" className="w-full" disabled={saving}>{saving ? "Saving…" : "Save"}</Button>
+        </form>
+      </SheetContent>
+    </Sheet>
+  );
+}
+
+function Field({ label, children }: { label: string; children: React.ReactNode }) {
+  return (
+    <div className="space-y-1.5">
+      <Label>{label}</Label>
+      {children}
+    </div>
+  );
+}
