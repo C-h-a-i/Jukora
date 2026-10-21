@@ -47,7 +47,7 @@ The app holds parents' phone numbers and payment records, so access rules are en
 | UI | Tailwind CSS, shadcn/ui (Radix), lucide icons |
 | Backend | Supabase (Postgres, Auth, Storage, RLS, SQL functions) |
 | Testing | Vitest |
-| Tooling | Vite, ESLint, Prettier; built with Lovable and Claude |
+| Tooling | Vite, ESLint, Prettier |
 
 ## Project structure
 
