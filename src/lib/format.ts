@@ -48,7 +48,8 @@ export function upiLink(o: { upiId: string; name: string; amount?: number | null
   const q = new URLSearchParams({ pa: o.upiId, pn: o.name || "Tutor", cu: "INR" });
   if (o.amount && o.amount > 0) q.set("am", o.amount.toFixed(2));
   if (o.note) q.set("tn", o.note.slice(0, 50));
-  return `upi://pay?${q.toString().replace(/\+/g, "%20")}`;
+  // Keep "@" literal in the UPI ID, as in standard UPI QR codes; some apps reject "%40".
+  return `upi://pay?${q.toString().replace(/\+/g, "%20").replace(/%40/g, "@")}`;
 }
 
 /**

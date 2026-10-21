@@ -1,0 +1,119 @@
+import { createFileRoute } from "@tanstack/react-router";
+import { LegalPage } from "@/components/LegalPage";
+import { OPERATOR_NAME, SUPPORT_CONTACT, SUPPORT_EMAIL, SUPPORT_WA_LINK } from "@/lib/config";
+
+export const Route = createFileRoute("/privacy")({
+  head: () => ({
+    meta: [
+      { title: "Privacy Policy — FeeBook" },
+      { name: "description", content: "What data FeeBook collects, why, and how it is protected." },
+    ],
+  }),
+  component: Privacy,
+});
+
+function Privacy() {
+  return (
+    <LegalPage title="Privacy Policy" updated="21 October 2026">
+      <p>
+        FeeBook is a fee tracking app for tuition teachers in India, run by {OPERATOR_NAME} in Bengaluru, Karnataka
+        ("we", "us"). This policy explains what information we collect, why, and what choices you have. We keep it
+        short and plain on purpose.
+      </p>
+
+      <h2>Information we collect</h2>
+      <p>From tutors who sign up:</p>
+      <ul>
+        <li>Your email address and password (the password is stored securely by our login provider; we never see it).</li>
+        <li>Your name, whether you are an independent tutor or a tuition centre, and your UPI ID if you choose to add it.</li>
+        <li>Your FeeBook subscription status, and payment screenshots you upload when paying for FeeBook.</li>
+      </ul>
+      <p>Information you add about your students:</p>
+      <ul>
+        <li>Student names, parent names, parent WhatsApp numbers, subjects, batches, fees and joining dates.</li>
+        <li>Fee payments you record and reminders you send.</li>
+      </ul>
+      <p>
+        When a parent opens a payment link, we show them only your name and UPI ID. We do not collect any information
+        from parents on that page, and the payment itself happens in their UPI app, not on FeeBook.
+      </p>
+
+      <h2>How we use it</h2>
+      <ul>
+        <li>To run FeeBook for you: show your dashboard, prepare reminder and receipt messages, and track fees.</li>
+        <li>To manage your subscription and verify payments you make to us.</li>
+        <li>To contact you about your account, for example about a payment or a problem.</li>
+      </ul>
+      <p>
+        We do not sell your data, show ads, or use your students' or parents' information for anything other than
+        running FeeBook for you.
+      </p>
+
+      <h2>WhatsApp messages</h2>
+      <p>
+        FeeBook does not send messages itself. When you tap "Remind" or "Send receipt", FeeBook opens WhatsApp on your
+        phone with a prepared message, and you choose whether to send it. Those messages are then governed by
+        WhatsApp's own terms and privacy policy.
+      </p>
+
+      <h2>Your responsibility for student and parent information</h2>
+      <p>
+        You decide what student and parent information to add. Please only add details of families you actually teach,
+        and only use them to communicate about fees and tuition.
+      </p>
+
+      <h2>Who processes the data</h2>
+      <p>
+        We use trusted service providers to host the app and store data securely (cloud hosting and database services),
+        and an email service to notify us about subscription payments. They process data only to provide those
+        services to us.
+      </p>
+
+      <h2>How we protect it</h2>
+      <ul>
+        <li>Each tutor's data is separated at the database level, so one tutor can never see another tutor's students.</li>
+        <li>All connections are encrypted (HTTPS).</li>
+        <li>Payment screenshots are stored privately and are visible only to you and to us.</li>
+      </ul>
+      <p>No system is perfectly secure, but we take reasonable steps to keep your information safe.</p>
+
+      <h2>How long we keep it</h2>
+      <p>
+        We keep your data while your account exists, including after a subscription ends, so nothing is lost if you
+        come back. If you ask us to delete your account, we delete your account and all student, payment and reminder
+        records within 30 days, except anything we must keep by law.
+      </p>
+
+      <h2>Your choices</h2>
+      <ul>
+        <li>You can view, edit, and correct your information in the app at any time.</li>
+        <li>You can ask us for a copy of your data, or to delete your account and all its data.</li>
+        <li>Parents who want their details removed can ask their tutor, or contact us directly.</li>
+      </ul>
+
+      <h2>Children</h2>
+      <p>
+        FeeBook is meant for tutors, who must be 18 or older. Student names are entered by tutors and are used only to
+        track fees. Students and parents do not create accounts.
+      </p>
+
+      <h2>Changes</h2>
+      <p>
+        If we change this policy, we will update the date above, and tell you in the app if the change is significant.
+      </p>
+
+      <h2>Contact and grievances</h2>
+      <p>
+        For any privacy question, data request or complaint, contact {OPERATOR_NAME}: email{" "}
+        <a className="font-semibold text-primary underline" href={`mailto:${SUPPORT_EMAIL}`}>
+          {SUPPORT_EMAIL}
+        </a>{" "}
+        or{" "}
+        <a className="font-semibold text-primary underline" href={SUPPORT_WA_LINK} target="_blank" rel="noreferrer">
+          {SUPPORT_CONTACT}
+        </a>
+        . We aim to reply within 7 days.
+      </p>
+    </LegalPage>
+  );
+}

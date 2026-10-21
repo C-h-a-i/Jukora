@@ -153,6 +153,9 @@ function SettingsPage() {
           )}
 
           <Button variant="ghost" className="w-full text-destructive" onClick={signOut}>Log out</Button>
+          <p className="pb-2 text-center text-xs text-muted-foreground">
+            <Link to="/privacy" className="underline">Privacy Policy</Link> · <Link to="/terms" className="underline">Terms</Link>
+          </p>
         </div>
       )}
     </AppShell>

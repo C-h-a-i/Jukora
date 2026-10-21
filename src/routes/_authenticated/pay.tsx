@@ -1,6 +1,7 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
-import { useState } from "react";
-import { Copy, QrCode } from "lucide-react";
+import { useEffect, useState } from "react";
+import QRCode from "qrcode";
+import { Copy } from "lucide-react";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 import { AppShell, Card } from "@/components/AppShell";
@@ -8,7 +9,8 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { useAppData, useRefresh } from "@/lib/app-data";
-import { PLAN_PRICE, UPI_ID, UPI_PAYEE_NAME, UPI_QR_URL } from "@/lib/config";
+import { PLAN_PRICE, UPI_ID, UPI_PAYEE_NAME } from "@/lib/config";
+import { upiLink as buildUpiLink } from "@/lib/format";
 import { useServerFn } from "@tanstack/react-start";
 import { emailPaymentScreenshot } from "@/lib/payment-email.functions";
 
@@ -24,7 +26,14 @@ function PayPage() {
   const sendEmail = useServerFn(emailPaymentScreenshot);
   const [file, setFile] = useState<File | null>(null);
   const [busy, setBusy] = useState(false);
-  const upiLink = `upi://pay?pa=${encodeURIComponent(UPI_ID)}&pn=${encodeURIComponent(UPI_PAYEE_NAME)}&am=${PLAN_PRICE}&cu=INR&tn=FeeBook`;
+  // One link for both the QR code and the button, with ₹299 already filled in.
+  const upiLink = buildUpiLink({ upiId: UPI_ID, name: UPI_PAYEE_NAME, amount: PLAN_PRICE, note: "FeeBook subscription" });
+  const [qr, setQr] = useState<string | null>(null);
+  useEffect(() => {
+    QRCode.toDataURL(upiLink, { width: 480, margin: 1, errorCorrectionLevel: "M" })
+      .then(setQr)
+      .catch(() => setQr(null));
+  }, [upiLink]);
 
   async function submit() {
     if (!file) { toast.error("Please add your payment screenshot"); return; }
@@ -50,14 +59,12 @@ function PayPage() {
     <AppShell title="Pay ₹299">
       <div className="space-y-4">
         <Card className="space-y-4 text-center">
-          {UPI_QR_URL ? (
-            <img src={UPI_QR_URL} alt="UPI QR code" className="mx-auto w-56 rounded-xl border" />
+          {qr ? (
+            <img src={qr} alt={`UPI QR code for ₹${PLAN_PRICE}`} className="mx-auto w-56 rounded-xl border bg-white p-2" />
           ) : (
-            <div className="mx-auto flex size-56 flex-col items-center justify-center gap-2 rounded-xl border-2 border-dashed text-muted-foreground">
-              <QrCode className="size-10" />
-              <span className="text-xs">QR code coming soon</span>
-            </div>
+            <div className="mx-auto size-56 animate-pulse rounded-xl bg-secondary" />
           )}
+          <p className="text-xs text-muted-foreground">Scan with any UPI app. ₹{PLAN_PRICE} is filled in for you.</p>
           <div>
             <p className="text-xs text-muted-foreground">UPI ID</p>
             <button

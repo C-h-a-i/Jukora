@@ -1,0 +1,38 @@
+import { Link } from "@tanstack/react-router";
+import type { ReactNode } from "react";
+
+/** Simple readable layout for the privacy policy and terms pages. */
+export function LegalPage({ title, updated, children }: { title: string; updated: string; children: ReactNode }) {
+  return (
+    <div className="min-h-screen">
+      <header className="mx-auto flex max-w-3xl items-center justify-between px-5 py-4">
+        <Link to="/" className="font-display text-xl font-bold text-primary">
+          FeeBook
+        </Link>
+      </header>
+      <main className="mx-auto max-w-3xl px-5 pb-16">
+        <h1 className="text-3xl font-extrabold">{title}</h1>
+        <p className="mt-1 text-sm text-muted-foreground">Last updated: {updated}</p>
+        <div className="mt-8 space-y-6 leading-relaxed [&_h2]:mt-8 [&_h2]:text-lg [&_h2]:font-bold [&_li]:ml-5 [&_li]:list-disc [&_p]:text-foreground/90 [&_ul]:space-y-1.5">
+          {children}
+        </div>
+      </main>
+      <LegalFooter />
+    </div>
+  );
+}
+
+export function LegalFooter() {
+  return (
+    <footer className="pb-8 text-center text-sm text-muted-foreground">
+      © {new Date().getFullYear()} FeeBook ·{" "}
+      <Link to="/privacy" className="underline">
+        Privacy
+      </Link>{" "}
+      ·{" "}
+      <Link to="/terms" className="underline">
+        Terms
+      </Link>
+    </footer>
+  );
+}

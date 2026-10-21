@@ -8,3 +8,6 @@ export const SUPPORT_CONTACT = "WhatsApp +91 96061 00664";
 export const SUPPORT_WA_LINK = "https://wa.me/919606100664";
 /** Payment screenshots are emailed here. */
 export const ADMIN_EMAIL = "chaitanya.assudani@gmail.com";
+/** Shown on the privacy policy and terms pages. */
+export const OPERATOR_NAME = "Chaitanya Assudani";
+export const SUPPORT_EMAIL = "chaitanya.assudani@gmail.com";

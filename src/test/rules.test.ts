@@ -120,7 +120,7 @@ describe("upi", () => {
   });
   it("builds upi and pay links", () => {
     const l = upiLink({ upiId: "a@ybl", name: "Anita S", amount: 1500, note: "Riya fee" });
-    expect(l.startsWith("upi://pay?pa=a%40ybl&pn=Anita%20S&cu=INR&am=1500.00&tn=Riya%20fee")).toBe(true);
+    expect(l.startsWith("upi://pay?pa=a@ybl&pn=Anita%20S&cu=INR&am=1500.00&tn=Riya%20fee")).toBe(true);
     expect(feePayLink("https://feebook.app", "abc", 1500, "Riya fee")).toBe("https://feebook.app/p/abc?a=1500&n=Riya+fee");
   });
 });

@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { Check, GraduationCap, History, MessageCircle, School, Receipt, BellRing, Smartphone, Wallet } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import hero from "@/assets/hero.jpg";
+import { LegalFooter } from "@/components/LegalPage";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -83,7 +84,7 @@ function Landing() {
         </div>
       </section>
 
-      <footer className="pb-8 text-center text-sm text-muted-foreground">© {new Date().getFullYear()} FeeBook</footer>
+      <LegalFooter />
     </div>
   );
 }

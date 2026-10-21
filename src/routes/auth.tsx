@@ -85,6 +85,13 @@ function AuthPage() {
               </a>
             </p>
           )}
+          {mode === "signup" && (
+            <p className="text-center text-xs text-muted-foreground">
+              By creating an account you agree to the{" "}
+              <Link to="/terms" className="underline">Terms</Link> and{" "}
+              <Link to="/privacy" className="underline">Privacy Policy</Link>.
+            </p>
+          )}
           <button type="button" className="w-full text-sm text-primary" onClick={() => setMode(mode === "signup" ? "signin" : "signup")}>
             {mode === "signup" ? "Already have an account? Sign in" : "New here? Start free trial"}
           </button>
