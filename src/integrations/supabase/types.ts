@@ -184,14 +184,11 @@ export type Database = {
           due_day: number
           id: string
           joining_date: string
-          left_reason: string | null
           message_language: string | null
           monthly_fee: number
           name: string
           parent_name: string
           parent_phone: string
-          school: string | null
-          society: string | null
           subjects: string[]
           user_id: string
         }
@@ -202,14 +199,11 @@ export type Database = {
           due_day?: number
           id?: string
           joining_date?: string
-          left_reason?: string | null
           message_language?: string | null
           monthly_fee: number
           name: string
           parent_name?: string
           parent_phone: string
-          school?: string | null
-          society?: string | null
           subjects?: string[]
           user_id?: string
         }
@@ -220,14 +214,11 @@ export type Database = {
           due_day?: number
           id?: string
           joining_date?: string
-          left_reason?: string | null
           message_language?: string | null
           monthly_fee?: number
           name?: string
           parent_name?: string
           parent_phone?: string
-          school?: string | null
-          society?: string | null
           subjects?: string[]
           user_id?: string
         }
@@ -310,105 +301,6 @@ export type Database = {
         }
         Relationships: []
       }
-      tutor_profiles: {
-        Row: {
-          achievements: string
-          area: string
-          batch_size: string
-          bio: string
-          boards: string[]
-          city: string
-          classes: string[]
-          created_at: string
-          enquiry_phone: string | null
-          experience_years: number | null
-          fee_from: number | null
-          fee_note: string
-          fee_to: number | null
-          headline: string
-          languages: string[]
-          modes: string[]
-          photo_url: string | null
-          published: boolean
-          qualifications: string
-          show_retention: boolean
-          show_schools: boolean
-          show_societies: boolean
-          slug: string | null
-          society: string
-          strengths: string[]
-          strengths_note: string
-          subjects: string[]
-          timings: string
-          updated_at: string
-          user_id: string
-        }
-        Insert: {
-          achievements?: string
-          area?: string
-          batch_size?: string
-          bio?: string
-          boards?: string[]
-          city?: string
-          classes?: string[]
-          created_at?: string
-          enquiry_phone?: string | null
-          experience_years?: number | null
-          fee_from?: number | null
-          fee_note?: string
-          fee_to?: number | null
-          headline?: string
-          languages?: string[]
-          modes?: string[]
-          photo_url?: string | null
-          published?: boolean
-          qualifications?: string
-          show_retention?: boolean
-          show_schools?: boolean
-          show_societies?: boolean
-          slug?: string | null
-          society?: string
-          strengths?: string[]
-          strengths_note?: string
-          subjects?: string[]
-          timings?: string
-          updated_at?: string
-          user_id?: string
-        }
-        Update: {
-          achievements?: string
-          area?: string
-          batch_size?: string
-          bio?: string
-          boards?: string[]
-          city?: string
-          classes?: string[]
-          created_at?: string
-          enquiry_phone?: string | null
-          experience_years?: number | null
-          fee_from?: number | null
-          fee_note?: string
-          fee_to?: number | null
-          headline?: string
-          languages?: string[]
-          modes?: string[]
-          photo_url?: string | null
-          published?: boolean
-          qualifications?: string
-          show_retention?: boolean
-          show_schools?: boolean
-          show_societies?: boolean
-          slug?: string | null
-          society?: string
-          strengths?: string[]
-          strengths_note?: string
-          subjects?: string[]
-          timings?: string
-          updated_at?: string
-          user_id?: string
-        }
-        Relationships: []
-      }
       user_roles: {
         Row: {
           id: string
@@ -433,8 +325,6 @@ export type Database = {
     }
     Functions: {
       can_write: { Args: { _uid: string }; Returns: boolean }
-      get_public_profile: { Args: { _slug: string }; Returns: Json }
-      get_my_retention: { Args: never; Returns: Json }
       get_pay_info: {
         Args: { _tutor: string }
         Returns: {
@@ -442,7 +332,6 @@ export type Database = {
           upi_id: string
         }[]
       }
-      is_slug_available: { Args: { _slug: string }; Returns: boolean }
       has_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]
