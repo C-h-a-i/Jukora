@@ -6,3 +6,5 @@ export const UPI_PAYEE_NAME = "FeeBook";
 export const UPI_QR_URL: string | null = qr.url;
 export const SUPPORT_CONTACT = "WhatsApp +91 96061 00664";
 export const SUPPORT_WA_LINK = "https://wa.me/919606100664";
+/** Payment screenshots are emailed here. */
+export const ADMIN_EMAIL = "chaitanya.assudani@gmail.com";

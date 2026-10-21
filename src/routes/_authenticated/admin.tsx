@@ -59,7 +59,7 @@ function AdminPage() {
             <Card key={p.id} className="space-y-2">
               <p className="font-semibold">{p.user_name || "(no name)"}</p>
               <p className="text-sm text-muted-foreground">{p.user_email}</p>
-              <p className="text-sm">UTR: <b className="font-mono">{p.utr}</b></p>
+              {p.utr && <p className="text-sm">UTR: <b className="font-mono">{p.utr}</b></p>}
               <p className="text-xs text-muted-foreground">{fmtDateTime(p.created_at)} · ₹{p.amount}</p>
               {p.url && (
                 <a href={p.url} target="_blank" rel="noreferrer">
