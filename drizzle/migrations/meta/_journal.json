@@ -50,6 +50,13 @@
       "when": 1792582972714,
       "tag": "0006_fee_history",
       "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "7",
+      "when": 1792585000000,
+      "tag": "0007_fix_upi_id_check",
+      "breakpoints": true
     }
   ]
 }

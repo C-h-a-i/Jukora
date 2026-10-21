@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { Check, GraduationCap, MessageCircle, School, Receipt, BellRing } from "lucide-react";
+import { Check, GraduationCap, History, MessageCircle, School, Receipt, BellRing, Smartphone, Wallet } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import hero from "@/assets/hero.jpg";
 
@@ -27,7 +27,7 @@ function Landing() {
         <div className="space-y-5">
           <h1 className="text-4xl font-extrabold leading-tight md:text-5xl">Stop chasing fees. Get paid on time.</h1>
           <p className="text-lg text-muted-foreground">
-            FeeBook keeps track of who has paid and who hasn't. Send a polite WhatsApp reminder or receipt to parents in one tap.
+            FeeBook keeps track of who has paid and who hasn't. Send a polite WhatsApp reminder with a UPI pay link, and parents pay in one tap.
           </p>
           <div className="space-y-2">
             <Button asChild size="lg" className="w-full sm:w-auto"><Link to="/auth">Start free trial</Link></Button>
@@ -43,6 +43,9 @@ function Landing() {
             { icon: Receipt, t: "Know who owes what", d: "See expected, collected and pending fees for the month." },
             { icon: BellRing, t: "Remind politely", d: "Pre-written WhatsApp reminders. Tap through all pending in a minute." },
             { icon: MessageCircle, t: "Send receipts", d: "Neat WhatsApp receipt the moment a parent pays." },
+            { icon: Smartphone, t: "Parents pay in one tap", d: "Every reminder has a UPI link with the exact amount filled in." },
+            { icon: History, t: "Nothing slips through", d: "Unpaid earlier months are added to reminders automatically." },
+            { icon: Wallet, t: "Your money, directly", d: "Parents pay straight to your UPI ID. FeeBook never touches it." },
           ].map((f) => (
             <div key={f.t} className="space-y-2 rounded-2xl bg-background p-5">
               <f.icon className="size-6 text-primary" />

@@ -41,7 +41,7 @@ export function reminderText(o: {
 }
 
 /** Valid UPI ID like name@okhdfcbank or 9876543210@ybl. */
-export const isValidUpiId = (v: string) => /^[A-Za-z0-9._-]{2,256}@[A-Za-z][A-Za-z0-9.-]{1,63}$/.test(v);
+export const isValidUpiId = (v: string) => /^[A-Za-z0-9._-]{2,64}@[A-Za-z][A-Za-z0-9.-]{1,63}$/.test(v);
 
 /** upi:// deep link that opens a UPI app with payee, amount and note filled in. */
 export function upiLink(o: { upiId: string; name: string; amount?: number | null | undefined; note?: string | undefined }) {

@@ -98,7 +98,7 @@ export function StudentForm({ open, onOpenChange, student }: { open: boolean; on
           <Field label="Parent WhatsApp number">
             <div className="flex">
               <span className="flex items-center rounded-l-md border border-r-0 bg-secondary px-3 text-sm">+91</span>
-              <Input inputMode="numeric" maxLength={14} value={f.parent_phone} onChange={set("parent_phone")} className="h-11 rounded-l-none" placeholder="98765 43210" />
+              <Input inputMode="numeric" maxLength={20} value={f.parent_phone} onChange={set("parent_phone")} className="h-11 rounded-l-none" placeholder="98765 43210" />
             </div>
           </Field>
           <Field label="Subject(s)"><Input value={f.subjects} onChange={set("subjects")} placeholder="Maths, Science" className="h-11" /></Field>
