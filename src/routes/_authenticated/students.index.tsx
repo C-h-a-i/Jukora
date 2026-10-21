@@ -8,7 +8,7 @@ import { Input } from "@/components/ui/input";
 import { useAppData, useWriteGuard } from "@/lib/app-data";
 import { rupees } from "@/lib/format";
 
-export const Route = createFileRoute("/_authenticated/students")({
+export const Route = createFileRoute("/_authenticated/students/")({
   head: () => ({ meta: [{ title: "Students — FeeBook" }] }),
   component: StudentsPage,
 });
