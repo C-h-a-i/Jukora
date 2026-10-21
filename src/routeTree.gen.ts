@@ -12,7 +12,6 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
 import { Route as AuthRouteImport } from './routes/auth'
-import { Route as PTutorIdRouteImport } from './routes/p.$tutorId'
 import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/admin'
 import { Route as AuthenticatedHomeRouteImport } from './routes/_authenticated/home'
 import { Route as AuthenticatedOnboardingRouteImport } from './routes/_authenticated/onboarding'
@@ -21,6 +20,7 @@ import { Route as AuthenticatedPaywallRouteImport } from './routes/_authenticate
 import { Route as AuthenticatedRemindRouteImport } from './routes/_authenticated/remind'
 import { Route as AuthenticatedSettingsRouteImport } from './routes/_authenticated/settings'
 import { Route as AuthenticatedSummaryRouteImport } from './routes/_authenticated/summary'
+import { Route as PTutorIdRouteImport } from './routes/p.$tutorId'
 import { Route as AuthenticatedStudentsIndexRouteImport } from './routes/_authenticated/students.index'
 import { Route as AuthenticatedStudentsIdRouteImport } from './routes/_authenticated/students.$id'
 
@@ -36,11 +36,6 @@ const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
 const AuthRoute = AuthRouteImport.update({
   id: '/auth',
   path: '/auth',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const PTutorIdRoute = PTutorIdRouteImport.update({
-  id: '/p/$tutorId',
-  path: '/p/$tutorId',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AuthenticatedAdminRoute = AuthenticatedAdminRouteImport.update({
@@ -83,6 +78,11 @@ const AuthenticatedSummaryRoute = AuthenticatedSummaryRouteImport.update({
   path: '/summary',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const PTutorIdRoute = PTutorIdRouteImport.update({
+  id: '/p/$tutorId',
+  path: '/p/$tutorId',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AuthenticatedStudentsIndexRoute =
   AuthenticatedStudentsIndexRouteImport.update({
     id: '/students/',
@@ -98,7 +98,6 @@ const AuthenticatedStudentsIdRoute = AuthenticatedStudentsIdRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
-  '/p/$tutorId': typeof PTutorIdRoute
   '/admin': typeof AuthenticatedAdminRoute
   '/home': typeof AuthenticatedHomeRoute
   '/onboarding': typeof AuthenticatedOnboardingRoute
@@ -107,13 +106,13 @@ export interface FileRoutesByFullPath {
   '/remind': typeof AuthenticatedRemindRoute
   '/settings': typeof AuthenticatedSettingsRoute
   '/summary': typeof AuthenticatedSummaryRoute
+  '/p/$tutorId': typeof PTutorIdRoute
   '/students/$id': typeof AuthenticatedStudentsIdRoute
   '/students/': typeof AuthenticatedStudentsIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
-  '/p/$tutorId': typeof PTutorIdRoute
   '/admin': typeof AuthenticatedAdminRoute
   '/home': typeof AuthenticatedHomeRoute
   '/onboarding': typeof AuthenticatedOnboardingRoute
@@ -122,6 +121,7 @@ export interface FileRoutesByTo {
   '/remind': typeof AuthenticatedRemindRoute
   '/settings': typeof AuthenticatedSettingsRoute
   '/summary': typeof AuthenticatedSummaryRoute
+  '/p/$tutorId': typeof PTutorIdRoute
   '/students/$id': typeof AuthenticatedStudentsIdRoute
   '/students': typeof AuthenticatedStudentsIndexRoute
 }
@@ -130,7 +130,6 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
   '/auth': typeof AuthRoute
-  '/p/$tutorId': typeof PTutorIdRoute
   '/_authenticated/admin': typeof AuthenticatedAdminRoute
   '/_authenticated/home': typeof AuthenticatedHomeRoute
   '/_authenticated/onboarding': typeof AuthenticatedOnboardingRoute
@@ -139,6 +138,7 @@ export interface FileRoutesById {
   '/_authenticated/remind': typeof AuthenticatedRemindRoute
   '/_authenticated/settings': typeof AuthenticatedSettingsRoute
   '/_authenticated/summary': typeof AuthenticatedSummaryRoute
+  '/p/$tutorId': typeof PTutorIdRoute
   '/_authenticated/students/$id': typeof AuthenticatedStudentsIdRoute
   '/_authenticated/students/': typeof AuthenticatedStudentsIndexRoute
 }
@@ -147,7 +147,6 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/auth'
-    | '/p/$tutorId'
     | '/admin'
     | '/home'
     | '/onboarding'
@@ -156,13 +155,13 @@ export interface FileRouteTypes {
     | '/remind'
     | '/settings'
     | '/summary'
+    | '/p/$tutorId'
     | '/students/$id'
     | '/students/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/auth'
-    | '/p/$tutorId'
     | '/admin'
     | '/home'
     | '/onboarding'
@@ -171,6 +170,7 @@ export interface FileRouteTypes {
     | '/remind'
     | '/settings'
     | '/summary'
+    | '/p/$tutorId'
     | '/students/$id'
     | '/students'
   id:
@@ -178,7 +178,6 @@ export interface FileRouteTypes {
     | '/'
     | '/_authenticated'
     | '/auth'
-    | '/p/$tutorId'
     | '/_authenticated/admin'
     | '/_authenticated/home'
     | '/_authenticated/onboarding'
@@ -187,6 +186,7 @@ export interface FileRouteTypes {
     | '/_authenticated/remind'
     | '/_authenticated/settings'
     | '/_authenticated/summary'
+    | '/p/$tutorId'
     | '/_authenticated/students/$id'
     | '/_authenticated/students/'
   fileRoutesById: FileRoutesById
@@ -219,13 +219,6 @@ declare module '@tanstack/react-router' {
       path: '/auth'
       fullPath: '/auth'
       preLoaderRoute: typeof AuthRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/p/$tutorId': {
-      id: '/p/$tutorId'
-      path: '/p/$tutorId'
-      fullPath: '/p/$tutorId'
-      preLoaderRoute: typeof PTutorIdRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/_authenticated/admin': {
@@ -283,6 +276,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/summary'
       preLoaderRoute: typeof AuthenticatedSummaryRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/p/$tutorId': {
+      id: '/p/$tutorId'
+      path: '/p/$tutorId'
+      fullPath: '/p/$tutorId'
+      preLoaderRoute: typeof PTutorIdRouteImport
+      parentRoute: typeof rootRouteImport
     }
     '/_authenticated/students/': {
       id: '/_authenticated/students/'
