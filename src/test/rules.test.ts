@@ -17,6 +17,12 @@ describe("fees", () => {
   it("overdue counted from due day", () => {
     expect(daysOverdue("2026-10-01", 5, new Date(2026, 9, 21))).toBe(16);
   });
+  it("joining after the due day: due from the joining date", () => {
+    expect(daysOverdue("2026-10-01", 5, new Date(2026, 9, 21), "2026-10-21")).toBe(0);
+    expect(daysOverdue("2026-10-01", 5, new Date(2026, 9, 25), "2026-10-21")).toBe(4);
+    expect(daysOverdue("2026-10-01", 5, new Date(2026, 9, 21), "2026-10-02")).toBe(16);
+    expect(daysOverdue("2026-11-01", 5, new Date(2026, 10, 10), "2026-10-21")).toBe(5);
+  });
   it("sorts most overdue first and skips students joined later", () => {
     const rows = buildMonthRows([st("a", 500, 15), st("b", 500, 2), st("c", 500, 5, "2026-11-03")], [], [], "2026-10-01", new Date(2026, 9, 21));
     expect(unpaidSorted(rows).map((r) => r.student.id)).toEqual(["b", "a"]);

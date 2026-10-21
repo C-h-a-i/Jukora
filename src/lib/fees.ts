@@ -88,10 +88,18 @@ export function feeStatus(fee: number, paid: number): FeeStatus {
   return "unpaid";
 }
 
-/** Days past the due date (negative = not due yet). */
-export function daysOverdue(month: string, dueDay: number, today: Date): number {
+/**
+ * Days past the due date (negative = not due yet).
+ * If the student joined that month after the due day, the fee is due from the joining date instead.
+ */
+export function daysOverdue(month: string, dueDay: number, today: Date, joiningDate?: string): number {
   const [y = 0, m = 1] = month.split("-").map(Number);
-  const due = new Date(y, m - 1, dueDay);
+  let due = new Date(y, m - 1, dueDay);
+  if (joiningDate && joiningDate.slice(0, 7) === month.slice(0, 7)) {
+    const [jy = 0, jm = 1, jd = 1] = joiningDate.split("-").map(Number);
+    const joined = new Date(jy, jm - 1, jd);
+    if (joined > due) due = joined;
+  }
   const t = new Date(today.getFullYear(), today.getMonth(), today.getDate());
   return Math.round((t.getTime() - due.getTime()) / 86400000);
 }
@@ -132,7 +140,7 @@ export function buildMonthRows(
       paid,
       pending: Math.max(0, fee - paid),
       status: feeStatus(fee, paid),
-      overdueDays: daysOverdue(month, s.due_day, today),
+      overdueDays: daysOverdue(month, s.due_day, today, s.joining_date),
       lastReminder: rs[0] ?? null,
       ...arrearsBefore(s, payments, month),
     });
