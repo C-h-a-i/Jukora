@@ -16,15 +16,17 @@ import {
   Trophy,
   UserRound,
 } from "lucide-react";
-import type { ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
+import { EnquiryForm } from "@/components/EnquiryForm";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 import { SITE_URL } from "@/lib/config";
 import { rupees, waLink } from "@/lib/format";
 import { DICT, useT, type Dict } from "@/lib/i18n";
 import { academicYear, bestForLevels, feeRange, type PublicProfile } from "@/lib/profile";
+import { visitorId } from "@/lib/visitor";
 
 // Public tutor page: getfeebook.in/t/<slug>. Loaded on the server so link previews in WhatsApp show the tutor.
 export const Route = createFileRoute("/t/$slug")({
@@ -97,6 +99,13 @@ function TutorPage() {
   const fee = feeRange(p.fee_from, p.fee_to, rupees, pf.from);
   const classes = p.classes.map((c) => pf.classLabels[c] ?? c);
   const waHref = p.enquiry_phone ? waLink(p.enquiry_phone, pf.enquiryMsg(p.name, p.subjects[0] ?? "")) : null;
+  const [enquiring, setEnquiring] = useState(false);
+
+  // Count one view per visitor per day (only a hash of a random browser ID is stored; no IP addresses).
+  useEffect(() => {
+    const id = visitorId();
+    if (id) void supabase.rpc("record_profile_view", { _slug: p.slug, _visitor: id }).then(() => undefined);
+  }, [p.slug]);
   const url = `${SITE_URL}/t/${p.slug}`;
   const since = new Date(p.member_since).toLocaleDateString(locale, { month: "long", year: "numeric" });
   const bestFor = bestForLevels(p.strengths);
@@ -155,10 +164,8 @@ function TutorPage() {
           )}
           <Source kind="self" t={t} />
           {waHref && (
-            <Button asChild variant="whatsapp" size="lg" className="hidden w-full sm:flex">
-              <a href={waHref} target="_blank" rel="noopener noreferrer">
-                <MessageCircle aria-hidden /> {pf.enquire}
-              </a>
+            <Button variant="whatsapp" size="lg" className="hidden w-full sm:flex" onClick={() => setEnquiring(true)}>
+              <MessageCircle aria-hidden /> {pf.enquire}
             </Button>
           )}
         </div>
@@ -312,12 +319,13 @@ function TutorPage() {
       {/* Sticky enquire (mobile) */}
       {waHref && (
         <div className="fixed inset-x-0 bottom-0 z-20 border-t bg-background/95 p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] backdrop-blur sm:hidden">
-          <Button asChild variant="whatsapp" size="lg" className="w-full">
-            <a href={waHref} target="_blank" rel="noopener noreferrer">
-              <MessageCircle aria-hidden /> {pf.enquire}
-            </a>
+          <Button variant="whatsapp" size="lg" className="w-full" onClick={() => setEnquiring(true)}>
+            <MessageCircle aria-hidden /> {pf.enquire}
           </Button>
         </div>
+      )}
+      {p.enquiry_phone && (
+        <EnquiryForm open={enquiring} onOpenChange={setEnquiring} slug={p.slug} tutor={p.name} phone={p.enquiry_phone} subjects={p.subjects} />
       )}
     </Shell>
   );

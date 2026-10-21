@@ -12,7 +12,29 @@ import { PlacePicker } from "@/components/PlacePicker";
 import { useT } from "@/lib/i18n";
 import { useAppData, useRefresh } from "@/lib/app-data";
 
-export function StudentForm({ open, onOpenChange, student }: { open: boolean; onOpenChange: (o: boolean) => void; student?: Student | null }) {
+export interface StudentPrefill {
+  parent_name?: string;
+  parent_phone?: string;
+  subjects?: string;
+  grade?: number | null;
+  school?: string;
+}
+
+export function StudentForm({
+  open,
+  onOpenChange,
+  student,
+  prefill,
+  onSaved,
+}: {
+  open: boolean;
+  onOpenChange: (o: boolean) => void;
+  student?: Student | null;
+  /** New student only: start with these details (e.g. from a parent enquiry). */
+  prefill?: StudentPrefill | null;
+  /** Called with the new student's id after it's added. */
+  onSaved?: (id: string) => void;
+}) {
   const { data, usesBatches } = useAppData();
   const { t, locale } = useT();
   const refresh = useRefresh();
@@ -26,7 +48,19 @@ export function StudentForm({ open, onOpenChange, student }: { open: boolean; on
   // Start fresh every time the form opens (it's opened by the parent, not by Radix).
   useEffect(() => {
     if (!open) return;
-    setF(init(student));
+    const base = init(student);
+    setF(
+      !student && prefill
+        ? {
+            ...base,
+            parent_name: prefill.parent_name ?? "",
+            parent_phone: prefill.parent_phone ?? "",
+            subjects: prefill.subjects ?? "",
+            grade: prefill.grade != null ? String(prefill.grade) : "",
+            school: prefill.school ?? "",
+          }
+        : base,
+    );
     setFeeFrom("this");
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [open, student?.id]);
@@ -102,11 +136,18 @@ export function StudentForm({ open, onOpenChange, student }: { open: boolean; on
             );
       if (h.error) { setSaving(false); toast.error(t.feeChangeErr); return; }
     }
-    const { error } = student
-      ? await supabase.from("students").update(row).eq("id", student.id)
-      : await supabase.from("students").insert(row);
+    let newId: string | null = null;
+    let error: unknown = null;
+    if (student) {
+      ({ error } = await supabase.from("students").update(row).eq("id", student.id));
+    } else {
+      const ins = await supabase.from("students").insert(row).select("id").single();
+      error = ins.error;
+      newId = ins.data?.id ?? null;
+    }
     setSaving(false);
     if (error) { toast.error(t.couldNotSavePlan); return; }
+    if (newId) onSaved?.(newId);
     toast.success(student ? t.studentUpdated : t.studentAdded(row.name));
     refresh();
     if (addAnother) {

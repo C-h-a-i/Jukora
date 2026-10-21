@@ -35,6 +35,63 @@ export type Database = {
         }
         Relationships: []
       }
+      enquiries: {
+        Row: {
+          id: string
+          tutor_id: string
+          created_at: string
+          parent_name: string
+          phone: string
+          grade: number | null
+          subject: string
+          place: string
+          level: string | null
+          mode: string | null
+          preferred_time: string
+          message: string
+          consent_at: string
+          status: string
+          status_at: string
+          student_id: string | null
+        }
+        Insert: {
+          id?: string
+          tutor_id?: string
+          created_at?: string
+          parent_name?: string
+          phone?: string
+          grade?: number | null
+          subject?: string
+          place?: string
+          level?: string | null
+          mode?: string | null
+          preferred_time?: string
+          message?: string
+          consent_at?: string
+          status?: string
+          status_at?: string
+          student_id?: string | null
+        }
+        Update: {
+          id?: string
+          tutor_id?: string
+          created_at?: string
+          parent_name?: string
+          phone?: string
+          grade?: number | null
+          subject?: string
+          place?: string
+          level?: string | null
+          mode?: string | null
+          preferred_time?: string
+          message?: string
+          consent_at?: string
+          status?: string
+          status_at?: string
+          student_id?: string | null
+        }
+        Relationships: []
+      }
       fee_changes: {
         Row: {
           created_at: string
@@ -611,6 +668,24 @@ export type Database = {
       }
       sitemap_entries: { Args: never; Returns: { path: string; lastmod: string }[] }
       get_place: { Args: { _kind: string; _slug: string }; Returns: Json }
+      create_enquiry: {
+        Args: {
+          _slug: string
+          _name: string
+          _phone: string
+          _consent: boolean
+          _grade?: number | null
+          _subject?: string
+          _place?: string
+          _level?: string | null
+          _mode?: string | null
+          _preferred_time?: string
+          _message?: string
+        }
+        Returns: Json
+      }
+      record_profile_view: { Args: { _slug: string; _visitor: string }; Returns: undefined }
+      get_my_growth: { Args: never; Returns: Json }
       request_tutor: {
         Args: {
           _name: string

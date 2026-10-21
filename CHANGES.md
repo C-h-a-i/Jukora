@@ -216,6 +216,40 @@ Migration: `0018_profile_page.sql`.
 
 ---
 
+## Phase 5: Enquiries
+
+**For parents.** "Enquire on WhatsApp" on a tutor's page now opens a short form: name,
+WhatsApp number, child's class, subject, how the child is doing, school/apartment, where classes
+should happen, preferred time, a note, and a consent tick. Tapping **Continue on WhatsApp** saves
+the enquiry and opens WhatsApp with all of it written out, ready to send. If saving fails for any
+reason, WhatsApp still opens, so a parent is never blocked. A "Skip and message directly" link is
+always there too.
+
+**For tutors: the Enquiries tab.** A new tab lists every enquiry with a simple pipeline:
+**New → Contacted → Demo class → Joined**, or **Not joining**. The counts double as filters.
+Tapping WhatsApp on a new enquiry moves it to Contacted automatically. When an enquiry is marked
+**Joined**, the add-student form opens already filled in (parent name, number, class, subject,
+school), and the enquiry is linked to the new student.
+
+**Privacy and limits.**
+- Enquiries are stored in a new `enquiries` table that only that tutor can read. Parents create
+  them only through `create_enquiry` (consent required). Tutors can change status and delete,
+  but can't edit what the parent wrote.
+- Limits: one enquiry per parent per tutor per day, 5 per parent per day, 100 per tutor per day.
+- **Purge:** closed enquiries (joined / not joining) are deleted 6 months after closing, and
+  everything after 12 months. This runs automatically whenever a new enquiry arrives.
+
+**Profile views.** Each visit to a tutor's page counts once per visitor per day. The browser
+keeps a random ID; the database stores only a SHA-256 hash of (ID + tutor + day) for two days,
+then just the daily total. No IP addresses are stored. A tutor viewing their own page doesn't
+count. `get_my_growth()` returns views (7 and 30 days) and enquiry counts for the Home screen.
+
+The privacy policy now covers enquiries and page views.
+
+Migration: `0019_enquiries_and_views.sql`.
+
+---
+
 ## Notes on migration history (not rewritten)
 
 These are documented rather than "fixed", because rewriting already-applied history would

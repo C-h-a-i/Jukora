@@ -43,6 +43,16 @@ function Privacy() {
         and an optional note), only after they agree. We show the request to tutors on FeeBook whose subjects and
         classes match, so those tutors can contact them on WhatsApp. Requests are deleted after 90 days.
       </p>
+      <p>
+        <b>Enquiries.</b> When a parent enquires from a tutor's page, we store their name, WhatsApp number and the
+        details they enter, only after they agree, and show them only to that tutor. Enquiries are deleted 6 months
+        after the tutor closes them, and in any case after 12 months.
+      </p>
+      <p>
+        <b>Page views.</b> To show tutors how many people viewed their page, the browser keeps a random ID. We store
+        only a one-way scrambled (hashed) version of it for two days, and only daily totals after that. We never store
+        IP addresses for this.
+      </p>
 
       <h2>How we use it</h2>
       <ul>
