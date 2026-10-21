@@ -7,6 +7,8 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { useAppData, useRefresh } from "@/lib/app-data";
+import { LanguageSwitcher } from "@/components/LanguageSwitcher";
+import { useT } from "@/lib/i18n";
 
 export const Route = createFileRoute("/_authenticated/onboarding")({
   head: () => ({ meta: [{ title: "Welcome — FeeBook" }] }),
@@ -15,6 +17,7 @@ export const Route = createFileRoute("/_authenticated/onboarding")({
 
 function Onboarding() {
   const { data } = useAppData();
+  const { t, lang } = useT();
   const refresh = useRefresh();
   const navigate = useNavigate();
   const [name, setName] = useState("");
@@ -23,12 +26,14 @@ function Onboarding() {
   useEffect(() => { if (data?.profile?.full_name) setName(data.profile.full_name); }, [data?.profile?.full_name]);
 
   async function go() {
-    if (!name.trim()) { toast.error("Please enter your name"); return; }
-    if (!type) { toast.error("Please choose one option"); return; }
+    if (!name.trim()) { toast.error(t.enterYourName); return; }
+    if (!type) { toast.error(t.chooseOption); return; }
     setBusy(true);
     const { error } = await supabase.from("profiles").update({ full_name: name.trim(), user_type: type }).eq("id", data!.userId);
     setBusy(false);
-    if (error) { toast.error("Could not save"); return; }
+    if (error) { toast.error(t.couldNotSave); return; }
+    // Message parents in the same language the tutor chose for the app (ignored if not supported yet).
+    if (lang !== "en") await supabase.from("profiles").update({ message_language: lang }).eq("id", data!.userId);
     await refresh();
     navigate({ to: "/home" });
   }
@@ -48,20 +53,21 @@ function Onboarding() {
 
   return (
     <div className="mx-auto flex min-h-screen max-w-md flex-col justify-center gap-6 px-5 py-10">
+      <LanguageSwitcher className="self-start" />
       <div>
-        <h1 className="text-2xl font-bold">Welcome to FeeBook 👋</h1>
-        <p className="text-muted-foreground">Two quick questions and you're ready.</p>
+        <h1 className="text-2xl font-bold">{t.welcome}</h1>
+        <p className="text-muted-foreground">{t.twoQuestions}</p>
       </div>
       <div className="space-y-1.5">
-        <Label htmlFor="n">Your name</Label>
-        <Input id="n" value={name} onChange={(e) => setName(e.target.value)} placeholder="e.g. Anita Ma'am" className="h-12" />
-        <p className="text-xs text-muted-foreground">Parents will see this in reminders.</p>
+        <Label htmlFor="n">{t.yourName}</Label>
+        <Input id="n" value={name} onChange={(e) => setName(e.target.value)} placeholder={t.namePh} className="h-12" />
+        <p className="text-sm text-muted-foreground">{t.nameNote}</p>
       </div>
       <div className="space-y-3">
-        {opt("tutor", GraduationCap, "I'm an independent tutor", "I teach a few students, each with their own fee.")}
-        {opt("centre", School, "I run a tuition centre", "I have batches of students.")}
+        {opt("tutor", GraduationCap, t.iAmTutor, t.iAmTutorSub)}
+        {opt("centre", School, t.iRunCentre, t.iRunCentreSub)}
       </div>
-      <Button size="lg" disabled={busy || !data} onClick={go}>Continue</Button>
+      <Button size="lg" disabled={busy || !data} onClick={go}>{t.continue}</Button>
     </div>
   );
 }

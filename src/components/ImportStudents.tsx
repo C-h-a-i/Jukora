@@ -11,6 +11,7 @@ import { useAppData, useRefresh } from "@/lib/app-data";
 import { todayISO } from "@/lib/fees";
 import { rupees } from "@/lib/format";
 import { parseStudentList } from "@/lib/import";
+import { useT } from "@/lib/i18n";
 
 const EXAMPLE = `Riya Sharma, Mrs Sharma, 98765 43210, 1500
 Arjun Rao, Mr Rao, 91234 56789, 2000
@@ -19,6 +20,7 @@ Kiran 99887 76655 ₹1800`;
 /** Add many students at once from a pasted list or a CSV file. */
 export function ImportStudents({ open, onOpenChange }: { open: boolean; onOpenChange: (o: boolean) => void }) {
   const { data, usesBatches } = useAppData();
+  const { t } = useT();
   const refresh = useRefresh();
   const [text, setText] = useState("");
   const [defaultFee, setDefaultFee] = useState("");
@@ -44,7 +46,7 @@ export function ImportStudents({ open, onOpenChange }: { open: boolean; onOpenCh
     e.target.value = "";
     if (!f) return;
     if (/\.xlsx?$/i.test(f.name)) {
-      toast.error("For Excel files: select your rows in Excel, copy, and paste them here. Or save the file as CSV.");
+      toast.error(t.excelHint);
       return;
     }
     setText(await f.text());
@@ -52,7 +54,7 @@ export function ImportStudents({ open, onOpenChange }: { open: boolean; onOpenCh
 
   async function importAll() {
     const due = Number(dueDay);
-    if (!(due >= 1 && due <= 28)) { toast.error("Due day must be between 1 and 28"); return; }
+    if (!(due >= 1 && due <= 28)) { toast.error(t.dueRange); return; }
     if (ready.length === 0) return;
     setSaving(true);
     const records = ready.map((r) => ({
@@ -69,13 +71,13 @@ export function ImportStudents({ open, onOpenChange }: { open: boolean; onOpenCh
       const { error } = await supabase.from("students").insert(records.slice(i, i + 100));
       if (error) {
         setSaving(false);
-        toast.error(i === 0 ? "Could not add students. Your plan may have ended." : `Added ${i} students, then something went wrong. Please try the rest again.`);
+        toast.error(i === 0 ? t.couldNotAdd : t.partialFail(i));
         refresh();
         return;
       }
     }
     setSaving(false);
-    toast.success(`${records.length} student${records.length === 1 ? "" : "s"} added`);
+    toast.success(t.addedN(records.length));
     setText("");
     refresh();
     onOpenChange(false);
@@ -85,55 +87,52 @@ export function ImportStudents({ open, onOpenChange }: { open: boolean; onOpenCh
     <Sheet open={open} onOpenChange={onOpenChange}>
       <SheetContent side="bottom" className="mx-auto max-h-[94vh] max-w-xl overflow-y-auto rounded-t-3xl">
         <SheetHeader>
-          <SheetTitle>Add many students</SheetTitle>
+          <SheetTitle>{t.importTitle}</SheetTitle>
         </SheetHeader>
         <div className="space-y-4 px-4 pb-6">
-          <p className="text-sm text-muted-foreground">
-            Paste your list below, one student per line: name, parent name, WhatsApp number and monthly fee. From
-            Excel or Google Sheets, just select the rows, copy, and paste here.
-          </p>
+          <p className="text-sm text-muted-foreground">{t.importIntro}</p>
           <Textarea
             value={text}
             onChange={(e) => setText(e.target.value)}
             placeholder={EXAMPLE}
             rows={7}
             className="font-mono text-sm"
-            aria-label="Student list"
+            aria-label={t.studentList}
           />
           <div className="flex flex-wrap gap-2">
             <Button asChild variant="outline" size="sm">
               <label className="cursor-pointer">
-                <FileUp /> Upload CSV file
+                <FileUp /> {t.uploadCsv}
                 <input type="file" accept=".csv,.txt,text/csv,text/plain,.xls,.xlsx" className="sr-only" onChange={readFile} />
               </label>
             </Button>
             {!text && (
               <Button variant="ghost" size="sm" onClick={() => setText(EXAMPLE)}>
-                <Copy /> Try the example
+                <Copy /> {t.tryExample}
               </Button>
             )}
           </div>
 
           <div className="grid grid-cols-2 gap-3">
             <div className="space-y-1.5">
-              <Label htmlFor="imp-fee">Fee if not in the list (₹)</Label>
-              <Input id="imp-fee" inputMode="numeric" value={defaultFee} placeholder="e.g. 1500" onChange={(e) => setDefaultFee(e.target.value.replace(/\D/g, ""))} className="h-11" />
+              <Label htmlFor="imp-fee">{t.feeIfMissing}</Label>
+              <Input id="imp-fee" inputMode="numeric" value={defaultFee} placeholder={t.feeIfMissingPh} onChange={(e) => setDefaultFee(e.target.value.replace(/\D/g, ""))} className="h-11" />
             </div>
             <div className="space-y-1.5">
-              <Label htmlFor="imp-due">Due day of month</Label>
+              <Label htmlFor="imp-due">{t.dueDayOfMonth}</Label>
               <Input id="imp-due" inputMode="numeric" value={dueDay} onChange={(e) => setDueDay(e.target.value.replace(/\D/g, ""))} className="h-11" />
             </div>
             {usesBatches && (
               <div className="col-span-2 space-y-1.5">
-                <Label htmlFor="imp-batch">Batch for all of them (optional)</Label>
+                <Label htmlFor="imp-batch">{t.batchForAll}</Label>
                 <select id="imp-batch" value={batchId} onChange={(e) => setBatchId(e.target.value)} className="h-11 w-full rounded-md border bg-card px-3">
-                  <option value="">No batch</option>
+                  <option value="">{t.noBatch}</option>
                   {data?.batches.map((b) => <option key={b.id} value={b.id}>{b.name}</option>)}
                 </select>
               </div>
             )}
             <div className="col-span-2 space-y-1.5">
-              <Label htmlFor="imp-join">Joining date</Label>
+              <Label htmlFor="imp-join">{t.joiningDate}</Label>
               <Input id="imp-join" type="date" value={joining} onChange={(e) => setJoining(e.target.value)} className="h-11" />
             </div>
           </div>
@@ -141,9 +140,9 @@ export function ImportStudents({ open, onOpenChange }: { open: boolean; onOpenCh
           {rows.length > 0 && (
             <div className="space-y-2">
               <p className="text-sm font-semibold">
-                {ready.length} ready to add
-                {broken.length > 0 && ` · ${broken.length} need fixing`}
-                {dupes.length > 0 && ` · ${dupes.length} already added`}
+                {t.readyToAdd(ready.length)}
+                {broken.length > 0 && t.needFixing(broken.length)}
+                {dupes.length > 0 && t.alreadyAddedCount(dupes.length)}
               </p>
               <div className="max-h-72 divide-y overflow-y-auto rounded-xl border bg-card">
                 {rows.map((r) => (
@@ -155,24 +154,28 @@ export function ImportStudents({ open, onOpenChange }: { open: boolean; onOpenCh
                     )}
                     <div className="min-w-0 flex-1">
                       <p className="truncate font-medium">
-                        {r.name || <span className="text-muted-foreground">Line {r.line}</span>}
+                        {r.name || <span className="text-muted-foreground">{t.lineN(r.line)}</span>}
                         {r.parent && <span className="font-normal text-muted-foreground"> · {r.parent}</span>}
                       </p>
                       <p className={`text-sm ${r.error ? "text-destructive" : "text-muted-foreground"}`}>
-                        {r.error ?? (r.duplicate ? "Already in FeeBook, will be skipped" : `+91 ${r.phone} · ${rupees(r.fee ?? 0)}/month`)}
+                        {r.error
+                          ? (t.importErrors[r.error] ?? r.error)
+                          : r.duplicate
+                            ? t.alreadyInFeeBook
+                            : `+91 ${r.phone} · ${rupees(r.fee ?? 0)}${t.perMonth}`}
                       </p>
                     </div>
                   </div>
                 ))}
               </div>
               {broken.length > 0 && (
-                <p className="text-sm text-muted-foreground">Fix those lines above, or leave them: only the ready ones are added.</p>
+                <p className="text-sm text-muted-foreground">{t.fixHint}</p>
               )}
             </div>
           )}
 
           <Button size="lg" className="w-full" disabled={saving || ready.length === 0} onClick={importAll}>
-            {saving ? "Adding…" : ready.length ? `Add ${ready.length} student${ready.length === 1 ? "" : "s"}` : "Add students"}
+            {saving ? t.adding : ready.length ? t.addNStudents(ready.length) : t.addStudents}
           </Button>
         </div>
       </SheetContent>

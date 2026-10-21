@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Download, Share, X } from "lucide-react";
 import { Card } from "@/components/AppShell";
 import { Button } from "@/components/ui/button";
+import { useT } from "@/lib/i18n";
 
 // Chrome/Android fires this event when the app can be installed.
 interface InstallPromptEvent extends Event {
@@ -56,10 +57,15 @@ function useInstall() {
 }
 
 function IosSteps() {
+  const { t } = useT();
+  const [a, share, b, add, c] = t.iosSteps;
   return (
     <p className="text-sm text-muted-foreground">
-      On iPhone: tap <Share className="inline size-4 align-text-bottom" /> <b>Share</b> in Safari, then{" "}
-      <b>Add to Home Screen</b>.
+      {a}
+      <Share className="inline size-4 align-text-bottom" /> <b>{share}</b>
+      {b}
+      <b>{add}</b>
+      {c}
     </p>
   );
 }
@@ -67,6 +73,7 @@ function IosSteps() {
 /** Dismissible card for the home screen. */
 export function InstallCard() {
   const { canPrompt, showIosHelp, install } = useInstall();
+  const { t } = useT();
   const [hidden, setHidden] = useState(() => {
     try {
       return localStorage.getItem("feebook-install-dismissed") === "1";
@@ -85,15 +92,16 @@ export function InstallCard() {
   };
   return (
     <Card className="relative space-y-2 pr-10">
-      <button aria-label="Dismiss" onClick={dismiss} className="absolute right-3 top-3 text-muted-foreground">
+      <button aria-label={t.dismiss} onClick={dismiss} className="absolute right-3 top-3 text-muted-foreground">
         <X className="size-4" />
       </button>
       <p className="text-sm">
-        <b>Install FeeBook</b> on your phone for one-tap access, like any other app.
+        <b>{t.installCard[0]}</b>
+        {t.installCard[1]}
       </p>
       {canPrompt ? (
         <Button size="sm" onClick={install}>
-          <Download /> Install app
+          <Download /> {t.installApp}
         </Button>
       ) : (
         <IosSteps />
@@ -105,10 +113,11 @@ export function InstallCard() {
 /** Row for the settings page; stays available after the home card is dismissed. */
 export function InstallSetting() {
   const { installed, canPrompt, showIosHelp, install } = useInstall();
+  const { t } = useT();
   if (installed || (!canPrompt && !showIosHelp)) return null;
   return canPrompt ? (
     <Button variant="outline" className="w-full justify-start" onClick={install}>
-      <Download /> Install FeeBook app
+      <Download /> {t.installFeeBook}
     </Button>
   ) : (
     <Card>

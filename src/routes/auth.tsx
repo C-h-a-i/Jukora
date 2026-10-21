@@ -7,6 +7,8 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Eye, EyeOff } from "lucide-react";
 import { SUPPORT_WA_LINK } from "@/lib/config";
+import { LanguageSwitcher } from "@/components/LanguageSwitcher";
+import { getT, useT } from "@/lib/i18n";
 
 export const Route = createFileRoute("/auth")({
   head: () => ({
@@ -22,6 +24,7 @@ export const Route = createFileRoute("/auth")({
 
 function AuthPage() {
   const navigate = useNavigate();
+  const { t } = useT();
   const [mode, setMode] = useState<"signup" | "signin">("signup");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -44,18 +47,21 @@ function AuthPage() {
       setBusy(false);
       if (error) { toast.error(friendlyAuthError(error.message)); return; }
       if (data.session) navigate({ to: "/onboarding" });
-      else toast.error("Could not create account. Try signing in.");
+      else toast.error(t.couldNotCreate);
     } else {
       const { error } = await supabase.auth.signInWithPassword({ email, password });
       setBusy(false);
-      if (error) { toast.error("Wrong email or password"); return; }
+      if (error) { toast.error(t.wrongPw); return; }
       navigate({ to: "/home" });
     }
   }
 
   return (
     <div className="mx-auto flex min-h-screen max-w-md flex-col justify-center gap-6 px-5 py-10">
-      <Link to="/" className="font-display text-2xl font-bold text-primary">FeeBook</Link>
+      <div className="flex items-center justify-between gap-2">
+        <Link to="/" className="font-display text-2xl font-bold text-primary">FeeBook</Link>
+        <LanguageSwitcher />
+      </div>
       {sent ? (
         <div className="space-y-3 rounded-2xl border bg-card p-6 shadow-soft">
           <h1 className="text-xl font-bold">Check your email</h1>
@@ -65,15 +71,15 @@ function AuthPage() {
       ) : (
         <form onSubmit={submit} className="space-y-4 rounded-2xl border bg-card p-6 shadow-soft">
           <div>
-            <h1 className="text-xl font-bold">{mode === "signup" ? "Start your free trial" : "Welcome back"}</h1>
-            <p className="text-sm text-muted-foreground">{mode === "signup" ? "7 days free. No card needed." : "Sign in to your account."}</p>
+            <h1 className="text-xl font-bold">{mode === "signup" ? t.startTrialTitle : t.welcomeBack}</h1>
+            <p className="text-sm text-muted-foreground">{mode === "signup" ? t.startTrialSub : t.signInSub}</p>
           </div>
           <div className="space-y-1.5">
-            <Label htmlFor="email">Email</Label>
+            <Label htmlFor="email">{t.email}</Label>
             <Input id="email" type="email" required value={email} onChange={(e) => setEmail(e.target.value)} className="h-12" />
           </div>
           <div className="space-y-1.5">
-            <Label htmlFor="pw">Password</Label>
+            <Label htmlFor="pw">{t.password}</Label>
             <div className="relative">
               <Input
                 id="pw"
@@ -87,34 +93,36 @@ function AuthPage() {
               <button
                 type="button"
                 onClick={() => setShowPw(!showPw)}
-                aria-label={showPw ? "Hide password" : "Show password"}
+                aria-label={showPw ? t.hidePw : t.showPw}
                 className="absolute right-0 top-0 flex h-12 w-12 items-center justify-center text-muted-foreground"
               >
                 {showPw ? <EyeOff className="size-5" /> : <Eye className="size-5" />}
               </button>
             </div>
-            {mode === "signup" && <p className="text-sm text-muted-foreground">At least 6 characters.</p>}
+            {mode === "signup" && <p className="text-sm text-muted-foreground">{t.pwHint}</p>}
           </div>
           <Button type="submit" size="lg" className="w-full" disabled={busy}>
-            {busy ? "Please wait…" : mode === "signup" ? "Create account" : "Sign in"}
+            {busy ? t.pleaseWait : mode === "signup" ? t.createAccount : t.signIn}
           </Button>
           {mode === "signin" && (
             <p className="text-center text-sm text-muted-foreground">
-              Forgot your password?{" "}
+              {t.forgotPw}{" "}
               <a href={SUPPORT_WA_LINK} target="_blank" rel="noreferrer" className="font-semibold text-primary">
-                Message us on WhatsApp
+                {t.messageUsWa}
               </a>
             </p>
           )}
           {mode === "signup" && (
             <p className="text-center text-xs text-muted-foreground">
-              By creating an account you agree to the{" "}
-              <Link to="/terms" className="underline">Terms</Link> and{" "}
-              <Link to="/privacy" className="underline">Privacy Policy</Link>.
+              {t.agree[0]}
+              <Link to="/terms" className="underline">{t.terms}</Link>
+              {t.agree[1]}
+              <Link to="/privacy" className="underline">{t.privacyPolicy}</Link>
+              {t.agree[2]}
             </p>
           )}
           <button type="button" className="w-full text-sm text-primary" onClick={() => setMode(mode === "signup" ? "signin" : "signup")}>
-            {mode === "signup" ? "Already have an account? Sign in" : "New here? Start free trial"}
+            {mode === "signup" ? t.haveAccount : t.newHere}
           </button>
         </form>
       )}
@@ -124,10 +132,11 @@ function AuthPage() {
 
 /** Plain-language versions of the login provider's error messages. */
 function friendlyAuthError(msg: string) {
+  const t = getT();
   const m = msg.toLowerCase();
-  if (m.includes("at least 6")) return "Please use a password with at least 6 characters.";
-  if (m.includes("weak") || m.includes("guess")) return "Please choose a slightly different password.";
-  if (m.includes("already registered") || m.includes("already exists")) return "This email already has an account. Tap Sign in below.";
-  if (m.includes("invalid") && m.includes("email")) return "Please check the email address.";
+  if (m.includes("at least 6")) return t.pwShort;
+  if (m.includes("weak") || m.includes("guess")) return t.pwWeak;
+  if (m.includes("already registered") || m.includes("already exists")) return t.emailTaken;
+  if (m.includes("invalid") && m.includes("email")) return t.emailBad;
   return msg;
 }

@@ -14,16 +14,18 @@ import { useAppData, useRefresh, useWriteGuard } from "@/lib/app-data";
 import { InstallSetting } from "@/components/InstallApp";
 import { fmtDate, isValidUpiId } from "@/lib/format";
 import { LANGS } from "@/lib/lang";
+import { useT } from "@/lib/i18n";
+import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 
 export const Route = createFileRoute("/_authenticated/settings")({
   head: () => ({ meta: [{ title: "Settings — FeeBook" }] }),
   component: SettingsPage,
 });
 
-const statusLabel = { trial: "Free trial", pending: "Payment pending", active: "Active", expired: "Expired" };
 
 function SettingsPage() {
   const { data, access, usesBatches } = useAppData();
+  const { t, locale } = useT();
   const refresh = useRefresh();
   const guard = useWriteGuard();
   const qc = useQueryClient();
@@ -42,14 +44,14 @@ function SettingsPage() {
     message_language?: string;
   }) {
     const { error } = await supabase.from("profiles").update(patch).eq("id", data!.userId);
-    if (error) { toast.error("Could not save"); return; }
-    toast.success("Saved");
+    if (error) { toast.error(t.couldNotSave); return; }
+    toast.success(t.saved);
     refresh();
   }
   function saveUpi() {
     const v = upi.trim();
     if (v && !isValidUpiId(v)) {
-      toast.error("That doesn't look like a UPI ID. It should look like name@okhdfcbank or 98xxxxxxxx@ybl");
+      toast.error(t.upiInvalid);
       return;
     }
     updateProfile({ upi_id: v || null });
@@ -57,13 +59,13 @@ function SettingsPage() {
   async function addBatch() {
     if (!batchName.trim()) return;
     const { error } = await supabase.from("batches").insert({ name: batchName.trim() });
-    if (error) { toast.error("Could not add batch"); return; }
+    if (error) { toast.error(t.couldNotAddBatch); return; }
     setBatchName("");
     refresh();
   }
   async function removeBatch(id: string) {
     const { error } = await supabase.from("batches").delete().eq("id", id);
-    if (error) { toast.error("Could not remove batch"); return; }
+    if (error) { toast.error(t.couldNotRemoveBatch); return; }
     refresh();
   }
   async function signOut() {
@@ -75,40 +77,45 @@ function SettingsPage() {
 
   const sub = data?.subscription;
   return (
-    <AppShell title="Settings">
+    <AppShell title={t.settings}>
       {data && (
         <div className="space-y-4">
           <Card className="space-y-3">
-            <h2 className="font-bold">Plan</h2>
+            <h2 className="font-bold">{t.appLanguage}</h2>
+            <LanguageSwitcher />
+          </Card>
+
+          <Card className="space-y-3">
+            <h2 className="font-bold">{t.plan}</h2>
             <div className="flex items-center justify-between text-sm">
-              <span className="text-muted-foreground">Status</span>
-              <b>{statusLabel[access.mode]}</b>
+              <span className="text-muted-foreground">{t.statusLabel}</span>
+              <b>{t.planStatus[access.mode]}</b>
             </div>
-            {access.mode === "trial" && access.endsAt && <Line label="Trial ends" value={fmtDate(access.endsAt)} />}
-            {sub?.paid_until && <Line label="Paid month ends" value={fmtDate(sub.paid_until)} />}
-            {access.mode === "pending" && access.endsAt && <Line label="Verifying until" value={fmtDate(access.endsAt)} />}
+            {access.mode === "trial" && access.endsAt && <Line label={t.trialEnds} value={fmtDate(access.endsAt, locale)} />}
+            {sub?.paid_until && <Line label={t.paidMonthEnds} value={fmtDate(sub.paid_until, locale)} />}
+            {access.mode === "pending" && access.endsAt && <Line label={t.verifyingUntil} value={fmtDate(access.endsAt, locale)} />}
             {access.mode !== "pending" && (
-              <Button asChild className="w-full"><Link to="/pay">Renew — ₹{PLAN_PRICE}</Link></Button>
+              <Button asChild className="w-full"><Link to="/pay">{t.renewPrice(PLAN_PRICE)}</Link></Button>
             )}
           </Card>
 
           <InstallSetting />
-          <Button asChild variant="outline" className="w-full justify-start"><Link to="/summary"><BarChart3 /> Monthly summary</Link></Button>
+          <Button asChild variant="outline" className="w-full justify-start"><Link to="/summary"><BarChart3 /> {t.monthlySummary}</Link></Button>
           {data.isAdmin && (
             <Button asChild variant="outline" className="w-full justify-start"><Link to="/admin"><ShieldCheck /> Admin: pending payments</Link></Button>
           )}
 
           <Card className="space-y-3">
-            <h2 className="font-bold">Profile</h2>
+            <h2 className="font-bold">{t.profile}</h2>
             <div className="space-y-1.5">
-              <Label>Your name (shown in WhatsApp messages)</Label>
+              <Label>{t.nameInMessages}</Label>
               <div className="flex gap-2">
                 <Input value={name} onChange={(e) => setName(e.target.value)} className="h-11" />
-                <Button onClick={() => updateProfile({ full_name: name.trim() })}>Save</Button>
+                <Button onClick={() => updateProfile({ full_name: name.trim() })}>{t.save}</Button>
               </div>
             </div>
             <div className="space-y-1.5">
-              <Label htmlFor="upi">Your UPI ID (for parents to pay you)</Label>
+              <Label htmlFor="upi">{t.upiLabel}</Label>
               <div className="flex gap-2">
                 <Input
                   id="upi"
@@ -118,15 +125,12 @@ function SettingsPage() {
                   autoCapitalize="none"
                   className="h-11"
                 />
-                <Button onClick={saveUpi}>Save</Button>
+                <Button onClick={saveUpi}>{t.save}</Button>
               </div>
-              <p className="text-xs text-muted-foreground">
-                Reminders will include a "Pay now" link that opens the parent's UPI app with the exact amount filled in.
-                Parents will see your name and this UPI ID.
-              </p>
+              <p className="text-sm text-muted-foreground">{t.upiHelp}</p>
             </div>
             <div className="space-y-1.5">
-              <Label>Language for messages to parents</Label>
+              <Label>{t.msgLanguage}</Label>
               <div className="grid grid-cols-3 gap-2">
                 {LANGS.map((l) => (
                   <Button
@@ -138,21 +142,19 @@ function SettingsPage() {
                   </Button>
                 ))}
               </div>
-              <p className="text-sm text-muted-foreground">
-                Reminders, receipts and the payment page. You can also choose a different language for each student.
-              </p>
+              <p className="text-sm text-muted-foreground">{t.msgLanguageHelp}</p>
             </div>
             <p className="text-sm text-muted-foreground">{data.profile?.email}</p>
             <div className="grid grid-cols-2 gap-2">
-              {(["tutor", "centre"] as const).map((t) => (
-                <Button key={t} variant={data.profile?.user_type === t ? "default" : "outline"} onClick={() => updateProfile({ user_type: t })}>
-                  {t === "tutor" ? "Independent tutor" : "Tuition centre"}
+              {(["tutor", "centre"] as const).map((ut) => (
+                <Button key={ut} variant={data.profile?.user_type === ut ? "default" : "outline"} onClick={() => updateProfile({ user_type: ut })}>
+                  {ut === "tutor" ? t.independentTutor : t.tuitionCentre}
                 </Button>
               ))}
             </div>
             {data.profile?.user_type === "tutor" && (
               <div className="flex items-center justify-between">
-                <Label htmlFor="be">Use batches</Label>
+                <Label htmlFor="be">{t.useBatches}</Label>
                 <Switch id="be" checked={data.profile.batches_enabled} onCheckedChange={(v) => updateProfile({ batches_enabled: v })} />
               </div>
             )}
@@ -160,23 +162,23 @@ function SettingsPage() {
 
           {usesBatches && (
             <Card className="space-y-3">
-              <h2 className="font-bold">Batches</h2>
+              <h2 className="font-bold">{t.batches}</h2>
               {data.batches.map((b) => (
                 <div key={b.id} className="flex items-center justify-between">
                   <span>{b.name}</span>
-                  <Button variant="ghost" size="icon" aria-label={`Remove ${b.name}`} onClick={() => guard(() => removeBatch(b.id))}><Trash2 /></Button>
+                  <Button variant="ghost" size="icon" aria-label={t.removeBatch(b.name)} onClick={() => guard(() => removeBatch(b.id))}><Trash2 /></Button>
                 </div>
               ))}
               <div className="flex gap-2">
-                <Input value={batchName} onChange={(e) => setBatchName(e.target.value)} placeholder="e.g. Class 10 Evening" className="h-11" />
-                <Button onClick={() => guard(addBatch)}>Add</Button>
+                <Input value={batchName} onChange={(e) => setBatchName(e.target.value)} placeholder={t.batchPh} className="h-11" />
+                <Button onClick={() => guard(addBatch)}>{t.add}</Button>
               </div>
             </Card>
           )}
 
-          <Button variant="ghost" className="w-full text-destructive" onClick={signOut}>Log out</Button>
+          <Button variant="ghost" className="w-full text-destructive" onClick={signOut}>{t.logOut}</Button>
           <p className="pb-2 text-center text-xs text-muted-foreground">
-            <Link to="/privacy" className="underline">Privacy Policy</Link> · <Link to="/terms" className="underline">Terms</Link>
+            <Link to="/privacy" className="underline">{t.privacyPolicy}</Link> · <Link to="/terms" className="underline">{t.terms}</Link>
           </p>
         </div>
       )}

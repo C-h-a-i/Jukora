@@ -4,6 +4,7 @@ import { ListPlus, Plus, Search } from "lucide-react";
 import { AppShell, Card } from "@/components/AppShell";
 import { StudentForm } from "@/components/StudentForm";
 import { ImportStudents } from "@/components/ImportStudents";
+import { useT } from "@/lib/i18n";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { useAppData, useWriteGuard } from "@/lib/app-data";
@@ -18,6 +19,7 @@ export const Route = createFileRoute("/_authenticated/students/")({
 
 function StudentsPage() {
   const { data, usesBatches } = useAppData();
+  const { t } = useT();
   const guard = useWriteGuard();
   const [q, setQ] = useState("");
   const [status, setStatus] = useState<"active" | "inactive" | "all">("active");
@@ -48,57 +50,58 @@ function StudentsPage() {
 
   return (
     <AppShell
-      title="Students"
-      action={<Button size="sm" onClick={() => guard(() => setAdding(true))}><Plus /> Add</Button>}
+      title={t.students}
+      action={<Button size="sm" onClick={() => guard(() => setAdding(true))}><Plus /> {t.add}</Button>}
     >
       <div className="space-y-3">
         {(data?.students.length ?? 0) < 5 ? (
           <Card className="space-y-2">
             <p className="text-sm">
-              <b>Have a list of students?</b> Paste it from Excel, Google Sheets or WhatsApp and add everyone in one go.
+              <b>{t.haveList[0]}</b>
+              {t.haveList[1]}
             </p>
             <Button size="sm" variant="outline" onClick={() => guard(() => setImporting(true))}>
-              <ListPlus /> Add many at once
+              <ListPlus /> {t.addMany}
             </Button>
           </Card>
         ) : (
           <Button variant="outline" size="sm" className="w-full" onClick={() => guard(() => setImporting(true))}>
-            <ListPlus /> Add many at once
+            <ListPlus /> {t.addMany}
           </Button>
         )}
         <div className="relative">
           <Search className="absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
-          <Input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search name or phone" className="h-11 rounded-xl bg-card pl-9" />
+          <Input value={q} onChange={(e) => setQ(e.target.value)} placeholder={t.searchPh} className="h-11 rounded-xl bg-card pl-9" />
         </div>
         <div className="flex gap-2 overflow-x-auto pb-1">
           <select className={sel} value={status} onChange={(e) => setStatus(e.target.value as typeof status)}>
-            <option value="active">Active</option>
-            <option value="inactive">Inactive</option>
-            <option value="all">All</option>
+            <option value="active">{t.active}</option>
+            <option value="inactive">{t.inactive}</option>
+            <option value="all">{t.all}</option>
           </select>
           {usesBatches && (
             <select className={sel} value={batch} onChange={(e) => setBatch(e.target.value)}>
-              <option value="">All batches</option>
+              <option value="">{t.allBatches}</option>
               {data?.batches.map((b) => <option key={b.id} value={b.id}>{b.name}</option>)}
             </select>
           )}
           {subjects.length > 0 && (
             <select className={sel} value={subject} onChange={(e) => setSubject(e.target.value)}>
-              <option value="">All subjects</option>
+              <option value="">{t.allSubjects}</option>
               {subjects.map((s) => <option key={s}>{s}</option>)}
             </select>
           )}
         </div>
         {list.length === 0 ? (
           <Card className="text-center text-muted-foreground">
-            {data?.students.length ? "No students match." : "No students yet. Tap Add to get started."}
+            {data?.students.length ? t.noMatch : t.noStudents}
           </Card>
         ) : (
           list.map((s) => (
             <Link key={s.id} to="/students/$id" params={{ id: s.id }} className="block">
               <Card className="flex items-center justify-between gap-3 p-3.5">
                 <div className="min-w-0">
-                  <p className="truncate font-semibold">{s.name}{!s.active && <span className="ml-2 text-xs text-muted-foreground">(inactive)</span>}</p>
+                  <p className="truncate font-semibold">{s.name}{!s.active && <span className="ml-2 text-sm text-muted-foreground">{t.inactiveTag}</span>}</p>
                   <p className="truncate text-sm text-muted-foreground">
                     {[s.subjects.join(", "), usesBatches && data?.batches.find((b) => b.id === s.batch_id)?.name].filter(Boolean).join(" · ") || s.parent_name}
                   </p>
@@ -106,7 +109,7 @@ function StudentsPage() {
                 <div className="text-right">
                   <p className="font-display font-bold">{rupees(s.monthly_fee)}</p>
                   <div className="mt-1 flex items-center justify-end gap-2">
-                    <span className="text-sm text-muted-foreground">due {ordinal(s.due_day)}</span>
+                    <span className="text-sm text-muted-foreground">{t.dueDay(s.due_day)}</span>
                     {s.active && statusById.get(s.id) && <StatusPill status={statusById.get(s.id)!} />}
                   </div>
                 </div>

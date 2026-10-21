@@ -4,6 +4,7 @@ import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 import type { FeeChange, Payment, Reminder, Student } from "./fees";
 import { getAccess, type Subscription } from "./subscription";
+import { getT } from "./i18n";
 
 export interface Profile {
   id: string;
@@ -72,7 +73,7 @@ export function useWriteGuard() {
   const navigate = useNavigate();
   return (fn: () => void) => {
     if (!access.canWrite) {
-      toast("Your plan has ended. Renew to add or edit.");
+      toast(getT().planEndedToast);
       navigate({ to: "/paywall" });
       return;
     }

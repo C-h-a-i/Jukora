@@ -4,16 +4,26 @@ import { Home, Users, Send, Settings, Loader2 } from "lucide-react";
 import { useEffect, type ReactNode } from "react";
 import { useAppData } from "@/lib/app-data";
 import { fmtDate } from "@/lib/format";
+import { useT, type Dict } from "@/lib/i18n";
 
 const tabs = [
-  { to: "/home", label: "Home", icon: Home },
-  { to: "/students", label: "Students", icon: Users },
-  { to: "/remind", label: "Remind", icon: Send },
-  { to: "/settings", label: "Settings", icon: Settings },
+  { to: "/home", label: "tabHome", icon: Home },
+  { to: "/students", label: "tabStudents", icon: Users },
+  { to: "/remind", label: "tabRemind", icon: Send },
+  { to: "/settings", label: "tabSettings", icon: Settings },
 ] as const;
+
+/** Translate the server's English plan notices. */
+function noticeText(notice: string | null | undefined, t: Dict) {
+  if (!notice) return t.planEndedView;
+  if (notice.startsWith("We could not verify")) return t.noticeRejected;
+  if (notice.startsWith("Payment received")) return t.noticeReceived;
+  return notice;
+}
 
 export function AppShell({ title, children, action }: { title: string; children: ReactNode; action?: ReactNode }) {
   const { data, isLoading, error, access } = useAppData();
+  const { t } = useT();
   const navigate = useNavigate();
 
   useEffect(() => {
@@ -35,22 +45,22 @@ export function AppShell({ title, children, action }: { title: string; children:
             <Loader2 className="size-6 animate-spin" />
           </div>
         ) : error ? (
-          <p className="py-10 text-center text-destructive">Could not load your data. Please refresh.</p>
+          <p className="py-10 text-center text-destructive">{t.couldNotLoad}</p>
         ) : (
           children
         )}
       </main>
       <nav className="fixed inset-x-0 bottom-0 z-30 border-t bg-card">
         <div className="mx-auto grid max-w-xl grid-cols-4">
-          {tabs.map((t) => (
+          {tabs.map((tab) => (
             <Link
-              key={t.to}
-              to={t.to}
+              key={tab.to}
+              to={tab.to}
               className="flex flex-col items-center gap-1 py-2.5 text-xs font-medium text-muted-foreground"
               activeProps={{ className: "text-primary" }}
             >
-              <t.icon className="size-5" />
-              {t.label}
+              <tab.icon className="size-5" />
+              {t[tab.label]}
             </Link>
           ))}
         </div>
@@ -62,12 +72,13 @@ export function AppShell({ title, children, action }: { title: string; children:
 
 function PlanBanner() {
   const { access, data } = useAppData();
+  const { t, locale } = useT();
   const base = "mx-4 mt-3 flex items-center justify-between gap-3 rounded-xl px-4 py-2.5 text-sm";
   if (access.mode === "expired") {
     return (
       <div className={`${base} bg-warning-soft text-warning-foreground`}>
-        <span>{data?.subscription?.notice ?? "Your plan has ended. You can view, but not edit."}</span>
-        <Link to="/paywall" className="shrink-0 font-bold underline">Renew</Link>
+        <span>{noticeText(data?.subscription?.notice, t)}</span>
+        <Link to="/paywall" className="shrink-0 font-bold underline">{t.renew}</Link>
       </div>
     );
   }
@@ -76,26 +87,24 @@ function PlanBanner() {
     return (
       <div className={`${base} ${urgent ? "bg-warning-soft text-warning-foreground" : "bg-primary-soft text-primary"}`}>
         <span>
-          {urgent
-            ? `Your free trial ends in ${access.daysLeft} day${access.daysLeft === 1 ? "" : "s"}.`
-            : `Free trial: ${access.daysLeft} days left`}
+          {urgent ? t.trialEndsIn(access.daysLeft) : t.trialLeft(access.daysLeft)}
         </span>
-        {urgent && <Link to="/pay" className="shrink-0 font-bold underline">Pay ₹{PLAN_PRICE}</Link>}
+        {urgent && <Link to="/pay" className="shrink-0 font-bold underline">{t.payPrice(PLAN_PRICE)}</Link>}
       </div>
     );
   }
   if (access.banner === "renew-soon" && access.endsAt) {
     return (
       <div className={`${base} bg-warning-soft text-warning-foreground`}>
-        <span>Your plan ends on {fmtDate(access.endsAt)}.</span>
-        <Link to="/pay" className="shrink-0 font-bold underline">Renew</Link>
+        <span>{t.planEndsOn(fmtDate(access.endsAt, locale))}</span>
+        <Link to="/pay" className="shrink-0 font-bold underline">{t.renew}</Link>
       </div>
     );
   }
   if (access.banner === "pending") {
     return (
       <div className={`${base} bg-primary-soft text-primary`}>
-        <span>Payment received. We are verifying it — full access meanwhile.</span>
+        <span>{t.verifying}</span>
       </div>
     );
   }

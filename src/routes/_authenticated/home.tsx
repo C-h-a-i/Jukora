@@ -3,6 +3,7 @@ import { useMemo, useState } from "react";
 import { History, Sparkles, Send } from "lucide-react";
 import { AppShell, Card } from "@/components/AppShell";
 import { InstallCard } from "@/components/InstallApp";
+import { useT } from "@/lib/i18n";
 import { MonthSwitcher, PaymentSheet, ReminderButton, overdueText, StatusPill } from "@/components/fee-actions";
 import { Button } from "@/components/ui/button";
 import { useAppData, useWriteGuard } from "@/lib/app-data";
@@ -16,6 +17,7 @@ export const Route = createFileRoute("/_authenticated/home")({
 
 function HomePage() {
   const { data, usesBatches } = useAppData();
+  const { t, locale } = useT();
   const [month, setMonth] = useState(monthKey(new Date()));
   const [paying, setPaying] = useState<MonthRow | null>(null);
   const guard = useWriteGuard();
@@ -29,51 +31,50 @@ function HomePage() {
     const afterRem = sumAfterReminders(paymentsMarkedIn(data.payments, month), data.reminders);
     const groups = new Map<string, MonthRow[]>();
     for (const r of unpaid) {
-      const key = usesBatches ? (data.batches.find((b) => b.id === r.student.batch_id)?.name ?? "No batch") : "";
+      const key = usesBatches ? (data.batches.find((b) => b.id === r.student.batch_id)?.name ?? t.noBatch) : "";
       groups.set(key, [...(groups.get(key) ?? []), r]);
     }
     const older = totalArrears(data.students, data.payments, month);
     return { expected, collected, pending: Math.max(0, expected - collected), unpaid, groups, afterRem, older, total: rows.length };
-  }, [data, month, usesBatches]);
+  }, [data, month, usesBatches, t]);
 
   return (
-    <AppShell title={`Hi${data?.profile?.full_name ? ", " + data.profile.full_name.split(" ")[0] : ""}`}>
+    <AppShell title={t.hi(data?.profile?.full_name?.split(" ")[0] ?? "")}>
       {view && (
         <div className="space-y-4">
           <InstallCard />
           <MonthSwitcher month={month} onChange={setMonth} />
           <div className="grid grid-cols-3 gap-2">
-            <Stat label="Expected" value={view.expected} />
-            <Stat label="Collected" value={view.collected} tone="success" />
-            <Stat label="Pending" value={view.pending} tone="warning" />
+            <Stat label={t.expected} value={view.expected} />
+            <Stat label={t.collected} value={view.collected} tone="success" />
+            <Stat label={t.pending} value={view.pending} tone="warning" />
           </div>
 
           {view.older.amount > 0 && (
             <Card className="flex items-center gap-3 bg-warning-soft">
               <History className="size-5 shrink-0 text-warning-foreground" />
               <p className="text-sm">
-                Older dues: <b>{rupees(view.older.amount)}</b> from {view.older.students} student
-                {view.older.students === 1 ? "" : "s"}. Reminders include these automatically.
+                {t.olderDues(rupees(view.older.amount), view.older.students)}
               </p>
             </Card>
           )}
 
           <div className="flex items-center justify-between pt-2">
-            <h2 className="text-lg font-bold">Unpaid ({view.unpaid.length})</h2>
+            <h2 className="text-lg font-bold">{t.unpaidCount(view.unpaid.length)}</h2>
             {view.unpaid.length > 0 && (
               <Button asChild variant="outline" size="sm">
-                <Link to="/remind"><Send /> Remind all</Link>
+                <Link to="/remind"><Send /> {t.remindAll}</Link>
               </Button>
             )}
           </div>
 
           {data!.students.length === 0 ? (
             <Card className="text-center">
-              <p className="mb-3 text-muted-foreground">Add your first student to start tracking fees.</p>
-              <Button asChild><Link to="/students">Add student</Link></Button>
+              <p className="mb-3 text-muted-foreground">{t.addFirst}</p>
+              <Button asChild><Link to="/students">{t.addStudent}</Link></Button>
             </Card>
           ) : view.unpaid.length === 0 ? (
-            <Card className="text-center text-muted-foreground">All fees collected for this month. 🎉</Card>
+            <Card className="text-center text-muted-foreground">{t.allCollected}</Card>
           ) : (
             [...view.groups.entries()].map(([g, rows]) => (
               <div key={g} className="space-y-2">
@@ -84,21 +85,21 @@ function HomePage() {
                       <Link to="/students/$id" params={{ id: r.student.id }} className="min-w-0">
                         <p className="truncate font-semibold">{r.student.name}</p>
                         <p className={`text-sm ${r.overdueDays > 0 ? "font-semibold text-warning-foreground" : "text-muted-foreground"}`}>
-                          {overdueText(r.overdueDays)}
-                          {r.lastReminder && ` · Reminded ${fmtDateTime(r.lastReminder.sent_at)}`}
+                          {overdueText(r.overdueDays, t)}
+                          {r.lastReminder && t.reminded(fmtDateTime(r.lastReminder.sent_at, locale))}
                         </p>
                       </Link>
                       <div className="text-right">
                         <p className="font-display font-bold">{rupees(r.pending)}</p>
                         <StatusPill status={r.status} />
                         {r.arrears > 0 && (
-                          <p className="mt-1 text-sm font-semibold text-warning-foreground">+ {rupees(r.arrears)} older</p>
+                          <p className="mt-1 text-sm font-semibold text-warning-foreground">{t.olderShort(rupees(r.arrears))}</p>
                         )}
                       </div>
                     </div>
                     <div className="grid grid-cols-2 gap-2">
                       <ReminderButton row={r} month={month} compact />
-                      <Button size="sm" variant="outline" onClick={() => guard(() => setPaying(r))}>Mark paid</Button>
+                      <Button size="sm" variant="outline" onClick={() => guard(() => setPaying(r))}>{t.markPaid}</Button>
                     </div>
                   </Card>
                 ))}
@@ -110,7 +111,7 @@ function HomePage() {
             <Card className="flex items-center gap-3 bg-primary-soft">
               <Sparkles className="size-5 shrink-0 text-primary" />
               <p className="text-sm">
-                Collected after reminders this month: <b className="text-primary">{rupees(view.afterRem)}</b>
+                {t.collectedAfter} <b className="text-primary">{rupees(view.afterRem)}</b>
               </p>
             </Card>
           )}
@@ -118,9 +119,10 @@ function HomePage() {
           {!data!.profile?.upi_id && data!.students.length > 0 && (
             <Card className="space-y-2">
               <p className="text-sm">
-                <b>Get paid faster:</b> add your UPI ID and every reminder will include a "Pay now" link with the exact amount.
+                <b>{t.upiNudge[0]}</b>
+                {t.upiNudge[1]}
               </p>
-              <Button asChild size="sm" variant="outline"><Link to="/settings">Add UPI ID</Link></Button>
+              <Button asChild size="sm" variant="outline"><Link to="/settings">{t.addUpi}</Link></Button>
             </Card>
           )}
         </div>

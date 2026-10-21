@@ -2,6 +2,7 @@ import { Card } from "@/components/AppShell";
 import type { AppData } from "@/lib/app-data";
 import { monthKey, paymentsMarkedIn, sumAfterReminders } from "@/lib/fees";
 import { rupees } from "@/lib/format";
+import { useT } from "@/lib/i18n";
 
 export function valueStats(data: AppData, month = monthKey(new Date())) {
   const mp = paymentsMarkedIn(data.payments, month);
@@ -16,11 +17,12 @@ export function valueStats(data: AppData, month = monthKey(new Date())) {
 
 export function LifetimeCard({ data }: { data: AppData }) {
   const v = valueStats(data);
+  const { t } = useT();
   return (
     <Card className="bg-hero text-primary-foreground">
-      <p className="text-sm opacity-80">FeeBook has helped you collect</p>
+      <p className="text-sm opacity-80">{t.lifetime}</p>
       <p className="font-display text-3xl font-bold">{rupees(v.lifetimeAfter)}</p>
-      <p className="text-xs opacity-80">in fees paid within 7 days of a reminder</p>
+      <p className="text-sm opacity-80">{t.lifetimeSub}</p>
     </Card>
   );
 }

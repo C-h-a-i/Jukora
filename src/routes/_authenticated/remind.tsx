@@ -8,6 +8,7 @@ import { Progress } from "@/components/ui/progress";
 import { useAppData } from "@/lib/app-data";
 import { buildMonthRows, monthKey, unpaidSorted } from "@/lib/fees";
 import { fmtDateTime, rupees } from "@/lib/format";
+import { useT } from "@/lib/i18n";
 
 export const Route = createFileRoute("/_authenticated/remind")({
   head: () => ({ meta: [{ title: "Remind all pending — FeeBook" }] }),
@@ -16,6 +17,7 @@ export const Route = createFileRoute("/_authenticated/remind")({
 
 function RemindPage() {
   const { data } = useAppData();
+  const { t, locale } = useT();
   const [month, setMonth] = useState(monthKey(new Date()));
   const [i, setI] = useState(0);
   const send = useSendReminder();
@@ -30,41 +32,40 @@ function RemindPage() {
   const lastRem = row && data?.reminders.find((r) => r.student_id === row.student.id && r.month === month);
 
   return (
-    <AppShell title="Remind all pending">
+    <AppShell title={t.remindAllTitle}>
       <div className="space-y-4">
         <MonthSwitcher month={month} onChange={(m) => { setMonth(m); setI(0); }} />
         {list.length === 0 ? (
-          <Card className="text-center text-muted-foreground">No pending fees for this month.</Card>
+          <Card className="text-center text-muted-foreground">{t.noPending}</Card>
         ) : !row ? (
           <Card className="space-y-3 text-center">
-            <p className="font-display text-lg font-bold">All done! 🙏</p>
-            <p className="text-muted-foreground">You went through {list.length} pending students.</p>
-            <Button asChild><Link to="/home">Back to home</Link></Button>
+            <p className="font-display text-lg font-bold">{t.allDone}</p>
+            <p className="text-muted-foreground">{t.wentThrough(list.length)}</p>
+            <Button asChild><Link to="/home">{t.backHome}</Link></Button>
           </Card>
         ) : (
           <>
             <div className="space-y-1">
-              <p className="text-sm text-muted-foreground">{i + 1} of {list.length}</p>
+              <p className="text-sm text-muted-foreground">{t.ofN(i + 1, list.length)}</p>
               <Progress value={((i + 1) / list.length) * 100} />
             </div>
             <Card className="space-y-4 py-6 text-center">
               <div>
                 <p className="font-display text-2xl font-bold">{row.student.name}</p>
-                <p className="text-muted-foreground">Parent: {row.student.parent_name || "—"}</p>
+                <p className="text-muted-foreground">{t.parentLabel(row.student.parent_name || "—")}</p>
               </div>
               <p className="font-display text-3xl font-bold text-primary">{rupees(row.pending + row.arrears)}</p>
               {row.arrears > 0 && (
                 <p className="text-sm text-muted-foreground">
-                  {rupees(row.pending)} this month + {rupees(row.arrears)} from {row.arrearsMonths.length} earlier month
-                  {row.arrearsMonths.length === 1 ? "" : "s"}
+                  {t.breakdown(rupees(row.pending), rupees(row.arrears), row.arrearsMonths.length)}
                 </p>
               )}
-              <p className="text-sm text-warning-foreground">{overdueText(row.overdueDays)}</p>
-              {lastRem && <p className="text-xs text-muted-foreground">Last reminder: {fmtDateTime(lastRem.sent_at)}</p>}
+              <p className="text-sm text-warning-foreground">{overdueText(row.overdueDays, t)}</p>
+              {lastRem && <p className="text-sm text-muted-foreground">{t.lastReminder(fmtDateTime(lastRem.sent_at, locale))}</p>}
               <Button size="lg" variant="whatsapp" className="w-full" onClick={() => { send(row, month); setI(i + 1); }}>
-                <MessageCircle /> Send on WhatsApp & next
+                <MessageCircle /> {t.sendNext}
               </Button>
-              <Button variant="ghost" className="w-full" onClick={() => setI(i + 1)}>Skip</Button>
+              <Button variant="ghost" className="w-full" onClick={() => setI(i + 1)}>{t.skip}</Button>
             </Card>
           </>
         )}

@@ -5,14 +5,14 @@ import { LOCALE, type Lang } from "./lang";
 const inr = new Intl.NumberFormat("en-IN", { style: "currency", currency: "INR", maximumFractionDigits: 0 });
 export const rupees = (n: number) => inr.format(n || 0);
 
-export const fmtDate = (d: string | Date) =>
-  new Date(typeof d === "string" && d.length === 10 ? d + "T00:00:00" : d).toLocaleDateString("en-IN", {
+export const fmtDate = (d: string | Date, locale = "en-IN") =>
+  new Date(typeof d === "string" && d.length === 10 ? d + "T00:00:00" : d).toLocaleDateString(locale, {
     day: "numeric",
-    month: "short",
+    month: locale.startsWith("en") ? "short" : "long",
     year: "numeric",
   });
-export const fmtDateTime = (d: string) =>
-  new Date(d).toLocaleString("en-IN", { day: "numeric", month: "short", hour: "numeric", minute: "2-digit" });
+export const fmtDateTime = (d: string, locale = "en-IN") =>
+  new Date(d).toLocaleString(locale, { day: "numeric", month: "short", hour: "numeric", minute: "2-digit" });
 
 export const modeLabel: Record<PayMode, string> = { cash: "Cash", upi: "UPI", other: "Other" };
 

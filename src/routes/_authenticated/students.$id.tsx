@@ -9,6 +9,7 @@ import { PaymentSheet, ReminderButton, StatusPill } from "@/components/fee-actio
 import { Button } from "@/components/ui/button";
 import { useAppData, useRefresh, useWriteGuard } from "@/lib/app-data";
 import { langFor } from "@/lib/lang";
+import { useT } from "@/lib/i18n";
 import { buildMonthRows, monthKey, monthLabel, shiftMonth, type MonthRow, type Payment } from "@/lib/fees";
 import { fmtDate, fmtDateTime, modeLabel, ordinal, receiptText, rupees, waLink } from "@/lib/format";
 
@@ -20,6 +21,7 @@ export const Route = createFileRoute("/_authenticated/students/$id")({
 function StudentPage() {
   const { id } = Route.useParams();
   const { data } = useAppData();
+  const { t, locale } = useT();
   const guard = useWriteGuard();
   const refresh = useRefresh();
   const [editing, setEditing] = useState(false);
@@ -38,10 +40,10 @@ function StudentPage() {
   }, [s, data]);
 
   async function deletePayment(p: Payment) {
-    if (!window.confirm(`Delete this payment of ${rupees(p.amount)} for ${monthLabel(p.month)}?`)) return;
+    if (!window.confirm(t.confirmDelete(rupees(p.amount), monthLabel(p.month, locale)))) return;
     const { error } = await supabase.from("payments").delete().eq("id", p.id);
-    if (error) { toast.error("Could not delete. Your plan may have ended."); return; }
-    toast.success("Payment deleted");
+    if (error) { toast.error(t.couldNotDelete); return; }
+    toast.success(t.paymentDeleted);
     refresh();
   }
 
@@ -63,55 +65,55 @@ function StudentPage() {
   async function toggleActive() {
     if (!s) return;
     const { error } = await supabase.from("students").update({ active: !s.active }).eq("id", s.id);
-    if (error) { toast.error("Could not update"); return; }
-    toast.success(s.active ? "Student deactivated" : "Student re-activated");
+    if (error) { toast.error(t.couldNotUpdate); return; }
+    toast.success(s.active ? t.deactivated : t.reactivated);
     refresh();
   }
 
   return (
     <AppShell
-      title={s?.name ?? "Student"}
+      title={s?.name ?? t.tabStudents}
       action={
-        <Button asChild variant="ghost" size="sm"><Link to="/students"><ArrowLeft /> Back</Link></Button>
+        <Button asChild variant="ghost" size="sm"><Link to="/students"><ArrowLeft /> {t.back}</Link></Button>
       }
     >
       {!s ? (
-        <Card className="text-center text-muted-foreground">Student not found.</Card>
+        <Card className="text-center text-muted-foreground">{t.studentNotFound}</Card>
       ) : (
         <div className="space-y-4">
           <Card className="space-y-2">
             <div className="flex items-start justify-between">
               <div>
-                <p className="text-sm text-muted-foreground">Parent</p>
+                <p className="text-sm text-muted-foreground">{t.parent}</p>
                 <p className="font-semibold">{s.parent_name || "—"}</p>
                 <a href={`tel:+91${s.parent_phone}`} className="flex items-center gap-1 text-sm text-primary"><Phone className="size-3.5" /> +91 {s.parent_phone}</a>
               </div>
               <div className="text-right">
                 <p className="font-display text-xl font-bold">{rupees(s.monthly_fee)}</p>
-                <p className="text-xs text-muted-foreground">per month · due {ordinal(s.due_day)}</p>
+                <p className="text-sm text-muted-foreground">{t.perMonthDue(s.due_day)}</p>
               </div>
             </div>
             <p className="text-sm text-muted-foreground">
-              {s.subjects.join(", ") || "No subjects"} · Joined {fmtDate(s.joining_date)}
+              {s.subjects.join(", ") || t.noSubjects} · {t.joined(fmtDate(s.joining_date, locale))}
               {data?.batches.find((b) => b.id === s.batch_id) && ` · ${data.batches.find((b) => b.id === s.batch_id)!.name}`}
             </p>
             <div className="grid grid-cols-2 gap-2 pt-2">
-              <Button variant="outline" onClick={() => guard(() => setEditing(true))}><Pencil /> Edit</Button>
-              <Button variant="outline" onClick={() => guard(toggleActive)}>{s.active ? "Deactivate" : "Re-activate"}</Button>
+              <Button variant="outline" onClick={() => guard(() => setEditing(true))}><Pencil /> {t.edit}</Button>
+              <Button variant="outline" onClick={() => guard(toggleActive)}>{s.active ? t.deactivate : t.reactivate}</Button>
             </div>
           </Card>
 
-          <h2 className="text-lg font-bold">Fee history</h2>
+          <h2 className="text-lg font-bold">{t.feeHistory}</h2>
           {months.map(({ month, row }) => {
             const pays = data!.payments.filter((p) => p.student_id === s.id && p.month === month);
             const rems = data!.reminders.filter((r) => r.student_id === s.id && r.month === month);
             return (
               <Card key={month} className="space-y-2">
                 <div className="flex items-center justify-between">
-                  <p className="font-semibold">{monthLabel(month)}</p>
+                  <p className="font-semibold">{monthLabel(month, locale)}</p>
                   {row ? <StatusPill status={row.status} /> : <span className="text-xs text-muted-foreground">—</span>}
                 </div>
-                {row && <p className="text-sm text-muted-foreground">Paid {rupees(row.paid)} of {rupees(row.fee)}</p>}
+                {row && <p className="text-sm text-muted-foreground">{t.paidOf(rupees(row.paid), rupees(row.fee))}</p>}
                 {pays.map((p) => (
                   <div key={p.id} className="flex items-center justify-between gap-2">
                     <p className="text-sm">✓ {rupees(p.amount)} · {modeLabel[p.mode]} · {fmtDate(p.paid_on)}</p>
@@ -119,7 +121,7 @@ function StudentPage() {
                       <Button
                         variant="ghost"
                         size="icon"
-                        aria-label="Send receipt on WhatsApp"
+                        aria-label={t.sendReceiptAria}
                         onClick={() => sendReceipt(p, row?.pending ?? 0)}
                       >
                         <MessageCircle />
@@ -127,7 +129,7 @@ function StudentPage() {
                       <Button
                         variant="ghost"
                         size="icon"
-                        aria-label="Delete payment"
+                        aria-label={t.deletePaymentAria}
                         onClick={() => guard(() => deletePayment(p))}
                       >
                         <Trash2 />
@@ -136,12 +138,12 @@ function StudentPage() {
                   </div>
                 ))}
                 {rems.map((r) => (
-                  <p key={r.id} className="text-sm text-muted-foreground">Reminder sent {fmtDateTime(r.sent_at)}</p>
+                  <p key={r.id} className="text-sm text-muted-foreground">{t.reminderSent(fmtDateTime(r.sent_at, locale))}</p>
                 ))}
                 {row && row.pending > 0 && (
                   <div className="grid grid-cols-2 gap-2 pt-1">
                     <ReminderButton row={row} month={month} compact />
-                    <Button size="sm" variant="outline" onClick={() => guard(() => setPaying({ row, month }))}>Mark paid</Button>
+                    <Button size="sm" variant="outline" onClick={() => guard(() => setPaying({ row, month }))}>{t.markPaid}</Button>
                   </div>
                 )}
               </Card>

@@ -6,6 +6,7 @@ import { LifetimeCard, valueStats } from "@/components/ValueStats";
 import { useAppData } from "@/lib/app-data";
 import { monthKey } from "@/lib/fees";
 import { rupees } from "@/lib/format";
+import { useT } from "@/lib/i18n";
 
 export const Route = createFileRoute("/_authenticated/summary")({
   head: () => ({ meta: [{ title: "Monthly summary — FeeBook" }] }),
@@ -14,20 +15,21 @@ export const Route = createFileRoute("/_authenticated/summary")({
 
 function SummaryPage() {
   const { data } = useAppData();
+  const { t } = useT();
   const [month, setMonth] = useState(monthKey(new Date()));
   const v = data ? valueStats(data, month) : null;
   return (
-    <AppShell title="Monthly summary">
+    <AppShell title={t.summaryTitle}>
       {data && v && (
         <div className="space-y-4">
           <LifetimeCard data={data} />
           <MonthSwitcher month={month} onChange={setMonth} />
           <Card className="divide-y p-0">
-            <Row label="Total collected" value={rupees(v.monthCollected)} />
-            <Row label="Reminders sent" value={String(v.monthReminders)} />
-            <Row label="Collected after reminders" value={rupees(v.monthAfter)} highlight />
+            <Row label={t.totalCollected} value={rupees(v.monthCollected)} />
+            <Row label={t.remindersSent} value={String(v.monthReminders)} />
+            <Row label={t.collectedAfterReminders} value={rupees(v.monthAfter)} highlight />
           </Card>
-          <p className="text-center text-xs text-muted-foreground">Based on payments you marked in this month.</p>
+          <p className="text-center text-sm text-muted-foreground">{t.basedOn}</p>
         </div>
       )}
     </AppShell>

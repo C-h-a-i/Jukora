@@ -10,15 +10,17 @@ import { allocatePayment, arrearsBefore, monthLabel, shiftMonth, todayISO, type 
 import { feePayLink, receiptText, reminderText, rupees, waLink } from "@/lib/format";
 import { useAppData, useRefresh, useWriteGuard } from "@/lib/app-data";
 import { langFor } from "@/lib/lang";
+import { getT, useT, type Dict } from "@/lib/i18n";
 
 export function MonthSwitcher({ month, onChange }: { month: string; onChange: (m: string) => void }) {
+  const { t, locale } = useT();
   return (
     <div className="flex items-center justify-between rounded-2xl border bg-card px-2 py-1.5">
-      <Button variant="ghost" size="icon" aria-label="Previous month" onClick={() => onChange(shiftMonth(month, -1))}>
+      <Button variant="ghost" size="icon" aria-label={t.prevMonth} onClick={() => onChange(shiftMonth(month, -1))}>
         <ChevronLeft />
       </Button>
-      <span className="font-display font-semibold">{monthLabel(month)}</span>
-      <Button variant="ghost" size="icon" aria-label="Next month" onClick={() => onChange(shiftMonth(month, 1))}>
+      <span className="font-display font-semibold">{monthLabel(month, locale)}</span>
+      <Button variant="ghost" size="icon" aria-label={t.nextMonth} onClick={() => onChange(shiftMonth(month, 1))}>
         <ChevronRight />
       </Button>
     </div>
@@ -53,7 +55,7 @@ export function useSendReminder() {
         .from("reminders")
         .insert({ student_id: row.student.id, month })
         .then(({ error }) => {
-          if (error) toast.error("Could not save reminder");
+          if (error) toast.error(getT().couldNotSaveReminder);
           refresh();
         });
     });
@@ -61,9 +63,10 @@ export function useSendReminder() {
 
 export function ReminderButton({ row, month, compact }: { row: MonthRow; month: string; compact?: boolean }) {
   const send = useSendReminder();
+  const { t } = useT();
   return (
     <Button variant="whatsapp" size={compact ? "sm" : "default"} onClick={() => send(row, month)}>
-      <MessageCircle /> {compact ? "Remind" : "Send reminder"}
+      <MessageCircle /> {compact ? t.remind : t.sendReminder}
     </Button>
   );
 }
@@ -82,6 +85,7 @@ export function PaymentSheet({
   onOpenChange: (o: boolean) => void;
 }) {
   const { data } = useAppData();
+  const { t, locale } = useT();
   const refresh = useRefresh();
   const [amount, setAmount] = useState("");
   const [date, setDate] = useState(todayISO());
@@ -106,7 +110,7 @@ export function PaymentSheet({
   async function save() {
     if (!student) return;
     const amt = Math.round(Number(amount));
-    if (!amt || amt <= 0) { toast.error("Enter an amount"); return; }
+    if (!amt || amt <= 0) { toast.error(t.enterAmount); return; }
     // Clear older unpaid months first, then this month.
     const parts = allocatePayment(student, data?.payments ?? [], month, amt);
     setSaving(true);
@@ -114,8 +118,8 @@ export function PaymentSheet({
       .from("payments")
       .insert(parts.map((p) => ({ student_id: student.id, month: p.month, amount: p.amount, paid_on: date, mode })));
     setSaving(false);
-    if (error) { toast.error("Could not save. Your plan may have ended."); return; }
-    toast.success(`${rupees(amt)} marked as paid`);
+    if (error) { toast.error(t.couldNotSavePlan); return; }
+    toast.success(t.markedPaid(rupees(amt)));
     setDone({ amount: amt, date, mode, balance: Math.max(0, totalDue - amt), months: parts.map((p) => p.month) });
     refresh();
   }
@@ -124,43 +128,43 @@ export function PaymentSheet({
     <Sheet open={open} onOpenChange={reset}>
       <SheetContent side="bottom" className="mx-auto max-w-xl rounded-t-3xl">
         <SheetHeader>
-          <SheetTitle>{done ? "Payment saved" : `Mark paid — ${student?.name ?? ""}`}</SheetTitle>
+          <SheetTitle>{done ? t.paymentSaved : t.markPaidTitle(student?.name ?? "")}</SheetTitle>
         </SheetHeader>
         {student && !done && (
           <div className="space-y-4 px-4 pb-6">
             <p className="text-sm text-muted-foreground">
-              {monthLabel(month)} · Pending {rupees(pending)}
-              {older > 0 && ` + ${rupees(older)} from earlier months = ${rupees(totalDue)}`}
+              {t.pendingLine(monthLabel(month, locale), rupees(pending))}
+              {older > 0 && t.plusOlder(rupees(older), rupees(totalDue))}
             </p>
             {older > 0 && (
-              <p className="text-xs text-muted-foreground">Payments clear the oldest unpaid month first.</p>
+              <p className="text-sm text-muted-foreground">{t.oldestFirst}</p>
             )}
             <div className="space-y-1.5">
-              <Label htmlFor="amt">Amount (₹)</Label>
+              <Label htmlFor="amt">{t.amount}</Label>
               <Input id="amt" inputMode="numeric" value={amount} onChange={(e) => setAmount(e.target.value.replace(/\D/g, ""))} className="h-12 text-lg" />
             </div>
             <div className="space-y-1.5">
-              <Label htmlFor="pdate">Date</Label>
+              <Label htmlFor="pdate">{t.date}</Label>
               <Input id="pdate" type="date" value={date} onChange={(e) => setDate(e.target.value)} className="h-12" />
             </div>
             <div className="space-y-1.5">
-              <Label>Payment mode</Label>
+              <Label>{t.payMode}</Label>
               <div className="grid grid-cols-3 gap-2">
                 {(["cash", "upi", "other"] as PayMode[]).map((m) => (
                   <Button key={m} type="button" variant={mode === m ? "default" : "outline"} onClick={() => setMode(m)}>
-                    {m === "upi" ? "UPI" : m === "cash" ? "Cash" : "Other"}
+                    {t.modes[m]}
                   </Button>
                 ))}
               </div>
             </div>
             <Button size="lg" className="w-full" disabled={saving} onClick={save}>
-              {saving ? "Saving…" : "Save payment"}
+              {saving ? t.saving : t.savePayment}
             </Button>
           </div>
         )}
         {student && done && (
           <div className="space-y-3 px-4 pb-6">
-            <p className="text-sm text-muted-foreground">Send a receipt to {student.parent_name || "the parent"} on WhatsApp?</p>
+            <p className="text-sm text-muted-foreground">{t.sendReceiptQ(student.parent_name || t.theParent)}</p>
             <Button
               size="lg"
               variant="whatsapp"
@@ -181,10 +185,10 @@ export function PaymentSheet({
                 )
               }
             >
-              <MessageCircle /> Send receipt
+              <MessageCircle /> {t.sendReceipt}
             </Button>
             <Button variant="ghost" className="w-full" onClick={() => onOpenChange(false)}>
-              Done
+              {t.done}
             </Button>
           </div>
         )}
@@ -194,13 +198,14 @@ export function PaymentSheet({
 }
 
 export function StatusPill({ status }: { status: "paid" | "partial" | "unpaid" }) {
+  const { t } = useT();
   const cls =
     status === "paid" ? "bg-success-soft text-success" : status === "partial" ? "bg-warning-soft text-warning-foreground" : "bg-secondary text-muted-foreground";
-  return <span className={`rounded-full px-2.5 py-0.5 text-xs font-semibold ${cls}`}>{status === "paid" ? "Paid" : status === "partial" ? "Partial" : "Unpaid"}</span>;
+  return <span className={`rounded-full px-2.5 py-0.5 text-xs font-semibold ${cls}`}>{t.status[status]}</span>;
 }
 
-export function overdueText(days: number) {
-  if (days > 0) return `${days} day${days === 1 ? "" : "s"} overdue`;
-  if (days === 0) return "Due today";
-  return `Due in ${-days} day${days === -1 ? "" : "s"}`;
+export function overdueText(days: number, t: Dict) {
+  if (days > 0) return t.overdue(days);
+  if (days === 0) return t.dueToday;
+  return t.dueIn(-days);
 }

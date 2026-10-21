@@ -1,5 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import type { ReactNode } from "react";
+import { useT } from "@/lib/i18n";
 
 /** Simple readable layout for the privacy policy and terms pages. */
 export function LegalPage({ title, updated, children }: { title: string; updated: string; children: ReactNode }) {
@@ -23,15 +24,16 @@ export function LegalPage({ title, updated, children }: { title: string; updated
 }
 
 export function LegalFooter() {
+  const { t } = useT();
   return (
     <footer className="pb-8 text-center text-sm text-muted-foreground">
       © {new Date().getFullYear()} FeeBook ·{" "}
       <Link to="/privacy" className="underline">
-        Privacy
+        {t.privacy}
       </Link>{" "}
       ·{" "}
       <Link to="/terms" className="underline">
-        Terms
+        {t.terms}
       </Link>
     </footer>
   );
