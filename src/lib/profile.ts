@@ -67,11 +67,12 @@ export interface TutorProfile {
   show_schools: boolean;
   show_societies: boolean;
   show_retention: boolean;
+  society_id: string | null;
 }
 
 /** What parents see (from get_public_profile). */
 export interface PublicProfile
-  extends Omit<TutorProfile, "published" | "show_schools" | "show_societies" | "show_retention" | "slug"> {
+  extends Omit<TutorProfile, "published" | "show_schools" | "show_societies" | "show_retention" | "slug" | "society_id"> {
   slug: string;
   name: string;
   member_since: string;
@@ -122,6 +123,7 @@ export const EMPTY_PROFILE: TutorProfile = {
   show_schools: false,
   show_societies: false,
   show_retention: true,
+  society_id: null,
 };
 
 export const SLUG_RE = /^[a-z0-9]([a-z0-9-]{1,38})[a-z0-9]$/;

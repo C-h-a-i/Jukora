@@ -295,7 +295,7 @@ function Shell({ children }: { children: ReactNode }) {
       </header>
       <main className="mx-auto max-w-xl space-y-4 px-4 pb-28">
         {children}
-        <Link to="/" className="block text-center text-sm font-semibold text-primary underline">
+        <Link to="/for-tutors" className="block text-center text-sm font-semibold text-primary underline">
           {t.pf.tutorCta}
         </Link>
       </main>

@@ -99,6 +99,13 @@
       "when": 1792620000000,
       "tag": "0013_phase0_fixes",
       "breakpoints": true
+    },
+    {
+      "idx": 14,
+      "version": "7",
+      "when": 1792621000000,
+      "tag": "0014_places_and_subjects",
+      "breakpoints": true
     }
   ]
 }

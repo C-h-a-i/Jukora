@@ -80,6 +80,42 @@ Migration: `0013_phase0_fixes.sql`.
 
 ---
 
+## Phase 1: Parent-first homepage
+
+**What changed for parents.** `getfeebook.in` now opens on **"Find the perfect tutor for your
+child"**. Parents answer a few taps (no account):
+
+1. **School or apartment/society**: search box with suggestions; if theirs isn't listed they can
+   use what they typed, or skip.
+2. **Class**: KG, 1–12 or college.
+3. **Subject**: common subjects as buttons, or type another.
+4. **How the child is doing**: finding it hard / doing okay / doing very well.
+5. **Optional**: monthly budget and where classes should happen, then **Show tutors**.
+
+Every answer goes into the web address (`/find?school=…&grade=10&subject=maths…`), so results can
+be shared, bookmarked and reloaded. The old tutor-focused homepage moved to **`/for-tutors`**, and
+the homepage links to it with "Are you a tutor? Get more students".
+
+**Shared school and society lists.** New `schools` and `societies` tables hold one entry per real
+place, with **aliases** ("DPS South", "Delhi Public School, Bangalore South"). Names are
+normalised (lower-case, punctuation removed) and a unique index stops duplicates. Search goes
+through `find_schools` / `find_societies` (exact, then starts-with, then contains). Anyone can
+read; only admins can add or edit. Each list starts with **10 obvious placeholders** ("Example
+School 1 (placeholder)") so the flow works before real data is added. They're tagged "sample" in
+search, and Phase 2 keeps them out of search engines.
+
+**Students** can now be linked to a listed school and society (the old free-text fields stay as a
+fallback for places not in the list), and have a **class** (`grade`: 0 = KG, 1–12, 13 = college)
+and **board**. The tutor's own society on their profile can also be picked from the list.
+
+**Subject names are normalised** so "Maths", "Mathematics" and "math" all match the same tutors.
+The rules exist twice, in `src/lib/subjects.ts` (app) and `normalize_subject()` (database), and
+a test reads the SQL file and fails if the two lists ever differ.
+
+Migration: `0014_places_and_subjects.sql`.
+
+---
+
 ## Notes on migration history (not rewritten)
 
 These are documented rather than "fixed", because rewriting already-applied history would
@@ -113,6 +149,11 @@ break Lovable's sync.
 
 ## Judgment calls
 
+- **Placeholders are visible in search but labelled "sample".** Hiding them would make the
+  homepage flow look broken until real schools are added; labelling them is honest. Delete them
+  from the admin side once real places are in.
+- **Picking a place is optional.** Many parents won't find their school in an early list, so they
+  can use what they typed or skip; matching falls back to free-text names.
 - **Parent pay links still work when a tutor's plan has ended.** The spec says "anything public"
   should require an active plan. The pay link (`/p/...`) isn't advertising; it's how parents pay
   money they already owe, and blocking it would hurt the tutor's income and the parent. Public

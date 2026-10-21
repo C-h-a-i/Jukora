@@ -8,6 +8,7 @@ import { Sheet, SheetContent, SheetHeader, SheetTitle } from "@/components/ui/sh
 import { feeChangeRows, monthKey, monthLabel, shiftMonth, todayISO, type Student } from "@/lib/fees";
 import { cleanPhone, isValidPhone } from "@/lib/format";
 import { LANGS } from "@/lib/lang";
+import { PlacePicker } from "@/components/PlacePicker";
 import { useT } from "@/lib/i18n";
 import { useAppData, useRefresh } from "@/lib/app-data";
 
@@ -45,6 +46,14 @@ export function StudentForm({ open, onOpenChange, student }: { open: boolean; on
       listing_consent: s?.listing_consent ?? false,
       school: s?.school ?? "",
       society: s?.society ?? "",
+      school_id: s?.school_id ?? null,
+      society_id: s?.society_id ?? null,
+      grade: s?.grade != null ? String(s.grade) : "",
+      board: s?.board ?? "",
+    } as {
+      name: string; parent_name: string; parent_phone: string; subjects: string; batch_id: string; monthly_fee: string;
+      due_day: string; joining_date: string; message_language: string; consent_method: string; listing_consent: boolean;
+      school: string; society: string; school_id: string | null; society_id: string | null; grade: string; board: string;
     };
   }
   const set = (k: keyof typeof f) => (e: ChangeEvent<HTMLInputElement | HTMLSelectElement>) => setF({ ...f, [k]: e.target.value });
@@ -72,6 +81,10 @@ export function StudentForm({ open, onOpenChange, student }: { open: boolean; on
       listing_consent: f.listing_consent,
       school: f.school.trim() || null,
       society: f.society.trim() || null,
+      school_id: f.school_id,
+      society_id: f.society_id,
+      grade: f.grade === "" ? null : Number(f.grade),
+      board: f.board || null,
       // Only send the language when one is chosen (or cleared on an existing student).
       ...(f.message_language || student?.message_language ? { message_language: f.message_language || null } : {}),
     };
@@ -150,20 +163,44 @@ export function StudentForm({ open, onOpenChange, student }: { open: boolean; on
             </Field>
           )}
           <div className="grid grid-cols-2 gap-3">
-            <Field label={t.pf.school}>
-              <Input value={f.school} onChange={set("school")} placeholder={t.pf.schoolPh} className="h-11" maxLength={100} list="fb-schools" />
+            <Field label={t.find.grade}>
+              <select value={f.grade} onChange={set("grade")} className="h-11 w-full rounded-md border bg-card px-3">
+                <option value="">{t.find.choose}</option>
+                <option value="0">{t.find.kg}</option>
+                {Array.from({ length: 12 }, (_, i) => i + 1).map((n) => (
+                  <option key={n} value={n}>{t.find.classN(n)}</option>
+                ))}
+                <option value="13">{t.find.college}</option>
+              </select>
             </Field>
-            <Field label={t.pf.studentSociety}>
-              <Input value={f.society} onChange={set("society")} className="h-11" maxLength={100} list="fb-societies" />
+            <Field label={t.find.board}>
+              <select value={f.board} onChange={set("board")} className="h-11 w-full rounded-md border bg-card px-3">
+                <option value="">{t.find.choose}</option>
+                {(["cbse", "icse", "state", "ib"] as const).map((b) => (
+                  <option key={b} value={b}>{t.pf.boardLabels[b]}</option>
+                ))}
+              </select>
             </Field>
           </div>
-          {/* Suggest names already used, so the same school is spelled the same way. */}
-          <datalist id="fb-schools">
-            {[...new Set((data?.students ?? []).map((x) => x.school).filter(Boolean))].map((v) => <option key={v!} value={v!} />)}
-          </datalist>
-          <datalist id="fb-societies">
-            {[...new Set((data?.students ?? []).map((x) => x.society).filter(Boolean))].map((v) => <option key={v!} value={v!} />)}
-          </datalist>
+          <Field label={t.pf.school}>
+            <PlacePicker
+              kind="school"
+              compact
+              commitTyped
+              placeholder={t.pf.schoolPh}
+              value={f.school ? { kind: "school", id: f.school_id, name: f.school } : null}
+              onChange={(v) => setF((x) => ({ ...x, school: v?.name ?? "", school_id: v?.id ?? null }))}
+            />
+          </Field>
+          <Field label={t.pf.studentSociety}>
+            <PlacePicker
+              kind="society"
+              compact
+              commitTyped
+              value={f.society ? { kind: "society", id: f.society_id, name: f.society } : null}
+              onChange={(v) => setF((x) => ({ ...x, society: v?.name ?? "", society_id: v?.id ?? null }))}
+            />
+          </Field>
           <div className="space-y-2 rounded-xl border bg-secondary/40 p-3">
             <Field label={t.consent.method}>
               <select value={f.consent_method} onChange={set("consent_method")} className="h-11 w-full rounded-md border bg-card px-3" required>

@@ -16,6 +16,10 @@ export interface Student {
   school?: string | null;
   society?: string | null;
   left_reason?: string | null;
+  school_id?: string | null;
+  society_id?: string | null;
+  grade?: number | null;
+  board?: string | null;
   consent_at?: string | null;
   consent_method?: string | null;
   listing_consent?: boolean;

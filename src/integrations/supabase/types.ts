@@ -179,8 +179,81 @@ export type Database = {
           },
         ]
       }
+      schools: {
+        Row: {
+          aliases: string[]
+          area: string
+          city: string
+          created_at: string
+          id: string
+          is_placeholder: boolean
+          name: string
+          slug: string
+          board: string | null
+        }
+        Insert: {
+          aliases?: string[]
+          area?: string
+          city?: string
+          created_at?: string
+          id?: string
+          is_placeholder?: boolean
+          name: string
+          slug: string
+          board?: string | null
+        }
+        Update: {
+          aliases?: string[]
+          area?: string
+          city?: string
+          created_at?: string
+          id?: string
+          is_placeholder?: boolean
+          name?: string
+          slug?: string
+          board?: string | null
+        }
+        Relationships: []
+      }
+      societies: {
+        Row: {
+          aliases: string[]
+          area: string
+          city: string
+          created_at: string
+          id: string
+          is_placeholder: boolean
+          name: string
+          slug: string
+        }
+        Insert: {
+          aliases?: string[]
+          area?: string
+          city?: string
+          created_at?: string
+          id?: string
+          is_placeholder?: boolean
+          name: string
+          slug: string
+        }
+        Update: {
+          aliases?: string[]
+          area?: string
+          city?: string
+          created_at?: string
+          id?: string
+          is_placeholder?: boolean
+          name?: string
+          slug?: string
+        }
+        Relationships: []
+      }
       students: {
         Row: {
+          school_id: string | null
+          society_id: string | null
+          grade: number | null
+          board: string | null
           consent_at: string | null
           consent_method: string | null
           listing_consent: boolean
@@ -202,6 +275,10 @@ export type Database = {
           user_id: string
         }
         Insert: {
+          school_id?: string | null
+          society_id?: string | null
+          grade?: number | null
+          board?: string | null
           consent_at?: string | null
           consent_method?: string | null
           listing_consent?: boolean
@@ -223,6 +300,10 @@ export type Database = {
           user_id?: string
         }
         Update: {
+          school_id?: string | null
+          society_id?: string | null
+          grade?: number | null
+          board?: string | null
           consent_at?: string | null
           consent_method?: string | null
           listing_consent?: boolean
@@ -327,6 +408,7 @@ export type Database = {
       }
       tutor_profiles: {
         Row: {
+          society_id: string | null
           achievements: string
           area: string
           batch_size: string
@@ -359,6 +441,7 @@ export type Database = {
           user_id: string
         }
         Insert: {
+          society_id?: string | null
           achievements?: string
           area?: string
           batch_size?: string
@@ -391,6 +474,7 @@ export type Database = {
           user_id?: string
         }
         Update: {
+          society_id?: string | null
           achievements?: string
           area?: string
           batch_size?: string
@@ -457,6 +541,14 @@ export type Database = {
     Functions: {
       can_write: { Args: { _uid: string }; Returns: boolean }
       get_my_retention: { Args: never; Returns: Json }
+      find_schools: {
+        Args: { _q: string; _limit?: number }
+        Returns: { id: string; name: string; slug: string; area: string; city: string; board: string | null; is_placeholder: boolean }[]
+      }
+      find_societies: {
+        Args: { _q: string; _limit?: number }
+        Returns: { id: string; name: string; slug: string; area: string; city: string; is_placeholder: boolean }[]
+      }
       claim_payment_email: { Args: { _path: string }; Returns: string | null }
       get_pay_info: {
         Args: { _tutor: string }

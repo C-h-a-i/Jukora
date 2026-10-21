@@ -59,7 +59,7 @@ function AuthPage() {
   return (
     <div className="mx-auto flex min-h-screen max-w-md flex-col justify-center gap-6 px-5 py-10">
       <div className="flex items-center justify-between gap-2">
-        <Link to="/" className="font-display text-2xl font-bold text-primary">FeeBook</Link>
+        <Link to="/for-tutors" className="font-display text-2xl font-bold text-primary">FeeBook</Link>
         <LanguageSwitcher />
       </div>
       {sent ? (

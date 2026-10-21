@@ -11,6 +11,7 @@ import { Label } from "@/components/ui/label";
 import { Switch } from "@/components/ui/switch";
 import { Textarea } from "@/components/ui/textarea";
 import { Progress } from "@/components/ui/progress";
+import { PlacePicker } from "@/components/PlacePicker";
 import { useAppData } from "@/lib/app-data";
 import { cleanPhone, isValidPhone } from "@/lib/format";
 import { useT } from "@/lib/i18n";
@@ -401,7 +402,14 @@ function ProfilePage() {
               </Field>
             </div>
             <Field label={pf.society}>
-              <Input value={p.society} onChange={(e) => set("society", e.target.value)} placeholder={pf.societyPh} className="h-11" maxLength={80} />
+              <PlacePicker
+                kind="society"
+                compact
+                commitTyped
+                placeholder={pf.societyPh}
+                value={p.society ? { kind: "society", id: p.society_id, name: p.society } : null}
+                onChange={(v) => setP((x) => ({ ...x, society: (v?.name ?? "").slice(0, 80), society_id: v?.id ?? null }))}
+              />
             </Field>
             <Field label={pf.timings}>
               <Input value={p.timings} onChange={(e) => set("timings", e.target.value)} placeholder={pf.timingsPh} className="h-11" maxLength={200} />

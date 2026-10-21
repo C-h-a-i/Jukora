@@ -12,6 +12,8 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
 import { Route as AuthRouteImport } from './routes/auth'
+import { Route as FindRouteImport } from './routes/find'
+import { Route as ForTutorsRouteImport } from './routes/for-tutors'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as TermsRouteImport } from './routes/terms'
 import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/admin'
@@ -40,6 +42,16 @@ const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
 const AuthRoute = AuthRouteImport.update({
   id: '/auth',
   path: '/auth',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FindRoute = FindRouteImport.update({
+  id: '/find',
+  path: '/find',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ForTutorsRoute = ForTutorsRouteImport.update({
+  id: '/for-tutors',
+  path: '/for-tutors',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PrivacyRoute = PrivacyRouteImport.update({
@@ -122,6 +134,8 @@ const AuthenticatedStudentsIdRoute = AuthenticatedStudentsIdRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
+  '/find': typeof FindRoute
+  '/for-tutors': typeof ForTutorsRoute
   '/privacy': typeof PrivacyRoute
   '/terms': typeof TermsRoute
   '/admin': typeof AuthenticatedAdminRoute
@@ -141,6 +155,8 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
+  '/find': typeof FindRoute
+  '/for-tutors': typeof ForTutorsRoute
   '/privacy': typeof PrivacyRoute
   '/terms': typeof TermsRoute
   '/admin': typeof AuthenticatedAdminRoute
@@ -162,6 +178,8 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
   '/auth': typeof AuthRoute
+  '/find': typeof FindRoute
+  '/for-tutors': typeof ForTutorsRoute
   '/privacy': typeof PrivacyRoute
   '/terms': typeof TermsRoute
   '/_authenticated/admin': typeof AuthenticatedAdminRoute
@@ -183,6 +201,8 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/auth'
+    | '/find'
+    | '/for-tutors'
     | '/privacy'
     | '/terms'
     | '/admin'
@@ -202,6 +222,8 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/auth'
+    | '/find'
+    | '/for-tutors'
     | '/privacy'
     | '/terms'
     | '/admin'
@@ -222,6 +244,8 @@ export interface FileRouteTypes {
     | '/'
     | '/_authenticated'
     | '/auth'
+    | '/find'
+    | '/for-tutors'
     | '/privacy'
     | '/terms'
     | '/_authenticated/admin'
@@ -243,6 +267,8 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
   AuthRoute: typeof AuthRoute
+  FindRoute: typeof FindRoute
+  ForTutorsRoute: typeof ForTutorsRoute
   PrivacyRoute: typeof PrivacyRoute
   TermsRoute: typeof TermsRoute
   PTutorIdRoute: typeof PTutorIdRoute
@@ -270,6 +296,20 @@ declare module '@tanstack/react-router' {
       path: '/auth'
       fullPath: '/auth'
       preLoaderRoute: typeof AuthRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/find': {
+      id: '/find'
+      path: '/find'
+      fullPath: '/find'
+      preLoaderRoute: typeof FindRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/for-tutors': {
+      id: '/for-tutors'
+      path: '/for-tutors'
+      fullPath: '/for-tutors'
+      preLoaderRoute: typeof ForTutorsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/privacy': {
@@ -415,6 +455,8 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
   AuthRoute: AuthRoute,
+  FindRoute: FindRoute,
+  ForTutorsRoute: ForTutorsRoute,
   PrivacyRoute: PrivacyRoute,
   TermsRoute: TermsRoute,
   PTutorIdRoute: PTutorIdRoute,
