@@ -30,11 +30,11 @@ function AuthPage() {
     e.preventDefault();
     setBusy(true);
     if (mode === "signup") {
-      const { data, error } = await supabase.auth.signUp({ email, password, options: { emailRedirectTo: `${window.location.origin}/home` } });
+      const { data, error } = await supabase.auth.signUp({ email, password });
       setBusy(false);
       if (error) { toast.error(error.message); return; }
       if (data.session) navigate({ to: "/onboarding" });
-      else setSent(true);
+      else toast.error("Could not create account. Try signing in.");
     } else {
       const { error } = await supabase.auth.signInWithPassword({ email, password });
       setBusy(false);
