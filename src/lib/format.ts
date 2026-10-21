@@ -1,5 +1,6 @@
 import type { PayMode } from "./fees";
 import { monthLabel } from "./fees";
+import { LOCALE, type Lang } from "./lang";
 
 const inr = new Intl.NumberFormat("en-IN", { style: "currency", currency: "INR", maximumFractionDigits: 0 });
 export const rupees = (n: number) => inr.format(n || 0);
@@ -32,12 +33,36 @@ export function reminderText(o: {
   arrears?: number;
   /** Link that opens the parent's UPI app with the amount filled in. */
   payLink?: string | null;
+  /** Language the parent reads messages in. */
+  lang?: Lang;
 }) {
-  const older = o.arrears && o.arrears > 0
-    ? ` ${rupees(o.arrears)} from earlier months is also pending, so the total due is ${rupees(o.amount + o.arrears)}.`
-    : "";
+  const lang = o.lang ?? "en";
+  const month = monthLabel(o.month, LOCALE[lang]);
+  const amt = rupees(o.amount);
+  const hasOlder = !!o.arrears && o.arrears > 0;
+  const older = hasOlder ? rupees(o.arrears!) : "";
+  const total = rupees(o.amount + (o.arrears ?? 0));
+  if (lang === "kn") {
+    return [
+      `ನಮಸ್ಕಾರ ${o.parent}, ${o.student} ಅವರ ${month} ತಿಂಗಳ ಟ್ಯೂಷನ್ ಶುಲ್ಕ ${amt} ಬಾಕಿ ಇದೆ ಎಂದು ವಿನಮ್ರವಾಗಿ ನೆನಪಿಸುತ್ತಿದ್ದೇವೆ.`,
+      hasOlder ? ` ಹಿಂದಿನ ತಿಂಗಳುಗಳ ${older} ಕೂಡ ಬಾಕಿ ಇದೆ, ಒಟ್ಟು ${total} ಪಾವತಿಸಬೇಕಿದೆ.` : "",
+      ` ದಯವಿಟ್ಟು ನಿಮಗೆ ಅನುಕೂಲವಾದಾಗ ಪಾವತಿಸಿ.`,
+      o.payLink ? `\n\nಯಾವುದೇ UPI ಆ್ಯಪ್ ಮೂಲಕ ತಕ್ಷಣ ಪಾವತಿಸಿ: ${o.payLink}` : "",
+      `\n\nಧನ್ಯವಾದಗಳು! – ${o.tutor}`,
+    ].join("");
+  }
+  if (lang === "hi") {
+    return [
+      `नमस्ते ${o.parent}, आपको याद दिलाना चाहते हैं कि ${o.student} की ${month} की ट्यूशन फीस ${amt} अभी बाकी है।`,
+      hasOlder ? ` पिछले महीनों के ${older} भी बाकी हैं, इसलिए कुल ${total} देने हैं।` : "",
+      ` कृपया अपनी सुविधा अनुसार भुगतान करें।`,
+      o.payLink ? `\n\nकिसी भी UPI ऐप से तुरंत भुगतान करें: ${o.payLink}` : "",
+      `\n\nधन्यवाद! – ${o.tutor}`,
+    ].join("");
+  }
+  const olderEn = hasOlder ? ` ${older} from earlier months is also pending, so the total due is ${total}.` : "";
   const pay = o.payLink ? `\n\nPay instantly with any UPI app: ${o.payLink}` : "";
-  return `Namaste ${o.parent}, this is a gentle reminder that ${o.student}'s tuition fee of ${rupees(o.amount)} for ${monthLabel(o.month)} is pending.${older} Kindly pay at your convenience.${pay}\n\nThank you! – ${o.tutor}`;
+  return `Namaste ${o.parent}, this is a gentle reminder that ${o.student}'s tuition fee of ${amt} for ${month} is pending.${olderEn} Kindly pay at your convenience.${pay}\n\nThank you! – ${o.tutor}`;
 }
 
 /** Valid UPI ID like name@okhdfcbank or 9876543210@ybl. */
@@ -56,8 +81,9 @@ export function upiLink(o: { upiId: string; name: string; amount?: number | null
  * Public FeeBook page that parents open from WhatsApp (WhatsApp doesn't make upi:// links tappable).
  * Only the amount and a short note go in the link; the UPI ID is looked up from the tutor's profile.
  */
-export function feePayLink(origin: string, tutorId: string, amount: number, note: string) {
+export function feePayLink(origin: string, tutorId: string, amount: number, note: string, lang: Lang = "en") {
   const q = new URLSearchParams({ a: String(Math.round(amount)), n: note.slice(0, 50) });
+  if (lang !== "en") q.set("l", lang);
   return `${origin}/p/${tutorId}?${q.toString()}`;
 }
 
@@ -67,6 +93,15 @@ export function ordinal(n: number) {
   if (t >= 11 && t <= 13) return `${n}th`;
   return `${n}${["th", "st", "nd", "rd"][n % 10] ?? "th"}`;
 }
+
+const RECEIPT: Record<
+  Lang,
+  { title: string; student: string; month: string; months: string; paid: string; date: string; mode: string; balance: string; thanks: string; modes: Record<PayMode, string> }
+> = {
+  en: { title: "Fee Receipt", student: "Student", month: "Month", months: "Months", paid: "Amount paid", date: "Date", mode: "Payment mode", balance: "Balance due", thanks: "Thank you!", modes: { cash: "Cash", upi: "UPI", other: "Other" } },
+  kn: { title: "ಶುಲ್ಕ ರಸೀದಿ", student: "ವಿದ್ಯಾರ್ಥಿ", month: "ತಿಂಗಳು", months: "ತಿಂಗಳುಗಳು", paid: "ಪಾವತಿಸಿದ ಮೊತ್ತ", date: "ದಿನಾಂಕ", mode: "ಪಾವತಿ ವಿಧಾನ", balance: "ಬಾಕಿ ಮೊತ್ತ", thanks: "ಧನ್ಯವಾದಗಳು!", modes: { cash: "ನಗದು", upi: "UPI", other: "ಇತರೆ" } },
+  hi: { title: "फीस रसीद", student: "छात्र", month: "महीना", months: "महीने", paid: "भुगतान राशि", date: "तारीख", mode: "भुगतान का तरीका", balance: "बाकी राशि", thanks: "धन्यवाद!", modes: { cash: "नकद", upi: "UPI", other: "अन्य" } },
+};
 
 export function receiptText(o: {
   student: string;
@@ -78,17 +113,28 @@ export function receiptText(o: {
   mode: PayMode;
   tutor: string;
   balance: number;
+  lang?: Lang;
 }) {
+  const lang = o.lang ?? "en";
+  const t = RECEIPT[lang];
+  const loc = LOCALE[lang];
+  const date = new Date(o.date.length === 10 ? o.date + "T00:00:00" : o.date).toLocaleDateString(loc, {
+    day: "numeric",
+    month: lang === "en" ? "short" : "long",
+    year: "numeric",
+  });
   return [
-    `*Fee Receipt*`,
+    `*${t.title}*`,
     ``,
-    `Student: ${o.student}`,
-    o.months && o.months.length > 1 ? `Months: ${o.months.map(monthLabel).join(", ")}` : `Month: ${monthLabel(o.month)}`,
-    `Amount paid: ${rupees(o.amount)}`,
-    `Date: ${fmtDate(o.date)}`,
-    `Payment mode: ${modeLabel[o.mode]}`,
-    ...(o.balance > 0 ? [`Balance due: ${rupees(o.balance)}`] : []),
+    `${t.student}: ${o.student}`,
+    o.months && o.months.length > 1
+      ? `${t.months}: ${o.months.map((m) => monthLabel(m, loc)).join(", ")}`
+      : `${t.month}: ${monthLabel(o.month, loc)}`,
+    `${t.paid}: ${rupees(o.amount)}`,
+    `${t.date}: ${date}`,
+    `${t.mode}: ${t.modes[o.mode]}`,
+    ...(o.balance > 0 ? [`${t.balance}: ${rupees(o.balance)}`] : []),
     ``,
-    `Thank you! – ${o.tutor}`,
+    `${t.thanks} – ${o.tutor}`,
   ].join("\n");
 }

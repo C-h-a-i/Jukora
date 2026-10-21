@@ -8,6 +8,7 @@ import { StudentForm } from "@/components/StudentForm";
 import { PaymentSheet, ReminderButton, StatusPill } from "@/components/fee-actions";
 import { Button } from "@/components/ui/button";
 import { useAppData, useRefresh, useWriteGuard } from "@/lib/app-data";
+import { langFor } from "@/lib/lang";
 import { buildMonthRows, monthKey, monthLabel, shiftMonth, type MonthRow, type Payment } from "@/lib/fees";
 import { fmtDate, fmtDateTime, modeLabel, ordinal, receiptText, rupees, waLink } from "@/lib/format";
 
@@ -54,6 +55,7 @@ function StudentPage() {
       mode: p.mode,
       tutor: data?.profile?.full_name || "Your tutor",
       balance,
+      lang: langFor(s.message_language, data?.profile?.message_language),
     });
     window.open(waLink(s.parent_phone, text), "_blank");
   }

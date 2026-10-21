@@ -64,6 +64,13 @@
       "when": 1792584889346,
       "tag": "0008_fix_upi_id_check",
       "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "7",
+      "when": 1792596000000,
+      "tag": "0009_message_language",
+      "breakpoints": true
     }
   ]
 }

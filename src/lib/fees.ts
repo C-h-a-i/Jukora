@@ -12,6 +12,7 @@ export interface Student {
   joining_date: string; // YYYY-MM-DD
   active: boolean;
   created_at?: string; // when the student was added to FeeBook
+  message_language?: string | null; // null = tutor's default
   /** "From this month on, the fee is X", sorted by from_month. Empty = monthly_fee applies to every month. */
   fee_history?: FeeChange[];
 }
@@ -44,9 +45,9 @@ export function shiftMonth(key: string, delta: number): string {
   const [y = 0, m = 1] = key.split("-").map(Number);
   return monthKey(new Date(y, m - 1 + delta, 1));
 }
-export function monthLabel(key: string): string {
+export function monthLabel(key: string, locale = "en-IN"): string {
   const [y = 0, m = 1] = key.split("-").map(Number);
-  return new Date(y, m - 1, 1).toLocaleDateString("en-IN", { month: "long", year: "numeric" });
+  return new Date(y, m - 1, 1).toLocaleDateString(locale, { month: "long", year: "numeric" });
 }
 export function todayISO(d = new Date()): string {
   return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;

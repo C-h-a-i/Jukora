@@ -5,6 +5,7 @@ import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import { rupees, upiLink } from "@/lib/format";
+import { isLang, PAY_PAGE } from "@/lib/lang";
 
 // Public page that parents open from a WhatsApp reminder.
 // The link carries only the amount and a short note; the tutor's name and UPI ID
@@ -16,6 +17,7 @@ export const Route = createFileRoute("/p/$tutorId")({
     return {
       a: Number.isFinite(a) && a > 0 && a <= 1_000_000 ? a : undefined,
       n: typeof s["n"] === "string" ? s["n"].slice(0, 50) : undefined,
+      l: isLang(s["l"]) ? s["l"] : undefined,
     };
   },
   head: () => ({
@@ -31,7 +33,9 @@ const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 function PayFeePage() {
   const { tutorId } = Route.useParams();
-  const { a: amount, n: note } = Route.useSearch();
+  const { a: amount, n: note, l } = Route.useSearch();
+  const lang = l ?? "en";
+  const t = PAY_PAGE[lang];
 
   const q = useQuery({
     queryKey: ["pay-info", tutorId],
@@ -45,37 +49,37 @@ function PayFeePage() {
   const info = q.data;
 
   return (
-    <div className="min-h-screen bg-background px-4 py-8">
+    <div className="min-h-screen bg-background px-4 py-8" lang={lang}>
       <div className="mx-auto max-w-md space-y-4">
         {!UUID.test(tutorId) || (!q.isLoading && !info) ? (
           <div className="rounded-3xl border bg-card p-6 text-center">
-            <p className="font-display text-lg font-bold">This payment link isn't valid</p>
-            <p className="mt-2 text-sm text-muted-foreground">Please ask your tutor to send the reminder again.</p>
+            <p className="font-display text-lg font-bold">{t.invalidTitle}</p>
+            <p className="mt-2 text-sm text-muted-foreground">{t.invalidBody}</p>
           </div>
         ) : q.isLoading ? (
-          <p className="text-center text-muted-foreground">Loading…</p>
+          <p className="text-center text-muted-foreground">{t.loading}</p>
         ) : (
           info && (
             <>
               <div className="space-y-4 rounded-3xl border bg-card p-6 text-center">
-                <p className="text-sm text-muted-foreground">Tuition fee for</p>
-                <p className="font-display text-2xl font-bold">{info.name || "Your tutor"}</p>
+                <p className="text-sm text-muted-foreground">{t.feeFor}</p>
+                <p className="font-display text-2xl font-bold">{info.name || t.yourTutor}</p>
                 {amount && <p className="font-display text-4xl font-extrabold text-primary">{rupees(amount)}</p>}
                 {note && <p className="text-sm text-muted-foreground">{note}</p>}
 
                 <Button asChild size="lg" className="w-full">
                   <a href={upiLink({ upiId: info.upi_id, name: info.name, amount, note })}>
-                    <Smartphone /> Pay {amount ? rupees(amount) : ""} with UPI app
+                    <Smartphone /> {t.payWith(amount ? rupees(amount) : "")}
                   </a>
                 </Button>
 
                 <div className="rounded-2xl bg-secondary p-3">
-                  <p className="text-xs text-muted-foreground">Or pay to this UPI ID</p>
+                  <p className="text-xs text-muted-foreground">{t.orPayTo}</p>
                   <button
                     className="inline-flex items-center gap-2 break-all font-display text-base font-bold"
                     onClick={() => {
                       navigator.clipboard?.writeText(info.upi_id);
-                      toast.success("UPI ID copied");
+                      toast.success(t.copied);
                     }}
                   >
                     {info.upi_id} <Copy className="size-4 shrink-0 text-muted-foreground" />
@@ -85,21 +89,18 @@ function PayFeePage() {
 
               <div className="flex gap-3 rounded-2xl border bg-card p-4 text-sm text-muted-foreground">
                 <ShieldCheck className="size-5 shrink-0 text-primary" />
-                <p>
-                  The money goes directly to {info.name || "your tutor"}. Check that the name shown in your UPI app is
-                  correct before paying, and let your tutor know once you have paid.
-                </p>
+                <p>{t.safety(info.name || t.yourTutor)}</p>
               </div>
             </>
           )
         )}
 
         <p className="pt-4 text-center text-xs text-muted-foreground">
-          Sent with{" "}
+          {t.sentBefore}
           <Link to="/" className="font-semibold text-primary">
             FeeBook
-          </Link>{" "}
-          · Fee tracking for tutors
+          </Link>
+          {t.sentAfter} · {t.tagline}
         </p>
       </div>
     </div>

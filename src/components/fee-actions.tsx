@@ -9,6 +9,7 @@ import { Sheet, SheetContent, SheetHeader, SheetTitle } from "@/components/ui/sh
 import { allocatePayment, arrearsBefore, monthLabel, shiftMonth, todayISO, type MonthRow, type PayMode, type Student } from "@/lib/fees";
 import { feePayLink, receiptText, reminderText, rupees, waLink } from "@/lib/format";
 import { useAppData, useRefresh, useWriteGuard } from "@/lib/app-data";
+import { langFor } from "@/lib/lang";
 
 export function MonthSwitcher({ month, onChange }: { month: string; onChange: (m: string) => void }) {
   return (
@@ -32,9 +33,10 @@ export function useSendReminder() {
   return (row: MonthRow, month: string) =>
     guard(() => {
       const total = row.pending + row.arrears;
+      const lang = langFor(row.student.message_language, data?.profile?.message_language);
       const payLink =
         data?.profile?.upi_id && total > 0
-          ? feePayLink(window.location.origin, data.userId, total, `${row.student.name} fee ${monthLabel(month)}`)
+          ? feePayLink(window.location.origin, data.userId, total, `${row.student.name} fee ${monthLabel(month)}`, lang)
           : null;
       const text = reminderText({
         parent: row.student.parent_name || "Parent",
@@ -44,6 +46,7 @@ export function useSendReminder() {
         month,
         tutor: data?.profile?.full_name || "Your tutor",
         payLink,
+        lang,
       });
       window.open(waLink(row.student.parent_phone, text), "_blank");
       supabase
@@ -166,7 +169,13 @@ export function PaymentSheet({
                 window.open(
                   waLink(
                     student.parent_phone,
-                    receiptText({ student: student.name, month, ...done, tutor: data?.profile?.full_name || "Your tutor" }),
+                    receiptText({
+                      student: student.name,
+                      month,
+                      ...done,
+                      tutor: data?.profile?.full_name || "Your tutor",
+                      lang: langFor(student.message_language, data?.profile?.message_language),
+                    }),
                   ),
                   "_blank",
                 )

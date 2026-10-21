@@ -7,6 +7,7 @@ import { Label } from "@/components/ui/label";
 import { Sheet, SheetContent, SheetHeader, SheetTitle } from "@/components/ui/sheet";
 import { feeChangeRows, monthKey, monthLabel, shiftMonth, todayISO, type Student } from "@/lib/fees";
 import { cleanPhone, isValidPhone } from "@/lib/format";
+import { LANGS } from "@/lib/lang";
 import { useAppData, useRefresh } from "@/lib/app-data";
 
 export function StudentForm({ open, onOpenChange, student }: { open: boolean; onOpenChange: (o: boolean) => void; student?: Student | null }) {
@@ -37,6 +38,7 @@ export function StudentForm({ open, onOpenChange, student }: { open: boolean; on
       monthly_fee: s ? String(s.monthly_fee) : "",
       due_day: s ? String(s.due_day) : "5",
       joining_date: s?.joining_date ?? todayISO(),
+      message_language: s?.message_language ?? "",
     };
   }
   const set = (k: keyof typeof f) => (e: ChangeEvent<HTMLInputElement | HTMLSelectElement>) => setF({ ...f, [k]: e.target.value });
@@ -59,6 +61,8 @@ export function StudentForm({ open, onOpenChange, student }: { open: boolean; on
       monthly_fee: Math.round(fee),
       due_day: due,
       joining_date: f.joining_date,
+      // Only send the language when one is chosen (or cleared on an existing student).
+      ...(f.message_language || student?.message_language ? { message_language: f.message_language || null } : {}),
     };
     setSaving(true);
     // Fee changed: record when it applies, so past months keep the old fee.
@@ -134,6 +138,18 @@ export function StudentForm({ open, onOpenChange, student }: { open: boolean; on
               </select>
             </Field>
           )}
+          <Field label="Messages to this parent in">
+            <select value={f.message_language} onChange={set("message_language")} className="h-11 w-full rounded-md border bg-card px-3">
+              <option value="">
+                Your default ({LANGS.find((l) => l.code === (data?.profile?.message_language ?? "en"))?.native ?? "English"})
+              </option>
+              {LANGS.map((l) => (
+                <option key={l.code} value={l.code}>
+                  {l.native === l.label ? l.label : `${l.native} (${l.label})`}
+                </option>
+              ))}
+            </select>
+          </Field>
           <Field label="Joining date"><Input type="date" value={f.joining_date} onChange={set("joining_date")} className="h-11" /></Field>
           <Button type="submit" size="lg" className="w-full" disabled={saving}>{saving ? "Saving…" : "Save"}</Button>
           {!student && (

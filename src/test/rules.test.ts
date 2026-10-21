@@ -1,7 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { allocatePayment, arrearsBefore, buildMonthRows, feeChangeRows, feeForMonth, daysOverdue, feeStatus, isAfterReminder, unpaidSorted, type Payment, type Student } from "@/lib/fees";
 import { getAccess } from "@/lib/subscription";
-import { feePayLink, isValidUpiId, ordinal, reminderText, upiLink } from "@/lib/format";
+import { feePayLink, isValidUpiId, ordinal, receiptText, reminderText, upiLink } from "@/lib/format";
+import { langFor } from "@/lib/lang";
 
 const st = (id: string, fee: number, due = 5, join = "2026-01-01"): Student => ({
   id, name: id, parent_name: "P", parent_phone: "9876543210", subjects: [], batch_id: null,
@@ -141,5 +142,37 @@ describe("subscription access", () => {
   it("active renew banner 3 days before end", () => {
     const a = getAccess({ status: "active", trial_ends_at: "2026-10-01T00:00:00Z", paid_until: "2026-10-24T00:00:00Z", pending_until: null, notice: null }, now);
     expect(a.banner).toBe("renew-soon");
+  });
+});
+
+describe("messages in Kannada and Hindi", () => {
+  const base = { parent: "Mrs Sharma", student: "Riya", amount: 1500, month: "2026-10-01", tutor: "Anita" };
+  it("reminders in each language keep amount, link and tutor name", () => {
+    for (const lang of ["en", "kn", "hi"] as const) {
+      const t = reminderText({ ...base, arrears: 3000, payLink: "https://getfeebook.in/p/x", lang });
+      expect(t).toContain("₹1,500");
+      expect(t).toContain("₹3,000");
+      expect(t).toContain("₹4,500");
+      expect(t).toContain("https://getfeebook.in/p/x");
+      expect(t).toContain("Anita");
+    }
+    expect(reminderText({ ...base, lang: "kn" })).toContain("ನಮಸ್ಕಾರ");
+    expect(reminderText({ ...base, lang: "hi" })).toContain("नमस्ते");
+    expect(reminderText({ ...base, lang: "kn" })).not.toContain("ಹಿಂದಿನ ತಿಂಗಳುಗಳ");
+  });
+  it("receipts are translated", () => {
+    const r = (lang: "kn" | "hi") =>
+      receiptText({ student: "Riya", month: "2026-10-01", amount: 1500, date: "2026-10-21", mode: "cash", tutor: "Anita", balance: 0, lang });
+    expect(r("kn")).toContain("ಶುಲ್ಕ ರಸೀದಿ");
+    expect(r("kn")).toContain("ನಗದು");
+    expect(r("hi")).toContain("फीस रसीद");
+    expect(r("hi")).toContain("नकद");
+  });
+  it("picks the student's language, else the tutor's, else English", () => {
+    expect(langFor("kn", "hi")).toBe("kn");
+    expect(langFor(null, "hi")).toBe("hi");
+    expect(langFor(undefined, undefined)).toBe("en");
+    expect(feePayLink("https://getfeebook.in", "t", 100, "x", "kn")).toContain("l=kn");
+    expect(feePayLink("https://getfeebook.in", "t", 100, "x")).not.toContain("l=");
   });
 });

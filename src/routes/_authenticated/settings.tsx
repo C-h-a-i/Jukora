@@ -13,6 +13,7 @@ import { Switch } from "@/components/ui/switch";
 import { useAppData, useRefresh, useWriteGuard } from "@/lib/app-data";
 import { InstallSetting } from "@/components/InstallApp";
 import { fmtDate, isValidUpiId } from "@/lib/format";
+import { LANGS } from "@/lib/lang";
 
 export const Route = createFileRoute("/_authenticated/settings")({
   head: () => ({ meta: [{ title: "Settings — FeeBook" }] }),
@@ -38,6 +39,7 @@ function SettingsPage() {
     user_type?: "tutor" | "centre";
     batches_enabled?: boolean;
     upi_id?: string | null;
+    message_language?: string;
   }) {
     const { error } = await supabase.from("profiles").update(patch).eq("id", data!.userId);
     if (error) { toast.error("Could not save"); return; }
@@ -121,6 +123,23 @@ function SettingsPage() {
               <p className="text-xs text-muted-foreground">
                 Reminders will include a "Pay now" link that opens the parent's UPI app with the exact amount filled in.
                 Parents will see your name and this UPI ID.
+              </p>
+            </div>
+            <div className="space-y-1.5">
+              <Label>Language for messages to parents</Label>
+              <div className="grid grid-cols-3 gap-2">
+                {LANGS.map((l) => (
+                  <Button
+                    key={l.code}
+                    variant={(data.profile?.message_language ?? "en") === l.code ? "default" : "outline"}
+                    onClick={() => updateProfile({ message_language: l.code })}
+                  >
+                    {l.native}
+                  </Button>
+                ))}
+              </div>
+              <p className="text-sm text-muted-foreground">
+                Reminders, receipts and the payment page. You can also choose a different language for each student.
               </p>
             </div>
             <p className="text-sm text-muted-foreground">{data.profile?.email}</p>

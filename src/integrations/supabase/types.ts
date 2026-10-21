@@ -118,6 +118,7 @@ export type Database = {
           email: string | null
           full_name: string
           id: string
+          message_language: string
           upi_id: string | null
           user_type: string | null
         }
@@ -127,6 +128,7 @@ export type Database = {
           email?: string | null
           full_name?: string
           id: string
+          message_language?: string
           upi_id?: string | null
           user_type?: string | null
         }
@@ -136,6 +138,7 @@ export type Database = {
           email?: string | null
           full_name?: string
           id?: string
+          message_language?: string
           upi_id?: string | null
           user_type?: string | null
         }
@@ -181,6 +184,7 @@ export type Database = {
           due_day: number
           id: string
           joining_date: string
+          message_language: string | null
           monthly_fee: number
           name: string
           parent_name: string
@@ -195,6 +199,7 @@ export type Database = {
           due_day?: number
           id?: string
           joining_date?: string
+          message_language?: string | null
           monthly_fee: number
           name: string
           parent_name?: string
@@ -209,6 +214,7 @@ export type Database = {
           due_day?: number
           id?: string
           joining_date?: string
+          message_language?: string | null
           monthly_fee?: number
           name?: string
           parent_name?: string
