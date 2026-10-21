@@ -1,12 +1,11 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import QRCode from "qrcode";
-import { Copy } from "lucide-react";
+import { Copy, ImagePlus } from "lucide-react";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 import { AppShell, Card } from "@/components/AppShell";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { useAppData, useRefresh } from "@/lib/app-data";
 import { PLAN_PRICE, UPI_ID, UPI_PAYEE_NAME } from "@/lib/config";
@@ -81,7 +80,14 @@ function PayPage() {
           <p className="text-sm">Pay ₹{PLAN_PRICE} using any UPI app, then upload the payment screenshot below.</p>
           <div className="space-y-1.5">
             <Label htmlFor="shot">Payment screenshot</Label>
-            <Input id="shot" type="file" accept="image/*" onChange={(e) => setFile(e.target.files?.[0] ?? null)} />
+            <label
+              htmlFor="shot"
+              className="flex cursor-pointer items-center gap-3 rounded-xl border-2 border-dashed bg-secondary/40 p-4 text-sm"
+            >
+              <ImagePlus className="size-6 shrink-0 text-primary" />
+              <span className="min-w-0 truncate">{file ? file.name : "Tap to add your payment screenshot"}</span>
+            </label>
+            <input id="shot" type="file" accept="image/*" className="sr-only" onChange={(e) => setFile(e.target.files?.[0] ?? null)} />
           </div>
           <Button size="lg" className="w-full" disabled={busy || !file} onClick={submit}>{busy ? "Submitting…" : "Submit payment"}</Button>
         </Card>

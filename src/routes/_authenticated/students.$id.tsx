@@ -134,7 +134,7 @@ function StudentPage() {
                   </div>
                 ))}
                 {rems.map((r) => (
-                  <p key={r.id} className="text-xs text-muted-foreground">Reminder sent {fmtDateTime(r.sent_at)}</p>
+                  <p key={r.id} className="text-sm text-muted-foreground">Reminder sent {fmtDateTime(r.sent_at)}</p>
                 ))}
                 {row && row.pending > 0 && (
                   <div className="grid grid-cols-2 gap-2 pt-1">

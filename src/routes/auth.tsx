@@ -5,6 +5,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { Eye, EyeOff } from "lucide-react";
 import { SUPPORT_WA_LINK } from "@/lib/config";
 
 export const Route = createFileRoute("/auth")({
@@ -25,6 +26,7 @@ function AuthPage() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [busy, setBusy] = useState(false);
+  const [showPw, setShowPw] = useState(false);
   const [sent, setSent] = useState(false);
 
   // Already signed in? Go straight to the app.
@@ -40,7 +42,7 @@ function AuthPage() {
     if (mode === "signup") {
       const { data, error } = await supabase.auth.signUp({ email, password });
       setBusy(false);
-      if (error) { toast.error(error.message); return; }
+      if (error) { toast.error(friendlyAuthError(error.message)); return; }
       if (data.session) navigate({ to: "/onboarding" });
       else toast.error("Could not create account. Try signing in.");
     } else {
@@ -72,7 +74,26 @@ function AuthPage() {
           </div>
           <div className="space-y-1.5">
             <Label htmlFor="pw">Password</Label>
-            <Input id="pw" type="password" required minLength={6} value={password} onChange={(e) => setPassword(e.target.value)} className="h-12" />
+            <div className="relative">
+              <Input
+                id="pw"
+                type={showPw ? "text" : "password"}
+                required
+                minLength={6}
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                className="h-12 pr-12"
+              />
+              <button
+                type="button"
+                onClick={() => setShowPw(!showPw)}
+                aria-label={showPw ? "Hide password" : "Show password"}
+                className="absolute right-0 top-0 flex h-12 w-12 items-center justify-center text-muted-foreground"
+              >
+                {showPw ? <EyeOff className="size-5" /> : <Eye className="size-5" />}
+              </button>
+            </div>
+            {mode === "signup" && <p className="text-sm text-muted-foreground">At least 6 characters.</p>}
           </div>
           <Button type="submit" size="lg" className="w-full" disabled={busy}>
             {busy ? "Please wait…" : mode === "signup" ? "Create account" : "Sign in"}
@@ -99,4 +120,14 @@ function AuthPage() {
       )}
     </div>
   );
+}
+
+/** Plain-language versions of the login provider's error messages. */
+function friendlyAuthError(msg: string) {
+  const m = msg.toLowerCase();
+  if (m.includes("at least 6")) return "Please use a password with at least 6 characters.";
+  if (m.includes("weak") || m.includes("guess")) return "Please choose a slightly different password.";
+  if (m.includes("already registered") || m.includes("already exists")) return "This email already has an account. Tap Sign in below.";
+  if (m.includes("invalid") && m.includes("email")) return "Please check the email address.";
+  return msg;
 }

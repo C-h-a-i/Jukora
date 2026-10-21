@@ -45,21 +45,6 @@ function HomePage() {
             <Stat label="Collected" value={view.collected} tone="success" />
             <Stat label="Pending" value={view.pending} tone="warning" />
           </div>
-          <Card className="flex items-center gap-3 bg-primary-soft">
-            <Sparkles className="size-5 shrink-0 text-primary" />
-            <p className="text-sm">
-              Collected after reminders this month: <b className="text-primary">{rupees(view.afterRem)}</b>
-            </p>
-          </Card>
-
-          {!data!.profile?.upi_id && data!.students.length > 0 && (
-            <Card className="space-y-2">
-              <p className="text-sm">
-                <b>Get paid faster:</b> add your UPI ID and every reminder will include a "Pay now" link with the exact amount.
-              </p>
-              <Button asChild size="sm" variant="outline"><Link to="/settings">Add UPI ID</Link></Button>
-            </Card>
-          )}
 
           {view.older.amount > 0 && (
             <Card className="flex items-center gap-3 bg-warning-soft">
@@ -90,13 +75,13 @@ function HomePage() {
           ) : (
             [...view.groups.entries()].map(([g, rows]) => (
               <div key={g} className="space-y-2">
-                {g && <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">{g}</p>}
+                {g && <p className="text-sm font-semibold uppercase tracking-wide text-muted-foreground">{g}</p>}
                 {rows.map((r) => (
                   <Card key={r.student.id} className="space-y-3">
                     <div className="flex items-start justify-between gap-2">
                       <Link to="/students/$id" params={{ id: r.student.id }} className="min-w-0">
                         <p className="truncate font-semibold">{r.student.name}</p>
-                        <p className={`text-xs ${r.overdueDays > 0 ? "font-semibold text-warning-foreground" : "text-muted-foreground"}`}>
+                        <p className={`text-sm ${r.overdueDays > 0 ? "font-semibold text-warning-foreground" : "text-muted-foreground"}`}>
                           {overdueText(r.overdueDays)}
                           {r.lastReminder && ` · Reminded ${fmtDateTime(r.lastReminder.sent_at)}`}
                         </p>
@@ -105,7 +90,7 @@ function HomePage() {
                         <p className="font-display font-bold">{rupees(r.pending)}</p>
                         <StatusPill status={r.status} />
                         {r.arrears > 0 && (
-                          <p className="mt-1 text-xs font-semibold text-warning-foreground">+ {rupees(r.arrears)} older</p>
+                          <p className="mt-1 text-sm font-semibold text-warning-foreground">+ {rupees(r.arrears)} older</p>
                         )}
                       </div>
                     </div>
@@ -117,6 +102,24 @@ function HomePage() {
                 ))}
               </div>
             ))
+          )}
+
+          {view.afterRem > 0 && (
+            <Card className="flex items-center gap-3 bg-primary-soft">
+              <Sparkles className="size-5 shrink-0 text-primary" />
+              <p className="text-sm">
+                Collected after reminders this month: <b className="text-primary">{rupees(view.afterRem)}</b>
+              </p>
+            </Card>
+          )}
+
+          {!data!.profile?.upi_id && data!.students.length > 0 && (
+            <Card className="space-y-2">
+              <p className="text-sm">
+                <b>Get paid faster:</b> add your UPI ID and every reminder will include a "Pay now" link with the exact amount.
+              </p>
+              <Button asChild size="sm" variant="outline"><Link to="/settings">Add UPI ID</Link></Button>
+            </Card>
           )}
         </div>
       )}

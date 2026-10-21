@@ -7,6 +7,8 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { useAppData, useWriteGuard } from "@/lib/app-data";
 import { ordinal, rupees } from "@/lib/format";
+import { StatusPill } from "@/components/fee-actions";
+import { buildMonthRows, monthKey } from "@/lib/fees";
 
 export const Route = createFileRoute("/_authenticated/students/")({
   head: () => ({ meta: [{ title: "Students — FeeBook" }] }),
@@ -35,6 +37,12 @@ function StudentsPage() {
   }, [data, q, status, batch, subject]);
 
   const sel = "h-10 rounded-xl border bg-card px-3 text-sm";
+  // This month's paid / partial / unpaid status for each student.
+  const statusById = useMemo(() => {
+    if (!data) return new Map<string, "paid" | "partial" | "unpaid">();
+    const rows = buildMonthRows(data.students, data.payments, data.reminders, monthKey(new Date()), new Date());
+    return new Map(rows.map((r) => [r.student.id, r.status]));
+  }, [data]);
 
   return (
     <AppShell
@@ -75,13 +83,16 @@ function StudentsPage() {
               <Card className="flex items-center justify-between gap-3 p-3.5">
                 <div className="min-w-0">
                   <p className="truncate font-semibold">{s.name}{!s.active && <span className="ml-2 text-xs text-muted-foreground">(inactive)</span>}</p>
-                  <p className="truncate text-xs text-muted-foreground">
+                  <p className="truncate text-sm text-muted-foreground">
                     {[s.subjects.join(", "), usesBatches && data?.batches.find((b) => b.id === s.batch_id)?.name].filter(Boolean).join(" · ") || s.parent_name}
                   </p>
                 </div>
                 <div className="text-right">
                   <p className="font-display font-bold">{rupees(s.monthly_fee)}</p>
-                  <p className="text-xs text-muted-foreground">due {ordinal(s.due_day)}</p>
+                  <div className="mt-1 flex items-center justify-end gap-2">
+                    <span className="text-sm text-muted-foreground">due {ordinal(s.due_day)}</span>
+                    {s.active && statusById.get(s.id) && <StatusPill status={statusById.get(s.id)!} />}
+                  </div>
                 </div>
               </Card>
             </Link>
