@@ -1,6 +1,8 @@
-// Payment details shown on the payment page. Replace with the real values.
+import qr from "@/assets/upi-qr.jpg.asset.json";
+
 export const PLAN_PRICE = 199;
-export const UPI_ID = "yourname@upi"; // placeholder
+export const UPI_ID = "9606100664@ybl";
 export const UPI_PAYEE_NAME = "FeeBook";
-export const UPI_QR_URL: string | null = null; // set once the QR image is uploaded
-export const SUPPORT_CONTACT = "support@feebook.in"; // placeholder
+export const UPI_QR_URL: string | null = qr.url;
+export const SUPPORT_CONTACT = "WhatsApp +91 96061 00664";
+export const SUPPORT_WA_LINK = "https://wa.me/919606100664";

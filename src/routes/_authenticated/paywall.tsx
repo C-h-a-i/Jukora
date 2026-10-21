@@ -3,7 +3,7 @@ import { AppShell, Card } from "@/components/AppShell";
 import { valueStats } from "@/components/ValueStats";
 import { Button } from "@/components/ui/button";
 import { useAppData } from "@/lib/app-data";
-import { SUPPORT_CONTACT } from "@/lib/config";
+import { SUPPORT_CONTACT, SUPPORT_WA_LINK } from "@/lib/config";
 import { rupees } from "@/lib/format";
 
 export const Route = createFileRoute("/_authenticated/paywall")({
@@ -20,7 +20,7 @@ function Paywall() {
         <div className="space-y-4">
           {data.subscription?.notice && (
             <Card className="bg-warning-soft text-warning-foreground">
-              {data.subscription.notice} Contact: <b>{SUPPORT_CONTACT}</b>
+              {data.subscription.notice} Contact: <a className="font-bold underline" href={SUPPORT_WA_LINK} target="_blank" rel="noreferrer">{SUPPORT_CONTACT}</a>
             </Card>
           )}
           <Card className="space-y-4 bg-hero py-8 text-center text-primary-foreground">
