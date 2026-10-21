@@ -1,6 +1,6 @@
 import { Link, useNavigate } from "@tanstack/react-router";
 import { PLAN_PRICE } from "@/lib/config";
-import { Home, Inbox, Users, Send, Settings, Loader2 } from "lucide-react";
+import { Home, Inbox, IndianRupee, Users, Settings, Loader2 } from "lucide-react";
 import { useEffect, type ReactNode } from "react";
 import { useAppData } from "@/lib/app-data";
 import { fmtDate } from "@/lib/format";
@@ -9,8 +9,8 @@ import { useT, type Dict } from "@/lib/i18n";
 const tabs = [
   { to: "/home", label: "tabHome", icon: Home },
   { to: "/enquiries", label: "tabEnquiries", icon: Inbox },
+  { to: "/fees", label: "tabFees", icon: IndianRupee },
   { to: "/students", label: "tabStudents", icon: Users },
-  { to: "/remind", label: "tabRemind", icon: Send },
   { to: "/settings", label: "tabSettings", icon: Settings },
 ] as const;
 

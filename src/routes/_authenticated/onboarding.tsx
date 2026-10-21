@@ -35,7 +35,8 @@ function Onboarding() {
     // Message parents in the same language the tutor chose for the app (ignored if not supported yet).
     if (lang !== "en") await supabase.from("profiles").update({ message_language: lang }).eq("id", data!.userId);
     await refresh();
-    navigate({ to: "/home" });
+    // Profile first: the public page is what brings students. Fee tracking comes next.
+    navigate({ to: "/profile" });
   }
 
   const opt = (t: "tutor" | "centre", Icon: typeof School, title: string, sub: string) => (
@@ -67,6 +68,14 @@ function Onboarding() {
         {opt("tutor", GraduationCap, t.iAmTutor, t.iAmTutorSub)}
         {opt("centre", School, t.iRunCentre, t.iRunCentreSub)}
       </div>
+      <ol className="space-y-2 rounded-2xl border bg-card p-4 text-sm">
+        {t.onbSteps.map((step, i) => (
+          <li key={i} className="flex gap-3">
+            <span className="grid size-6 shrink-0 place-items-center rounded-full bg-primary-soft text-xs font-bold text-primary">{i + 1}</span>
+            <span>{step}</span>
+          </li>
+        ))}
+      </ol>
       <Button size="lg" disabled={busy || !data} onClick={go}>{t.continue}</Button>
     </div>
   );

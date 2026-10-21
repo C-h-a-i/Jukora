@@ -222,3 +222,15 @@ export function photoPathFromUrl(url: string | null | undefined, supabaseUrl: st
   const path = url.slice(base.length);
   return /^[A-Za-z0-9-]+\/[A-Za-z0-9._-]+$/.test(path) ? path : null;
 }
+
+/** The most useful things still missing from a page, in the order parents care about. */
+export function nextProfileSteps(p: TutorProfile): ("photo" | "headline" | "strengths" | "fees" | "timings" | "achievements")[] {
+  const out: ("photo" | "headline" | "strengths" | "fees" | "timings" | "achievements")[] = [];
+  if (!p.photo_url) out.push("photo");
+  if (p.headline.trim().length < 10) out.push("headline");
+  if (!p.strengths.length) out.push("strengths");
+  if (p.fee_from === null) out.push("fees");
+  if (!p.timings.trim()) out.push("timings");
+  if (!p.achievements.trim()) out.push("achievements");
+  return out;
+}

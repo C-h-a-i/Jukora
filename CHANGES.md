@@ -250,6 +250,29 @@ Migration: `0019_enquiries_and_views.sql`.
 
 ---
 
+## Phase 6: The tutor app puts growth first
+
+**New Home** (what tutors see after signing in):
+- **Page completeness meter** with the percentage, live/draft status, and the next 3 most
+  useful things to add ("a photo, what you're best at, your timings"), plus Edit my page.
+- **Views this week, views in 30 days, enquiries in 30 days**, and a "1 new enquiry" banner.
+- **Parents looking for a tutor like you** (Phase 3's matching requests).
+- **Share your page**: the link, Share on WhatsApp, Copy link, Get posters.
+- The parent-consent reminder and the install-app card.
+- **"Unlock verified badges"**: fee tracking is presented as what earns trusted numbers on the
+  page, with a one-line summary of what's left to collect this month.
+
+**Fees moved to their own tab.** The old Home is now **Fees** (`/fees`), with the month
+switcher, unpaid list, reminders and mark-paid flows exactly as before; "Remind all" still opens
+the same screen, whose back button now returns to Fees. Bottom tabs: **Home · Enquiries · Fees ·
+Students · Settings**. Remind is no longer its own tab; it lives inside Fees.
+
+**Onboarding is profile-first.** After name and tutor/centre, the welcome screen lists three
+steps (create your page → share it → track fees to unlock verified badges) and goes straight to
+the page editor.
+
+---
+
 ## Notes on migration history (not rewritten)
 
 These are documented rather than "fixed", because rewriting already-applied history would

@@ -41,7 +41,7 @@ function RemindPage() {
           <Card className="space-y-3 text-center">
             <p className="font-display text-lg font-bold">{t.allDone}</p>
             <p className="text-muted-foreground">{t.wentThrough(list.length)}</p>
-            <Button asChild><Link to="/home">{t.backHome}</Link></Button>
+            <Button asChild><Link to="/fees">{t.backHome}</Link></Button>
           </Card>
         ) : (
           <>

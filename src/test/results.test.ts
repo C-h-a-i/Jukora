@@ -52,3 +52,15 @@ describe("results helpers", () => {
     expect(xml).toContain("<loc>https://getfeebook.in/t/a&amp;b</loc><lastmod>2026-10-01</lastmod>");
   });
 });
+
+import { EMPTY_PROFILE, bestForLevels, nextProfileSteps } from "@/lib/profile";
+describe("tutor page helpers", () => {
+  it("lists next steps in priority order", () => {
+    expect(nextProfileSteps(EMPTY_PROFILE)).toEqual(["photo", "headline", "strengths", "fees", "timings", "achievements"]);
+    expect(nextProfileSteps({ ...EMPTY_PROFILE, photo_url: "x", headline: "Maths for Class 10", fee_from: 1000 })).toEqual(["strengths", "timings", "achievements"]);
+  });
+  it("derives Best for from strengths", () => {
+    expect(bestForLevels(["turnaround", "toppers"])).toEqual(["struggling", "top"]);
+    expect(bestForLevels([])).toEqual([]);
+  });
+});
