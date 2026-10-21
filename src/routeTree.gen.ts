@@ -26,9 +26,11 @@ import { Route as AuthenticatedPayRouteImport } from './routes/_authenticated/pa
 import { Route as AuthenticatedPaywallRouteImport } from './routes/_authenticated/paywall'
 import { Route as AuthenticatedProfileRouteImport } from './routes/_authenticated/profile'
 import { Route as AuthenticatedRemindRouteImport } from './routes/_authenticated/remind'
+import { Route as AuthenticatedReviewsRouteImport } from './routes/_authenticated/reviews'
 import { Route as AuthenticatedSettingsRouteImport } from './routes/_authenticated/settings'
 import { Route as AuthenticatedSummaryRouteImport } from './routes/_authenticated/summary'
 import { Route as PTutorIdRouteImport } from './routes/p.$tutorId'
+import { Route as RTokenRouteImport } from './routes/r.$token'
 import { Route as TSlugRouteImport } from './routes/t.$slug'
 import { Route as AuthenticatedStudentsIndexRouteImport } from './routes/_authenticated/students.index'
 import { Route as AuthenticatedStudentsIdRouteImport } from './routes/_authenticated/students.$id'
@@ -119,6 +121,11 @@ const AuthenticatedRemindRoute = AuthenticatedRemindRouteImport.update({
   path: '/remind',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const AuthenticatedReviewsRoute = AuthenticatedReviewsRouteImport.update({
+  id: '/reviews',
+  path: '/reviews',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
 const AuthenticatedSettingsRoute = AuthenticatedSettingsRouteImport.update({
   id: '/settings',
   path: '/settings',
@@ -132,6 +139,11 @@ const AuthenticatedSummaryRoute = AuthenticatedSummaryRouteImport.update({
 const PTutorIdRoute = PTutorIdRouteImport.update({
   id: '/p/$tutorId',
   path: '/p/$tutorId',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RTokenRoute = RTokenRouteImport.update({
+  id: '/r/$token',
+  path: '/r/$token',
   getParentRoute: () => rootRouteImport,
 } as any)
 const TSlugRoute = TSlugRouteImport.update({
@@ -179,9 +191,11 @@ export interface FileRoutesByFullPath {
   '/paywall': typeof AuthenticatedPaywallRoute
   '/profile': typeof AuthenticatedProfileRoute
   '/remind': typeof AuthenticatedRemindRoute
+  '/reviews': typeof AuthenticatedReviewsRoute
   '/settings': typeof AuthenticatedSettingsRoute
   '/summary': typeof AuthenticatedSummaryRoute
   '/p/$tutorId': typeof PTutorIdRoute
+  '/r/$token': typeof RTokenRoute
   '/t/$slug': typeof TSlugRouteWithChildren
   '/students/$id': typeof AuthenticatedStudentsIdRoute
   '/t/$slug/og.png': typeof TSlugOgDotpngRoute
@@ -205,9 +219,11 @@ export interface FileRoutesByTo {
   '/paywall': typeof AuthenticatedPaywallRoute
   '/profile': typeof AuthenticatedProfileRoute
   '/remind': typeof AuthenticatedRemindRoute
+  '/reviews': typeof AuthenticatedReviewsRoute
   '/settings': typeof AuthenticatedSettingsRoute
   '/summary': typeof AuthenticatedSummaryRoute
   '/p/$tutorId': typeof PTutorIdRoute
+  '/r/$token': typeof RTokenRoute
   '/t/$slug': typeof TSlugRouteWithChildren
   '/students/$id': typeof AuthenticatedStudentsIdRoute
   '/t/$slug/og.png': typeof TSlugOgDotpngRoute
@@ -233,9 +249,11 @@ export interface FileRoutesById {
   '/_authenticated/paywall': typeof AuthenticatedPaywallRoute
   '/_authenticated/profile': typeof AuthenticatedProfileRoute
   '/_authenticated/remind': typeof AuthenticatedRemindRoute
+  '/_authenticated/reviews': typeof AuthenticatedReviewsRoute
   '/_authenticated/settings': typeof AuthenticatedSettingsRoute
   '/_authenticated/summary': typeof AuthenticatedSummaryRoute
   '/p/$tutorId': typeof PTutorIdRoute
+  '/r/$token': typeof RTokenRoute
   '/t/$slug': typeof TSlugRouteWithChildren
   '/_authenticated/students/$id': typeof AuthenticatedStudentsIdRoute
   '/t/$slug/og.png': typeof TSlugOgDotpngRoute
@@ -261,9 +279,11 @@ export interface FileRouteTypes {
     | '/paywall'
     | '/profile'
     | '/remind'
+    | '/reviews'
     | '/settings'
     | '/summary'
     | '/p/$tutorId'
+    | '/r/$token'
     | '/t/$slug'
     | '/students/$id'
     | '/t/$slug/og.png'
@@ -287,9 +307,11 @@ export interface FileRouteTypes {
     | '/paywall'
     | '/profile'
     | '/remind'
+    | '/reviews'
     | '/settings'
     | '/summary'
     | '/p/$tutorId'
+    | '/r/$token'
     | '/t/$slug'
     | '/students/$id'
     | '/t/$slug/og.png'
@@ -314,9 +336,11 @@ export interface FileRouteTypes {
     | '/_authenticated/paywall'
     | '/_authenticated/profile'
     | '/_authenticated/remind'
+    | '/_authenticated/reviews'
     | '/_authenticated/settings'
     | '/_authenticated/summary'
     | '/p/$tutorId'
+    | '/r/$token'
     | '/t/$slug'
     | '/_authenticated/students/$id'
     | '/t/$slug/og.png'
@@ -334,6 +358,7 @@ export interface RootRouteChildren {
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   TermsRoute: typeof TermsRoute
   PTutorIdRoute: typeof PTutorIdRoute
+  RTokenRoute: typeof RTokenRoute
   TSlugRoute: typeof TSlugRouteWithChildren
   TutorsKindPlaceClsSubjectRoute: typeof TutorsKindPlaceClsSubjectRoute
 }
@@ -459,6 +484,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedRemindRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/reviews': {
+      id: '/_authenticated/reviews'
+      path: '/reviews'
+      fullPath: '/reviews'
+      preLoaderRoute: typeof AuthenticatedReviewsRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/settings': {
       id: '/_authenticated/settings'
       path: '/settings'
@@ -478,6 +510,13 @@ declare module '@tanstack/react-router' {
       path: '/p/$tutorId'
       fullPath: '/p/$tutorId'
       preLoaderRoute: typeof PTutorIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/r/$token': {
+      id: '/r/$token'
+      path: '/r/$token'
+      fullPath: '/r/$token'
+      preLoaderRoute: typeof RTokenRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/t/$slug': {
@@ -528,6 +567,7 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedPaywallRoute: typeof AuthenticatedPaywallRoute
   AuthenticatedProfileRoute: typeof AuthenticatedProfileRoute
   AuthenticatedRemindRoute: typeof AuthenticatedRemindRoute
+  AuthenticatedReviewsRoute: typeof AuthenticatedReviewsRoute
   AuthenticatedSettingsRoute: typeof AuthenticatedSettingsRoute
   AuthenticatedSummaryRoute: typeof AuthenticatedSummaryRoute
   AuthenticatedStudentsIdRoute: typeof AuthenticatedStudentsIdRoute
@@ -544,6 +584,7 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedPaywallRoute: AuthenticatedPaywallRoute,
   AuthenticatedProfileRoute: AuthenticatedProfileRoute,
   AuthenticatedRemindRoute: AuthenticatedRemindRoute,
+  AuthenticatedReviewsRoute: AuthenticatedReviewsRoute,
   AuthenticatedSettingsRoute: AuthenticatedSettingsRoute,
   AuthenticatedSummaryRoute: AuthenticatedSummaryRoute,
   AuthenticatedStudentsIdRoute: AuthenticatedStudentsIdRoute,
@@ -573,6 +614,7 @@ const rootRouteChildren: RootRouteChildren = {
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   TermsRoute: TermsRoute,
   PTutorIdRoute: PTutorIdRoute,
+  RTokenRoute: RTokenRoute,
   TSlugRoute: TSlugRouteWithChildren,
   TutorsKindPlaceClsSubjectRoute: TutorsKindPlaceClsSubjectRoute,
 }

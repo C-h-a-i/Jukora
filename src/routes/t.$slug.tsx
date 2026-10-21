@@ -1,6 +1,5 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import {
-  BadgeCheck,
   BookOpen,
   CalendarClock,
   Copy,
@@ -27,6 +26,8 @@ import { rupees, waLink } from "@/lib/format";
 import { DICT, useT, type Dict } from "@/lib/i18n";
 import { academicYear, bestForLevels, feeRange, type PublicProfile } from "@/lib/profile";
 import { visitorId } from "@/lib/visitor";
+import type { PublicReviews } from "@/lib/reviews";
+import { ReviewsSection } from "@/components/ReviewsSection";
 
 // Public tutor page: getfeebook.in/t/<slug>. Loaded on the server so link previews in WhatsApp show the tutor.
 export const Route = createFileRoute("/t/$slug")({
@@ -34,11 +35,19 @@ export const Route = createFileRoute("/t/$slug")({
     const slug = params.slug.toLowerCase();
     // Unknown, unpublished or expired pages are a real 404 (not a 200 "not found" page) so Google drops them.
     if (!/^[a-z0-9-]{3,40}$/.test(slug)) throw notFound();
-    const { data, error } = await supabase.rpc("get_public_profile", { _slug: slug });
+    const [{ data, error }, rv] = await Promise.all([
+      supabase.rpc("get_public_profile", { _slug: slug }),
+      supabase.rpc("get_public_reviews", { _slug: slug }).then(
+        (r) => r,
+        () => ({ data: null }),
+      ),
+    ]);
     if (error) throw error;
     const profile = (data as unknown as (PublicProfile & { og_image_url?: string | null }) | null) ?? null;
     if (!profile) throw notFound();
-    return { profile };
+    // Reviews are optional: if they can't load, the page still shows.
+    const reviews = ((rv as { data: unknown }).data as PublicReviews | null) ?? null;
+    return { profile, reviews };
   },
   notFoundComponent: NotFoundPage,
   head: ({ loaderData }) => {
@@ -92,7 +101,7 @@ function Source({ kind, t }: { kind: Src; t: Dict }) {
 }
 
 function TutorPage() {
-  const { profile: p } = Route.useLoaderData();
+  const { profile: p, reviews } = Route.useLoaderData();
   const { t, locale } = useT();
   const pf = t.pf;
 
@@ -285,10 +294,7 @@ function TutorPage() {
 
       {/* Reviews (verified by parents; filled in by invited parents of paying students) */}
       <Block icon={<MessageSquareQuote className="size-5 text-primary" />} title={pf.reviewsTitle} source={<Source kind="parents" t={t} />}>
-        <p className="flex items-start gap-2 text-sm text-muted-foreground">
-          <BadgeCheck className="mt-0.5 size-4 shrink-0" aria-hidden />
-          {pf.reviewsEmpty}
-        </p>
+        <ReviewsSection data={reviews} />
       </Block>
 
       <div className="space-y-3 rounded-3xl border bg-card p-5">

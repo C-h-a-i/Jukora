@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { useMemo } from "react";
-import { ArrowRight, BadgeCheck, Copy, Eye, Inbox, IndianRupee, MessageCircle, QrCode } from "lucide-react";
+import { ArrowRight, BadgeCheck, Copy, Eye, Inbox, IndianRupee, MessageCircle, QrCode, Star } from "lucide-react";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 import { AppShell, Card } from "@/components/AppShell";
@@ -139,6 +139,11 @@ function HomePage() {
                 </Link>
               </Button>
             </div>
+            <Button asChild variant="ghost" className="h-11 w-full">
+              <Link to="/reviews">
+                <Star /> {t.rv.myTitle}
+              </Link>
+            </Button>
           </Card>
         )}
 

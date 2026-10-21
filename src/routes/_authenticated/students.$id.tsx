@@ -1,6 +1,6 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useMemo, useState } from "react";
-import { ArrowLeft, MessageCircle, Pencil, Phone, Trash2 } from "lucide-react";
+import { ArrowLeft, MessageCircle, Pencil, Phone, Star, Trash2 } from "lucide-react";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 import { AppShell, Card } from "@/components/AppShell";
@@ -12,6 +12,7 @@ import { langFor } from "@/lib/lang";
 import { useT } from "@/lib/i18n";
 import { buildMonthRows, monthKey, monthLabel, shiftMonth, type MonthRow, type Payment } from "@/lib/fees";
 import { fmtDate, fmtDateTime, modeLabel, ordinal, receiptText, rupees, waLink } from "@/lib/format";
+import { SITE_URL } from "@/lib/config";
 
 export const Route = createFileRoute("/_authenticated/students/$id")({
   head: () => ({ meta: [{ title: "Student — FeeBook" }] }),
@@ -66,6 +67,29 @@ function StudentPage() {
   // Deactivating asks why: students who finished don't count against the tutor's retention.
   const navigate = useNavigate();
   // Permanent delete: removes the student, their fees and reminders. Allowed even after the plan ends.
+  const [asking, setAsking] = useState(false);
+  const [askErr, setAskErr] = useState<string | null>(null);
+  // Review invite: one private link per paying student every 6 months, sent on WhatsApp.
+  async function askReview() {
+    if (!s) return;
+    setAsking(true);
+    setAskErr(null);
+    const win = window.open("", "_blank"); // open now so the browser doesn't block it after the wait
+    const { data: r, error } = await supabase.rpc("create_review_invite", { _student_id: s.id });
+    setAsking(false);
+    const res = (r ?? {}) as { ok?: boolean; token?: string; error?: string; next_at?: string };
+    if (error || !res.ok || !res.token) {
+      win?.close();
+      const base = t.rv.errors[res.error ?? "other"] ?? t.rv.errors["other"] ?? "";
+      setAskErr(res.next_at ? `${base} ${t.rv.nextAt(fmtDate(res.next_at, locale))}` : base);
+      return;
+    }
+    const link = `${SITE_URL}/r/${res.token}`;
+    const url = waLink(s.parent_phone, t.rv.inviteMsg(s.parent_name, data?.profile?.full_name ?? "", link));
+    if (win) win.location.href = url;
+    else window.location.href = url;
+  }
+
   async function deleteStudent() {
     if (!s || !window.confirm(t.del.confirm(s.name))) return;
     const { error } = await supabase.from("students").delete().eq("id", s.id);
@@ -138,6 +162,14 @@ function StudentPage() {
             {!s.consent_method && (
               <p className="rounded-lg bg-warning-soft px-3 py-2 text-sm text-warning-foreground">{t.consent.missing}</p>
             )}
+            <div className="space-y-2 rounded-xl border p-3">
+              <p className="font-semibold">{t.rv.askTitle}</p>
+              <p className="text-sm text-muted-foreground">{t.rv.askHelp}</p>
+              {askErr && <p className="text-sm font-medium text-warning-foreground" role="alert">{askErr}</p>}
+              <Button variant="outline" className="h-11 w-full" disabled={asking} onClick={askReview}>
+                <Star /> {t.rv.ask}
+              </Button>
+            </div>
             <Button variant="ghost" className="w-full text-destructive" onClick={deleteStudent}>
               <Trash2 /> {t.del.action}
             </Button>

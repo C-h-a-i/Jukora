@@ -273,6 +273,42 @@ the page editor.
 
 ---
 
+## Phase 7: Verified reviews
+
+Reviews on FeeBook can't be faked, because they only come from parents FeeBook already knows paid
+the tutor.
+
+**Asking.** On a student's page, **Ask parent for a review** creates a private link and opens
+WhatsApp to that student's parent. Rules (in the database, `create_review_invite`):
+- the student must have a fee payment recorded in the last 6 months ("paying students only");
+- one invite per student every 6 months;
+- the link (`getfeebook.in/r/<token>`) is valid for 30 days. The token is 64 random characters,
+  and the database stores only its SHA-256 hash, so even FeeBook can't rebuild a link.
+
+**Writing (parent, no account).** A star rating, a fixed list of tags (Explains clearly, Patient,
+Marks improved, Regular tests, Keeps parents updated, Punctual, Good exam preparation) and
+optional text. The parent can **edit or delete for 30 days** with the same link.
+
+**Safety.**
+- Reviews containing **phone numbers or links** are held automatically (the form warns as you
+  type; the same rule runs in the database and in the app, and tests check they agree).
+- Anyone can **Report** a review: once per review per browser, max 10 reports a day per browser
+  (hashed browser ID). **3 reports hold** the review.
+- Held and reported reviews appear in **Reviews to check** on `/admin` with Publish / Remove.
+- The tutor can **reply** (shown under the review) but **can't edit or delete** reviews. They see
+  all their reviews, including held ones, on the new Reviews screen (linked from Home).
+
+**On the public page.** Reviews are listed only once there are **at least 2** (one review could
+identify a family). The section shows the average rating, **"N reviews from M parents
+invited"**, tag counts, each review as "Verified parent · month", and the tutor's reply. With one
+review it says so and explains that reviews appear from 2.
+
+The privacy policy now covers reviews.
+
+Migration: `0020_reviews.sql`.
+
+---
+
 ## Notes on migration history (not rewritten)
 
 These are documented rather than "fixed", because rewriting already-applied history would

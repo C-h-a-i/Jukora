@@ -50,6 +50,7 @@ function AdminPage() {
   return (
     <AppShell title="Admin">
       {data?.isAdmin && <DemandHeatmap />}
+      {data?.isAdmin && <ReviewQueue />}
       <h2 className="pb-2 pt-6 text-lg font-bold">Pending payments</h2>
       {!data?.isAdmin ? (
         <Card className="text-center text-muted-foreground">This page is only for the FeeBook admin.</Card>
@@ -143,6 +144,57 @@ function DemandHeatmap() {
             </tbody>
           </table>
         </div>
+      )}
+    </Card>
+  );
+}
+
+/** Reviews held automatically (phone/link, or 3+ reports) and reported reviews, for the admin to check. */
+function ReviewQueue() {
+  const qc = useQueryClient();
+  const q = useQuery({
+    queryKey: ["review-queue"],
+    queryFn: async () => {
+      const { data, error } = await supabase.rpc("review_queue");
+      if (error) throw error;
+      return data ?? [];
+    },
+  });
+  async function act(id: string, action: "publish" | "remove") {
+    const { error } = await supabase.rpc("moderate_review", { _review_id: id, _action: action });
+    if (error) {
+      toast.error(error.message);
+      return;
+    }
+    toast.success(action === "publish" ? "Published" : "Removed");
+    qc.invalidateQueries({ queryKey: ["review-queue"] });
+  }
+  return (
+    <Card className="mt-4 space-y-3">
+      <h2 className="text-lg font-bold">Reviews to check</h2>
+      {q.isPending ? (
+        <p className="text-sm text-muted-foreground">Loading…</p>
+      ) : q.isError ? (
+        <p className="text-sm text-destructive">Couldn't load (has migration 0020 been applied?)</p>
+      ) : !q.data.length ? (
+        <p className="text-sm text-muted-foreground">Nothing to check.</p>
+      ) : (
+        q.data.map((r) => (
+          <div key={r.id} className="space-y-2 rounded-xl border p-3">
+            <p className="text-sm">
+              <b>{r.tutor_name}</b> {r.tutor_slug && <span className="text-muted-foreground">/t/{r.tutor_slug}</span>} · {"★".repeat(r.rating)}
+            </p>
+            <p className="text-xs font-semibold text-warning-foreground">
+              {r.status === "held" ? `Held: ${r.hold_reason ?? ""}` : "Published"} · {r.report_count} report(s)
+              {r.reasons.length > 0 && ` · "${r.reasons.join('", "')}"`}
+            </p>
+            {r.body && <p className="whitespace-pre-line text-sm">{r.body}</p>}
+            <div className="grid grid-cols-2 gap-2">
+              <Button size="sm" className="h-11" onClick={() => act(r.id, "publish")}>Publish</Button>
+              <Button size="sm" variant="outline" className="h-11" onClick={() => act(r.id, "remove")}>Remove</Button>
+            </div>
+          </div>
+        ))
       )}
     </Card>
   );

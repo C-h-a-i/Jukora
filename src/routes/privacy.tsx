@@ -53,6 +53,12 @@ function Privacy() {
         only a one-way scrambled (hashed) version of it for two days, and only daily totals after that. We never store
         IP addresses for this.
       </p>
+      <p>
+        <b>Reviews.</b> A tutor can send a parent of a paying student a private review link. The review (rating, tags
+        and text) is shown on the tutor's page without the parent's or child's name. The parent can edit or delete it
+        for 30 days. We store only a scrambled (hashed) form of the link. Reviews with phone numbers or links, or that
+        are reported several times, are checked by FeeBook before they appear.
+      </p>
 
       <h2>How we use it</h2>
       <ul>

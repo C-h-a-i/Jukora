@@ -64,3 +64,14 @@ describe("tutor page helpers", () => {
     expect(bestForLevels([])).toEqual([]);
   });
 });
+
+import { reviewHoldReason } from "@/lib/reviews";
+describe("review hold rule", () => {
+  it("matches the SQL rule for phones and links", () => {
+    expect(reviewHoldReason("Call me on 98450 12345")).toBe("phone");
+    expect(reviewHoldReason("see www.example.com")).toBe("link");
+    expect(reviewHoldReason("msg me wa.me/919845012345")).toBe("phone");
+    expect(reviewHoldReason("Marks went from 45 to 78 in 2025")).toBeNull();
+    expect(reviewHoldReason("Very patient teacher.")).toBeNull();
+  });
+});

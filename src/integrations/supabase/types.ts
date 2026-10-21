@@ -35,6 +35,78 @@ export type Database = {
         }
         Relationships: []
       }
+      reviews: {
+        Row: {
+          id: string
+          tutor_id: string
+          invite_id: string
+          rating: number
+          tags: string[]
+          body: string
+          status: string
+          hold_reason: string | null
+          report_count: number
+          tutor_reply: string | null
+          reply_at: string | null
+          created_at: string
+          updated_at: string
+        }
+        Insert: {
+          id?: string
+          tutor_id?: string
+          invite_id?: string
+          rating?: number
+          tags?: string[]
+          body?: string
+          status?: string
+          hold_reason?: string | null
+          report_count?: number
+          tutor_reply?: string | null
+          reply_at?: string | null
+          created_at?: string
+          updated_at?: string
+        }
+        Update: {
+          id?: string
+          tutor_id?: string
+          invite_id?: string
+          rating?: number
+          tags?: string[]
+          body?: string
+          status?: string
+          hold_reason?: string | null
+          report_count?: number
+          tutor_reply?: string | null
+          reply_at?: string | null
+          created_at?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      review_invites: {
+        Row: {
+          id: string
+          tutor_id: string
+          student_id: string | null
+          token_hash: string
+          created_at: string
+        }
+        Insert: {
+          id?: string
+          tutor_id?: string
+          student_id?: string | null
+          token_hash?: string
+          created_at?: string
+        }
+        Update: {
+          id?: string
+          tutor_id?: string
+          student_id?: string | null
+          token_hash?: string
+          created_at?: string
+        }
+        Relationships: []
+      }
       enquiries: {
         Row: {
           id: string
@@ -686,6 +758,30 @@ export type Database = {
       }
       record_profile_view: { Args: { _slug: string; _visitor: string }; Returns: undefined }
       get_my_growth: { Args: never; Returns: Json }
+      create_review_invite: { Args: { _student_id: string }; Returns: Json }
+      get_review_invite: { Args: { _token: string }; Returns: Json }
+      submit_review: { Args: { _token: string; _rating: number; _tags: string[]; _body: string }; Returns: Json }
+      delete_my_review: { Args: { _token: string }; Returns: Json }
+      reply_to_review: { Args: { _review_id: string; _reply: string }; Returns: Json }
+      report_review: { Args: { _review_id: string; _reporter: string; _reason?: string }; Returns: Json }
+      moderate_review: { Args: { _review_id: string; _action: string }; Returns: Json }
+      get_public_reviews: { Args: { _slug: string }; Returns: Json }
+      review_queue: {
+        Args: never
+        Returns: {
+          id: string
+          tutor_name: string
+          tutor_slug: string | null
+          rating: number
+          tags: string[]
+          body: string
+          status: string
+          hold_reason: string | null
+          report_count: number
+          reasons: string[]
+          created_at: string
+        }[]
+      }
       request_tutor: {
         Args: {
           _name: string
