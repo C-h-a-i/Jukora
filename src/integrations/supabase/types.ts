@@ -14,16 +14,291 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      batches: {
+        Row: {
+          created_at: string
+          id: string
+          name: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          name: string
+          user_id?: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          name?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      payments: {
+        Row: {
+          amount: number
+          created_at: string
+          id: string
+          mode: string
+          month: string
+          paid_on: string
+          student_id: string
+          user_id: string
+        }
+        Insert: {
+          amount: number
+          created_at?: string
+          id?: string
+          mode: string
+          month: string
+          paid_on?: string
+          student_id: string
+          user_id?: string
+        }
+        Update: {
+          amount?: number
+          created_at?: string
+          id?: string
+          mode?: string
+          month?: string
+          paid_on?: string
+          student_id?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "payments_student_id_fkey"
+            columns: ["student_id"]
+            isOneToOne: false
+            referencedRelation: "students"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      profiles: {
+        Row: {
+          batches_enabled: boolean
+          created_at: string
+          email: string | null
+          full_name: string
+          id: string
+          user_type: string | null
+        }
+        Insert: {
+          batches_enabled?: boolean
+          created_at?: string
+          email?: string | null
+          full_name?: string
+          id: string
+          user_type?: string | null
+        }
+        Update: {
+          batches_enabled?: boolean
+          created_at?: string
+          email?: string | null
+          full_name?: string
+          id?: string
+          user_type?: string | null
+        }
+        Relationships: []
+      }
+      reminders: {
+        Row: {
+          id: string
+          month: string
+          sent_at: string
+          student_id: string
+          user_id: string
+        }
+        Insert: {
+          id?: string
+          month: string
+          sent_at?: string
+          student_id: string
+          user_id?: string
+        }
+        Update: {
+          id?: string
+          month?: string
+          sent_at?: string
+          student_id?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "reminders_student_id_fkey"
+            columns: ["student_id"]
+            isOneToOne: false
+            referencedRelation: "students"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      students: {
+        Row: {
+          active: boolean
+          batch_id: string | null
+          created_at: string
+          due_day: number
+          id: string
+          joining_date: string
+          monthly_fee: number
+          name: string
+          parent_name: string
+          parent_phone: string
+          subjects: string[]
+          user_id: string
+        }
+        Insert: {
+          active?: boolean
+          batch_id?: string | null
+          created_at?: string
+          due_day?: number
+          id?: string
+          joining_date?: string
+          monthly_fee: number
+          name: string
+          parent_name?: string
+          parent_phone: string
+          subjects?: string[]
+          user_id?: string
+        }
+        Update: {
+          active?: boolean
+          batch_id?: string | null
+          created_at?: string
+          due_day?: number
+          id?: string
+          joining_date?: string
+          monthly_fee?: number
+          name?: string
+          parent_name?: string
+          parent_phone?: string
+          subjects?: string[]
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "students_batch_id_fkey"
+            columns: ["batch_id"]
+            isOneToOne: false
+            referencedRelation: "batches"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      subscription_payments: {
+        Row: {
+          amount: number
+          created_at: string
+          id: string
+          reviewed_at: string | null
+          screenshot_path: string | null
+          status: string
+          user_email: string | null
+          user_id: string
+          user_name: string | null
+          utr: string
+        }
+        Insert: {
+          amount?: number
+          created_at?: string
+          id?: string
+          reviewed_at?: string | null
+          screenshot_path?: string | null
+          status?: string
+          user_email?: string | null
+          user_id: string
+          user_name?: string | null
+          utr: string
+        }
+        Update: {
+          amount?: number
+          created_at?: string
+          id?: string
+          reviewed_at?: string | null
+          screenshot_path?: string | null
+          status?: string
+          user_email?: string | null
+          user_id?: string
+          user_name?: string | null
+          utr?: string
+        }
+        Relationships: []
+      }
+      subscriptions: {
+        Row: {
+          notice: string | null
+          paid_until: string | null
+          pending_until: string | null
+          status: string
+          trial_ends_at: string
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          notice?: string | null
+          paid_until?: string | null
+          pending_until?: string | null
+          status?: string
+          trial_ends_at?: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          notice?: string | null
+          paid_until?: string | null
+          pending_until?: string | null
+          status?: string
+          trial_ends_at?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      user_roles: {
+        Row: {
+          id: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Insert: {
+          id?: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Update: {
+          id?: string
+          role?: Database["public"]["Enums"]["app_role"]
+          user_id?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      can_write: { Args: { _uid: string }; Returns: boolean }
+      has_role: {
+        Args: {
+          _role: Database["public"]["Enums"]["app_role"]
+          _user_id: string
+        }
+        Returns: boolean
+      }
+      review_subscription_payment: {
+        Args: { _approve: boolean; _payment_id: string }
+        Returns: undefined
+      }
+      submit_subscription_payment: {
+        Args: { _screenshot_path: string; _utr: string }
+        Returns: undefined
+      }
     }
     Enums: {
-      [_ in never]: never
+      app_role: "admin" | "user"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -150,6 +425,8 @@ export type CompositeTypes<
 
 export const Constants = {
   public: {
-    Enums: {},
+    Enums: {
+      app_role: ["admin", "user"],
+    },
   },
 } as const
