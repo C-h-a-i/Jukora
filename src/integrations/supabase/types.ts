@@ -589,6 +589,25 @@ export type Database = {
     Functions: {
       can_write: { Args: { _uid: string }; Returns: boolean }
       claim_payment_email: { Args: { _path: string }; Returns: string }
+      search_tutors: {
+        Args: {
+          _school?: string | null
+          _society?: string | null
+          _place?: string | null
+          _place_kind?: string | null
+          _grade?: number | null
+          _subject?: string | null
+          _level?: string | null
+          _budget_min?: number | null
+          _budget_max?: number | null
+          _mode?: string | null
+          _limit?: number
+          _offset?: number
+        }
+        Returns: Json
+      }
+      sitemap_entries: { Args: never; Returns: { path: string; lastmod: string }[] }
+      get_place: { Args: { _kind: string; _slug: string }; Returns: Json }
       find_schools: {
         Args: { _limit?: number; _q: string }
         Returns: {

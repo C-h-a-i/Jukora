@@ -15,6 +15,7 @@ import { Route as AuthRouteImport } from './routes/auth'
 import { Route as FindRouteImport } from './routes/find'
 import { Route as ForTutorsRouteImport } from './routes/for-tutors'
 import { Route as PrivacyRouteImport } from './routes/privacy'
+import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as TermsRouteImport } from './routes/terms'
 import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/admin'
 import { Route as AuthenticatedHomeRouteImport } from './routes/_authenticated/home'
@@ -29,6 +30,7 @@ import { Route as PTutorIdRouteImport } from './routes/p.$tutorId'
 import { Route as TSlugRouteImport } from './routes/t.$slug'
 import { Route as AuthenticatedStudentsIndexRouteImport } from './routes/_authenticated/students.index'
 import { Route as AuthenticatedStudentsIdRouteImport } from './routes/_authenticated/students.$id'
+import { Route as TutorsKindPlaceClsSubjectRouteImport } from './routes/tutors.$kind.$place.$cls.$subject'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -57,6 +59,11 @@ const ForTutorsRoute = ForTutorsRouteImport.update({
 const PrivacyRoute = PrivacyRouteImport.update({
   id: '/privacy',
   path: '/privacy',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
+  id: '/sitemap.xml',
+  path: '/sitemap.xml',
   getParentRoute: () => rootRouteImport,
 } as any)
 const TermsRoute = TermsRouteImport.update({
@@ -130,6 +137,12 @@ const AuthenticatedStudentsIdRoute = AuthenticatedStudentsIdRouteImport.update({
   path: '/students/$id',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const TutorsKindPlaceClsSubjectRoute =
+  TutorsKindPlaceClsSubjectRouteImport.update({
+    id: '/tutors/$kind/$place/$cls/$subject',
+    path: '/tutors/$kind/$place/$cls/$subject',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -137,6 +150,7 @@ export interface FileRoutesByFullPath {
   '/find': typeof FindRoute
   '/for-tutors': typeof ForTutorsRoute
   '/privacy': typeof PrivacyRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/terms': typeof TermsRoute
   '/admin': typeof AuthenticatedAdminRoute
   '/home': typeof AuthenticatedHomeRoute
@@ -151,6 +165,7 @@ export interface FileRoutesByFullPath {
   '/t/$slug': typeof TSlugRoute
   '/students/$id': typeof AuthenticatedStudentsIdRoute
   '/students/': typeof AuthenticatedStudentsIndexRoute
+  '/tutors/$kind/$place/$cls/$subject': typeof TutorsKindPlaceClsSubjectRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -158,6 +173,7 @@ export interface FileRoutesByTo {
   '/find': typeof FindRoute
   '/for-tutors': typeof ForTutorsRoute
   '/privacy': typeof PrivacyRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/terms': typeof TermsRoute
   '/admin': typeof AuthenticatedAdminRoute
   '/home': typeof AuthenticatedHomeRoute
@@ -172,6 +188,7 @@ export interface FileRoutesByTo {
   '/t/$slug': typeof TSlugRoute
   '/students/$id': typeof AuthenticatedStudentsIdRoute
   '/students': typeof AuthenticatedStudentsIndexRoute
+  '/tutors/$kind/$place/$cls/$subject': typeof TutorsKindPlaceClsSubjectRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -181,6 +198,7 @@ export interface FileRoutesById {
   '/find': typeof FindRoute
   '/for-tutors': typeof ForTutorsRoute
   '/privacy': typeof PrivacyRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/terms': typeof TermsRoute
   '/_authenticated/admin': typeof AuthenticatedAdminRoute
   '/_authenticated/home': typeof AuthenticatedHomeRoute
@@ -195,6 +213,7 @@ export interface FileRoutesById {
   '/t/$slug': typeof TSlugRoute
   '/_authenticated/students/$id': typeof AuthenticatedStudentsIdRoute
   '/_authenticated/students/': typeof AuthenticatedStudentsIndexRoute
+  '/tutors/$kind/$place/$cls/$subject': typeof TutorsKindPlaceClsSubjectRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -204,6 +223,7 @@ export interface FileRouteTypes {
     | '/find'
     | '/for-tutors'
     | '/privacy'
+    | '/sitemap.xml'
     | '/terms'
     | '/admin'
     | '/home'
@@ -218,6 +238,7 @@ export interface FileRouteTypes {
     | '/t/$slug'
     | '/students/$id'
     | '/students/'
+    | '/tutors/$kind/$place/$cls/$subject'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -225,6 +246,7 @@ export interface FileRouteTypes {
     | '/find'
     | '/for-tutors'
     | '/privacy'
+    | '/sitemap.xml'
     | '/terms'
     | '/admin'
     | '/home'
@@ -239,6 +261,7 @@ export interface FileRouteTypes {
     | '/t/$slug'
     | '/students/$id'
     | '/students'
+    | '/tutors/$kind/$place/$cls/$subject'
   id:
     | '__root__'
     | '/'
@@ -247,6 +270,7 @@ export interface FileRouteTypes {
     | '/find'
     | '/for-tutors'
     | '/privacy'
+    | '/sitemap.xml'
     | '/terms'
     | '/_authenticated/admin'
     | '/_authenticated/home'
@@ -261,6 +285,7 @@ export interface FileRouteTypes {
     | '/t/$slug'
     | '/_authenticated/students/$id'
     | '/_authenticated/students/'
+    | '/tutors/$kind/$place/$cls/$subject'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -270,9 +295,11 @@ export interface RootRouteChildren {
   FindRoute: typeof FindRoute
   ForTutorsRoute: typeof ForTutorsRoute
   PrivacyRoute: typeof PrivacyRoute
+  SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   TermsRoute: typeof TermsRoute
   PTutorIdRoute: typeof PTutorIdRoute
   TSlugRoute: typeof TSlugRoute
+  TutorsKindPlaceClsSubjectRoute: typeof TutorsKindPlaceClsSubjectRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -317,6 +344,13 @@ declare module '@tanstack/react-router' {
       path: '/privacy'
       fullPath: '/privacy'
       preLoaderRoute: typeof PrivacyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sitemap.xml': {
+      id: '/sitemap.xml'
+      path: '/sitemap.xml'
+      fullPath: '/sitemap.xml'
+      preLoaderRoute: typeof SitemapDotxmlRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/terms': {
@@ -417,6 +451,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedStudentsIdRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/tutors/$kind/$place/$cls/$subject': {
+      id: '/tutors/$kind/$place/$cls/$subject'
+      path: '/tutors/$kind/$place/$cls/$subject'
+      fullPath: '/tutors/$kind/$place/$cls/$subject'
+      preLoaderRoute: typeof TutorsKindPlaceClsSubjectRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -458,9 +499,11 @@ const rootRouteChildren: RootRouteChildren = {
   FindRoute: FindRoute,
   ForTutorsRoute: ForTutorsRoute,
   PrivacyRoute: PrivacyRoute,
+  SitemapDotxmlRoute: SitemapDotxmlRoute,
   TermsRoute: TermsRoute,
   PTutorIdRoute: PTutorIdRoute,
   TSlugRoute: TSlugRoute,
+  TutorsKindPlaceClsSubjectRoute: TutorsKindPlaceClsSubjectRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

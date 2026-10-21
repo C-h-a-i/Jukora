@@ -116,6 +116,43 @@ Migration: `0014_places_and_subjects.sql`.
 
 ---
 
+## Phase 2: Results and search-engine pages
+
+**Results (`/find`).** The database function `search_tutors` returns ranked tutor cards and, for
+each, a short **reason** it was shown. Only published tutors with an active plan appear.
+
+- **Filters** (a tutor is left out if they don't fit): subject ("Maths" = "Mathematics"; tutors
+  who teach "all subjects" count), class, budget and where classes happen. A tutor who left a
+  field empty on their profile isn't excluded for it.
+- **Ranking**, in order: already teaches 2+ children from the parent's school or society
+  (counted from FeeBook records, only students with listing consent) → strengths that suit the
+  child's level ("Finding it hard" prefers "Turning students around", "Building basics"…) →
+  same board as the school → same area → how complete the profile is → retention.
+- **Cards** show photo, fees, area, the top strength, retention, where they teach, and the reason,
+  clearly marked **"Verified from FeeBook records"** (school/society counts, retention) or
+  **"Said by the tutor"** (everything else).
+- **Filter chips** at the top show each answer; tapping one removes it.
+- **Shortlist and compare**: parents can shortlist up to 3 tutors (saved in their own browser
+  only) and compare them side by side.
+- **Sticky WhatsApp button** at the bottom messages the first shortlisted tutor (or the top
+  result) with a pre-filled message: subject, class and school.
+- **Close matches**: when fewer than 5 tutors fit everything, up to 6 tutors who miss one thing
+  (subject, class or budget) are shown below, each labelled with what doesn't match.
+
+**Search-engine pages.** `/tutors/school/<school>/class-10/maths` (and `/tutors/society/...`)
+are rendered on the server so Google can read them. `?level=struggling` re-ranks the same page,
+and the canonical address always drops it so Google sees one page. Each page lists tutors as
+structured data (`ItemList`). Pages for **placeholder** places, or with no tutors, are marked
+`noindex`. Unknown schools, classes or subjects return a real 404.
+
+**Sitemap.** `/sitemap.xml` lists the main pages, every published tutor page and the school/
+society pages that have at least one tutor with 2+ consenting local students (never
+placeholders). `robots.txt` points to it.
+
+Migration: `0016_search.sql`.
+
+---
+
 ## Notes on migration history (not rewritten)
 
 These are documented rather than "fixed", because rewriting already-applied history would
@@ -130,6 +167,9 @@ break Lovable's sync.
 - **0012 isn't safe to re-run.** Its "read own" and file-type policies are created without
   "drop if exists" first, so running it twice fails. `0013` drops and recreates all
   profile-photo storage policies in a re-runnable way.
+- **`0015_phase0_fixes.sql` is a copy of `0013_phase0_fixes.sql`.** Lovable applied Phase 0 to the
+  live database under its own file name. The two files are identical and safe to run twice, so
+  both stay; the search migration was renumbered to `0016` to follow it.
 - **A stale `lovable-sync` branch** on GitHub has a migration named `0010_0009_message_language.sql`
   that clashes with the numbering on `main`. It was created when Lovable applied 0009 and is not
   used. It's safe to delete that branch in GitHub.
@@ -164,6 +204,10 @@ break Lovable's sync.
   keeps retention honest.
 - **Retention only counts students with listing consent.** This makes the numbers smaller at
   first, but it's the honest way to use children's data publicly.
+- **School/society badges need 2+ students.** One student from a school could identify that
+  child, so counts of 1 are never shown or used to rank.
+- **The results page itself is `noindex`.** `/find?...` has endless combinations; the clean
+  `/tutors/...` pages are the ones meant for Google.
 
 ## TODO
 
