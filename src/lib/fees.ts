@@ -34,11 +34,11 @@ export function monthKey(d: Date): string {
   return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-01`;
 }
 export function shiftMonth(key: string, delta: number): string {
-  const [y, m] = key.split("-").map(Number);
+  const [y = 0, m = 1] = key.split("-").map(Number);
   return monthKey(new Date(y, m - 1 + delta, 1));
 }
 export function monthLabel(key: string): string {
-  const [y, m] = key.split("-").map(Number);
+  const [y = 0, m = 1] = key.split("-").map(Number);
   return new Date(y, m - 1, 1).toLocaleDateString("en-IN", { month: "long", year: "numeric" });
 }
 export function todayISO(d = new Date()): string {
@@ -47,7 +47,7 @@ export function todayISO(d = new Date()): string {
 
 /** Fee owed for a month: only if the student had joined by the end of that month. */
 export function feeForMonth(s: Student, month: string): number {
-  const [y, m] = month.split("-").map(Number);
+  const [y = 0, m = 1] = month.split("-").map(Number);
   const lastDay = new Date(y, m, 0).getDate();
   const monthEnd = `${y}-${pad(m)}-${pad(lastDay)}`;
   return s.joining_date <= monthEnd ? s.monthly_fee : 0;
@@ -62,7 +62,7 @@ export function feeStatus(fee: number, paid: number): FeeStatus {
 
 /** Days past the due date (negative = not due yet). */
 export function daysOverdue(month: string, dueDay: number, today: Date): number {
-  const [y, m] = month.split("-").map(Number);
+  const [y = 0, m = 1] = month.split("-").map(Number);
   const due = new Date(y, m - 1, dueDay);
   const t = new Date(today.getFullYear(), today.getMonth(), today.getDate());
   return Math.round((t.getTime() - due.getTime()) / 86400000);

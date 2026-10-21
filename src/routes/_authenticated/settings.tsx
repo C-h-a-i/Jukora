@@ -29,22 +29,22 @@ function SettingsPage() {
   const [batchName, setBatchName] = useState("");
   useEffect(() => setName(data?.profile?.full_name ?? ""), [data?.profile?.full_name]);
 
-  async function updateProfile(patch: Record<string, unknown>) {
+  async function updateProfile(patch: { full_name?: string; user_type?: "tutor" | "centre"; batches_enabled?: boolean }) {
     const { error } = await supabase.from("profiles").update(patch).eq("id", data!.userId);
-    if (error) return toast.error("Could not save");
+    if (error) { toast.error("Could not save"); return; }
     toast.success("Saved");
     refresh();
   }
   async function addBatch() {
     if (!batchName.trim()) return;
     const { error } = await supabase.from("batches").insert({ name: batchName.trim() });
-    if (error) return toast.error("Could not add batch");
+    if (error) { toast.error("Could not add batch"); return; }
     setBatchName("");
     refresh();
   }
   async function removeBatch(id: string) {
     const { error } = await supabase.from("batches").delete().eq("id", id);
-    if (error) return toast.error("Could not remove batch");
+    if (error) { toast.error("Could not remove batch"); return; }
     refresh();
   }
   async function signOut() {

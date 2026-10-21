@@ -23,12 +23,12 @@ function Onboarding() {
   useEffect(() => { if (data?.profile?.full_name) setName(data.profile.full_name); }, [data?.profile?.full_name]);
 
   async function go() {
-    if (!name.trim()) return toast.error("Please enter your name");
-    if (!type) return toast.error("Please choose one option");
+    if (!name.trim()) { toast.error("Please enter your name"); return; }
+    if (!type) { toast.error("Please choose one option"); return; }
     setBusy(true);
     const { error } = await supabase.from("profiles").update({ full_name: name.trim(), user_type: type }).eq("id", data!.userId);
     setBusy(false);
-    if (error) return toast.error("Could not save");
+    if (error) { toast.error("Could not save"); return; }
     await refresh();
     navigate({ to: "/home" });
   }

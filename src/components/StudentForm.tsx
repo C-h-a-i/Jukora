@@ -32,12 +32,12 @@ export function StudentForm({ open, onOpenChange, student }: { open: boolean; on
   async function save(e: FormEvent) {
     e.preventDefault();
     const phone = cleanPhone(f.parent_phone);
-    if (!f.name.trim()) return toast.error("Enter student name");
-    if (!isValidPhone(phone)) return toast.error("Enter a 10-digit WhatsApp number");
+    if (!f.name.trim()) { toast.error("Enter student name"); return; }
+    if (!isValidPhone(phone)) { toast.error("Enter a 10-digit WhatsApp number"); return; }
     const fee = Number(f.monthly_fee);
-    if (!(fee >= 0) || f.monthly_fee === "") return toast.error("Enter monthly fee");
+    if (!(fee >= 0) || f.monthly_fee === "") { toast.error("Enter monthly fee"); return; }
     const due = Number(f.due_day);
-    if (!(due >= 1 && due <= 28)) return toast.error("Due day must be between 1 and 28");
+    if (!(due >= 1 && due <= 28)) { toast.error("Due day must be between 1 and 28"); return; }
     const row = {
       name: f.name.trim(),
       parent_name: f.parent_name.trim(),
@@ -53,7 +53,7 @@ export function StudentForm({ open, onOpenChange, student }: { open: boolean; on
       ? await supabase.from("students").update(row).eq("id", student.id)
       : await supabase.from("students").insert(row);
     setSaving(false);
-    if (error) return toast.error("Could not save. Your plan may have ended.");
+    if (error) { toast.error("Could not save. Your plan may have ended."); return; }
     toast.success(student ? "Student updated" : "Student added");
     refresh();
     onOpenChange(false);

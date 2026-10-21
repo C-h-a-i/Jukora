@@ -25,7 +25,7 @@ function PayPage() {
   const upiLink = `upi://pay?pa=${encodeURIComponent(UPI_ID)}&pn=${encodeURIComponent(UPI_PAYEE_NAME)}&am=${PLAN_PRICE}&cu=INR&tn=FeeBook`;
 
   async function submit() {
-    if (utr.trim().length < 6) return toast.error("Enter the UTR / transaction ID");
+    if (utr.trim().length < 6) { toast.error("Enter the UTR / transaction ID"); return; }
     if (!data) return;
     setBusy(true);
     let path: string | null = null;
@@ -34,12 +34,12 @@ function PayPage() {
       const up = await supabase.storage.from("payment-proofs").upload(path, file);
       if (up.error) {
         setBusy(false);
-        return toast.error("Screenshot upload failed. Try a smaller image or skip it.");
+        { toast.error("Screenshot upload failed. Try a smaller image or skip it."); return; }
       }
     }
     const { error } = await supabase.rpc("submit_subscription_payment", { _utr: utr.trim(), _screenshot_path: path ?? "" });
     setBusy(false);
-    if (error) return toast.error(error.message);
+    if (error) { toast.error(error.message); return; }
     toast.success("Thank you! You have full access while we verify.");
     await refresh();
     navigate({ to: "/settings" });

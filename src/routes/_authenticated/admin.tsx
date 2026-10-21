@@ -40,7 +40,7 @@ function AdminPage() {
 
   async function review(id: string, approve: boolean) {
     const { error } = await supabase.rpc("review_subscription_payment", { _payment_id: id, _approve: approve });
-    if (error) return toast.error(error.message);
+    if (error) { toast.error(error.message); return; }
     toast.success(approve ? "Approved — active for 30 days" : "Rejected");
     qc.invalidateQueries({ queryKey: ["admin-pending"] });
   }

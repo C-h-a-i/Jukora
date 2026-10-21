@@ -39,7 +39,7 @@ function StudentPage() {
   async function toggleActive() {
     if (!s) return;
     const { error } = await supabase.from("students").update({ active: !s.active }).eq("id", s.id);
-    if (error) return toast.error("Could not update");
+    if (error) { toast.error("Could not update"); return; }
     toast.success(s.active ? "Student deactivated" : "Student re-activated");
     refresh();
   }
@@ -105,7 +105,7 @@ function StudentPage() {
           })}
         </div>
       )}
-      <StudentForm open={editing} onOpenChange={setEditing} student={s} />
+      <StudentForm open={editing} onOpenChange={setEditing} student={s ?? null} />
       <PaymentSheet
         student={paying?.row.student ?? null}
         month={paying?.month ?? monthKey(new Date())}

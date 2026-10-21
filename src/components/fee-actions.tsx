@@ -92,11 +92,11 @@ export function PaymentSheet({
   async function save() {
     if (!student) return;
     const amt = Math.round(Number(amount));
-    if (!amt || amt <= 0) return toast.error("Enter an amount");
+    if (!amt || amt <= 0) { toast.error("Enter an amount"); return; }
     setSaving(true);
     const { error } = await supabase.from("payments").insert({ student_id: student.id, month, amount: amt, paid_on: date, mode });
     setSaving(false);
-    if (error) return toast.error("Could not save. Your plan may have ended.");
+    if (error) { toast.error("Could not save. Your plan may have ended."); return; }
     toast.success(`${rupees(amt)} marked as paid`);
     setDone({ amount: amt, date, mode, balance: Math.max(0, pending - amt) });
     refresh();
