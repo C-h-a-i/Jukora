@@ -1,8 +1,9 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useMemo, useState } from "react";
-import { Plus, Search } from "lucide-react";
+import { ListPlus, Plus, Search } from "lucide-react";
 import { AppShell, Card } from "@/components/AppShell";
 import { StudentForm } from "@/components/StudentForm";
+import { ImportStudents } from "@/components/ImportStudents";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { useAppData, useWriteGuard } from "@/lib/app-data";
@@ -23,6 +24,7 @@ function StudentsPage() {
   const [batch, setBatch] = useState("");
   const [subject, setSubject] = useState("");
   const [adding, setAdding] = useState(false);
+  const [importing, setImporting] = useState(false);
 
   const subjects = useMemo(() => [...new Set(data?.students.flatMap((s) => s.subjects) ?? [])].sort(), [data]);
   const list = useMemo(() => {
@@ -50,6 +52,20 @@ function StudentsPage() {
       action={<Button size="sm" onClick={() => guard(() => setAdding(true))}><Plus /> Add</Button>}
     >
       <div className="space-y-3">
+        {(data?.students.length ?? 0) < 5 ? (
+          <Card className="space-y-2">
+            <p className="text-sm">
+              <b>Have a list of students?</b> Paste it from Excel, Google Sheets or WhatsApp and add everyone in one go.
+            </p>
+            <Button size="sm" variant="outline" onClick={() => guard(() => setImporting(true))}>
+              <ListPlus /> Add many at once
+            </Button>
+          </Card>
+        ) : (
+          <Button variant="outline" size="sm" className="w-full" onClick={() => guard(() => setImporting(true))}>
+            <ListPlus /> Add many at once
+          </Button>
+        )}
         <div className="relative">
           <Search className="absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
           <Input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search name or phone" className="h-11 rounded-xl bg-card pl-9" />
@@ -100,6 +116,7 @@ function StudentsPage() {
         )}
       </div>
       <StudentForm open={adding} onOpenChange={setAdding} />
+      <ImportStudents open={importing} onOpenChange={setImporting} />
     </AppShell>
   );
 }

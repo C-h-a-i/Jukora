@@ -1,4 +1,4 @@
-import { useEffect, useState, type ChangeEvent, type FormEvent, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ChangeEvent, type FormEvent, type ReactNode } from "react";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
@@ -14,6 +14,7 @@ export function StudentForm({ open, onOpenChange, student }: { open: boolean; on
   const refresh = useRefresh();
   const [f, setF] = useState(() => init(student));
   const [saving, setSaving] = useState(false);
+  const nameRef = useRef<HTMLInputElement>(null);
   const thisMonth = monthKey(new Date());
   // When an existing student's fee changes: "this" month, "next" month, or "always" (fixing a mistake).
   const [feeFrom, setFeeFrom] = useState<"this" | "next" | "always">("this");
@@ -40,7 +41,7 @@ export function StudentForm({ open, onOpenChange, student }: { open: boolean; on
   }
   const set = (k: keyof typeof f) => (e: ChangeEvent<HTMLInputElement | HTMLSelectElement>) => setF({ ...f, [k]: e.target.value });
 
-  async function save(e: FormEvent) {
+  async function save(e: FormEvent, addAnother = false) {
     e.preventDefault();
     const phone = cleanPhone(f.parent_phone);
     if (!f.name.trim()) { toast.error("Enter student name"); return; }
@@ -78,8 +79,14 @@ export function StudentForm({ open, onOpenChange, student }: { open: boolean; on
       : await supabase.from("students").insert(row);
     setSaving(false);
     if (error) { toast.error("Could not save. Your plan may have ended."); return; }
-    toast.success(student ? "Student updated" : "Student added");
+    toast.success(student ? "Student updated" : `${row.name} added`);
     refresh();
+    if (addAnother) {
+      // Keep fee, due day, batch, subjects and joining date: they're usually the same for the next student.
+      setF({ ...f, name: "", parent_name: "", parent_phone: "" });
+      nameRef.current?.focus();
+      return;
+    }
     onOpenChange(false);
   }
 
@@ -93,7 +100,7 @@ export function StudentForm({ open, onOpenChange, student }: { open: boolean; on
           <SheetTitle>{student ? "Edit student" : "Add student"}</SheetTitle>
         </SheetHeader>
         <form onSubmit={save} className="space-y-3 px-4 pb-6">
-          <Field label="Student name"><Input value={f.name} onChange={set("name")} className="h-11" /></Field>
+          <Field label="Student name"><Input ref={nameRef} value={f.name} onChange={set("name")} className="h-11" /></Field>
           <Field label="Parent name"><Input value={f.parent_name} onChange={set("parent_name")} className="h-11" /></Field>
           <Field label="Parent WhatsApp number">
             <div className="flex">
@@ -129,6 +136,18 @@ export function StudentForm({ open, onOpenChange, student }: { open: boolean; on
           )}
           <Field label="Joining date"><Input type="date" value={f.joining_date} onChange={set("joining_date")} className="h-11" /></Field>
           <Button type="submit" size="lg" className="w-full" disabled={saving}>{saving ? "Saving…" : "Save"}</Button>
+          {!student && (
+            <Button
+              type="button"
+              variant="outline"
+              size="lg"
+              className="w-full"
+              disabled={saving}
+              onClick={(e) => save(e as unknown as FormEvent, true)}
+            >
+              Save & add another
+            </Button>
+          )}
         </form>
       </SheetContent>
     </Sheet>
