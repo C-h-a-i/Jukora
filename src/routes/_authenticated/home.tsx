@@ -3,6 +3,7 @@ import { useMemo, useState } from "react";
 import { History, Sparkles, Send } from "lucide-react";
 import { AppShell, Card } from "@/components/AppShell";
 import { InstallCard } from "@/components/InstallApp";
+import { MatchingLeads } from "@/components/MatchingLeads";
 import { useTutorProfile } from "./profile";
 import { useT } from "@/lib/i18n";
 import { MonthSwitcher, PaymentSheet, ReminderButton, overdueText, StatusPill } from "@/components/fee-actions";
@@ -56,6 +57,7 @@ function HomePage() {
               </Card>
             ) : null;
           })()}
+          <MatchingLeads published={!!tp.data?.published} slug={tp.data?.slug ?? null} tutorName={data?.profile?.full_name ?? ""} />
           <MonthSwitcher month={month} onChange={setMonth} />
           <div className="grid grid-cols-3 gap-2">
             <Stat label={t.expected} value={view.expected} />

@@ -153,6 +153,33 @@ Migration: `0016_search.sql`.
 
 ---
 
+## Phase 3: When there aren't enough tutors yet
+
+Early on, many searches will find few tutors. Instead of a dead end:
+
+- **Close matches** (from Phase 2) show tutors who miss just one thing.
+- **"Request a tutor"** appears under the results whenever fewer than 5 tutors fit (on `/find`
+  and the search-engine pages). The parent leaves their name, WhatsApp number and an optional
+  note; what they already chose (school, class, subject, level, budget, mode) is attached
+  automatically. They must tick a consent box saying the request will be shown to matching
+  tutors. Stored in a new `demand_leads` table through the `request_tutor` function only.
+  - Limits: the same request from the same number within 7 days isn't duplicated, at most 3
+    requests per number per day, and at most 300 per hour overall (protects against spam).
+  - Requests older than 90 days are deleted automatically (each new request clears old ones).
+- **Tutors see matching requests** on their Home screen ("3 parents are looking for a tutor like
+  you"): only open requests from the last 30 days whose subject and class fit their profile, and
+  only if their page is published and their plan is active. Requests from their own society,
+  their students' schools/societies or their area are marked "Near you" and shown first. One tap
+  opens WhatsApp to the parent with a message that includes the tutor's page link.
+- **Admin demand view** at the top of `/admin`: requests grouped by place × subject × class for
+  the last 30/90/365 days, shaded by volume, with how many live tutors could serve each one.
+  Rows showing **"No tutors"** are where to recruit next.
+- The privacy policy now explains parent requests.
+
+Migration: `0017_demand_leads.sql`.
+
+---
+
 ## Notes on migration history (not rewritten)
 
 These are documented rather than "fixed", because rewriting already-applied history would
@@ -206,9 +233,14 @@ break Lovable's sync.
   first, but it's the honest way to use children's data publicly.
 - **School/society badges need 2+ students.** One student from a school could identify that
   child, so counts of 1 are never shown or used to rank.
+- **Parent requests show the parent's number to matching tutors.** The spec asks for a wa.me
+  handoff, which needs a number. It's limited to tutors whose subjects and classes match, with an
+  active plan, and the parent agrees to exactly this on the form.
 - **The results page itself is `noindex`.** `/find?...` has endless combinations; the clean
   `/tutors/...` pages are the ones meant for Google.
 
 ## TODO
 
-- (Filled in as phases are completed.)
+- **Notify tutors automatically about new parent requests** (WhatsApp Business API or email).
+  Today tutors see them when they open the app.
+- (More filled in as phases are completed.)

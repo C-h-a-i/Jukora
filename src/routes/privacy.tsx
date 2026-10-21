@@ -37,6 +37,12 @@ function Privacy() {
         When a parent opens a payment link, we show them only your name and UPI ID. We do not collect any information
         from parents on that page, and the payment itself happens in their UPI app, not on FeeBook.
       </p>
+      <p>
+        <b>Parents looking for a tutor.</b> Parents can search for tutors without an account. If they use "Request a
+        tutor", we store their name, WhatsApp number and what they asked for (school or society, class, subject, budget
+        and an optional note), only after they agree. We show the request to tutors on FeeBook whose subjects and
+        classes match, so those tutors can contact them on WhatsApp. Requests are deleted after 90 days.
+      </p>
 
       <h2>How we use it</h2>
       <ul>

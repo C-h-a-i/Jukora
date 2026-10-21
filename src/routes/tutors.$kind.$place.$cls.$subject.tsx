@@ -1,5 +1,6 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
+import { RequestTutor } from "@/components/RequestTutor";
 import { StickyActions, TutorResultCard } from "@/components/TutorResults";
 import { SITE_URL } from "@/lib/config";
 import { gradeLabel, parseClassParam } from "@/lib/filters";
@@ -132,6 +133,7 @@ function SeoPage() {
             </ol>
           </section>
         )}
+        {result.total < 5 && <RequestTutor q={q} />}
       </main>
       <StickyActions top={all[0]} q={q} />
     </div>

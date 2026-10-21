@@ -3,6 +3,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowLeft, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
+import { RequestTutor } from "@/components/RequestTutor";
 import { CardSkeleton, StickyActions, TutorResultCard } from "@/components/TutorResults";
 import { filterChips, withoutChip } from "@/lib/filters";
 import { DICT, useT } from "@/lib/i18n";
@@ -104,6 +105,8 @@ function FindPage() {
             </ol>
           </section>
         )}
+
+        {data && data.total < 5 && <RequestTutor q={q} />}
       </main>
 
       <StickyActions top={data?.results[0]} q={q} />

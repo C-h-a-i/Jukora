@@ -608,6 +608,45 @@ export type Database = {
       }
       sitemap_entries: { Args: never; Returns: { path: string; lastmod: string }[] }
       get_place: { Args: { _kind: string; _slug: string }; Returns: Json }
+      request_tutor: {
+        Args: {
+          _name: string
+          _phone: string
+          _consent: boolean
+          _school?: string | null
+          _society?: string | null
+          _place?: string | null
+          _grade?: number | null
+          _subject?: string | null
+          _level?: string | null
+          _budget_max?: number | null
+          _mode?: string | null
+          _note?: string
+        }
+        Returns: Json
+      }
+      get_matching_leads: {
+        Args: { _limit?: number }
+        Returns: {
+          id: string
+          created_at: string
+          parent_name: string
+          phone: string
+          place_name: string | null
+          area: string
+          grade: number | null
+          subject: string | null
+          level: string | null
+          budget_max: number | null
+          mode: string | null
+          note: string
+          local: boolean
+        }[]
+      }
+      demand_heatmap: {
+        Args: { _days?: number }
+        Returns: { place_name: string; area: string; subject: string; band: string; leads: number; open_leads: number; tutors: number }[]
+      }
       find_schools: {
         Args: { _limit?: number; _q: string }
         Returns: {
