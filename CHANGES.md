@@ -3,12 +3,48 @@
 This file explains, in plain language, what changed in this round of work, why, and what's
 still left to do. It's written so you can follow it even if you're new to the codebase.
 
+## In one paragraph
+
+FeeBook used to be only a fee tracker for tutors. It's now also a place where **parents find
+tutors**: they answer a few taps (school or apartment, class, subject, how the child is doing)
+and see tutors ranked by who already teaches children from the same school or society, using
+numbers FeeBook can prove from real fee records. Parents enquire on WhatsApp, can leave a request
+when there are no good matches yet, and (if their child is a paying student) can leave a verified
+review. Tutors get a better public page, posters, an enquiries inbox, view counts and a
+growth-first Home screen, with fee tracking framed as what earns their verified badges.
+
+| Phase | What | Commit |
+|---|---|---|
+| 0 | Fixes: paging, permissions, consent, deletes, photos, 404s, publish rules | `Phase 0` |
+| 1 | Parent-first homepage, shared schools/societies, subject names | `Phase 1` |
+| 2 | Ranked results, shortlist/compare, SEO pages, sitemap | `Phase 2` |
+| 3 | Request a tutor, demand view, requests for tutors | `Phase 3` |
+| 4 | Tutor page redesign, link previews, QR posters | `Phase 4` |
+| 5 | Enquiries pipeline, private view counts | `Phase 5` |
+| 6 | Growth-first Home, Fees tab, profile-first onboarding | `Phase 6` |
+| 7 | Verified reviews | `Phase 7` |
+| 8 | Design system, accessibility, speed | `Phase 8` |
+
 ## How to apply the database changes
 
 Each phase that touches the database adds one new file in `drizzle/migrations/`. Database
-changes only take effect when they're run against the live database, so after pulling this
-work, ask Lovable to apply each new migration **in order**, exactly as written. Every new
-migration in this round is written to be **safe to run more than once**.
+changes only take effect when they're run against the live database, so ask Lovable to apply
+each one **in this order**, exactly as written, **before publishing** the new app version:
+
+1. `0014_places_and_subjects.sql` (Phase 1)
+2. `0016_search.sql` (Phase 2)
+3. `0017_demand_leads.sql` (Phase 3)
+4. `0018_profile_page.sql` (Phase 4)
+5. `0019_enquiries_and_views.sql` (Phase 5)
+6. `0020_reviews.sql` (Phase 7)
+
+Phase 0 (`0013_phase0_fixes.sql`) is already live: Lovable applied it as
+`0015_phase0_fixes.sql`. Phases 6 and 8 have no database changes. Every migration in this round is
+**safe to run more than once**, so if you're unsure whether one was applied, running it again is
+harmless.
+
+If the app is published before a migration is applied, the new screens show a friendly error or
+empty state (and the tutor page still loads without reviews), but nothing breaks permanently.
 
 Locally, all migrations are tested together on a fresh Postgres 16 database (see "Testing").
 
@@ -379,12 +415,23 @@ break Lovable's sync.
 
 ## Testing
 
-- **App logic:** `npm test` (Vitest) covers fees, reminders, imports, paging, profile rules and
-  translations.
-- **Database:** every migration is run in order on a fresh Postgres 16 database with a small
-  stand-in for Supabase's `auth` and `storage` schemas, then scenario tests check the rules
-  (consent, publishing, expired plans, retention maths, permissions). These tests live outside
-  the repo in the build environment; the SQL scenarios they ran are described in each phase.
+- **App logic:** `npm test` (Vitest, 61 tests) covers fees, reminders, imports, paging, profile
+  rules, translations, subject names (including a check that the app and database lists match),
+  the parent's answers in the URL, filter chips, shortlist limits, sitemap XML, "Best for",
+  next profile steps and the review hold rule.
+- **Database:** all 21 migrations are run in order on a fresh Postgres 16 database with a small
+  stand-in for Supabase's `auth` and `storage` schemas, then 45 scenario checks run, including:
+  consent and listing consent, count and badge privacy (2+/3+ thresholds), publish rules,
+  expired plans hidden everywhere, photo rules, retention maths, admin-only school lists, search
+  ranking and filters, sitemap contents, request/enquiry consent, dedupe and rate limits, purges,
+  hashed view counts, review invites (paying students, 6-month limit, hashed tokens), auto-hold,
+  reports, the 30-day edit window, and that strangers and other tutors can't read private tables.
+  These scripts live outside the repo in the build environment.
+- **In the browser:** every new screen was checked on a 390px-wide phone screen in English,
+  Kannada and Hindi, with the live database replaced by sample data: homepage flow, results,
+  compare, request form, SEO page 404s, sitemap, tutor page, enquiry form → WhatsApp, link-preview
+  image and posters, signed-in Home/Enquiries/Fees, "Joined → add as student", review page and
+  public reviews.
 
 ---
 
@@ -392,7 +439,7 @@ break Lovable's sync.
 
 - **Placeholders are visible in search but labelled "sample".** Hiding them would make the
   homepage flow look broken until real schools are added; labelling them is honest. Delete them
-  from the admin side once real places are in.
+  once real places are in (admins can edit the lists; a form for it is a TODO).
 - **Picking a place is optional.** Many parents won't find their school in an early list, so they
   can use what they typed or skip; matching falls back to free-text names.
 - **Parent pay links still work when a tutor's plan has ended.** The spec says "anything public"
@@ -415,9 +462,43 @@ break Lovable's sync.
   render Kannada/Hindi poorly. The server route just serves the stored file, with a fallback.
 - **The results page itself is `noindex`.** `/find?...` has endless combinations; the clean
   `/tutors/...` pages are the ones meant for Google.
+- **An enquiry always reaches WhatsApp.** If saving the enquiry fails (bad network, rate limit),
+  WhatsApp still opens with the message. Losing a row in the tutor's inbox is better than losing
+  a parent. "Skip and message directly" is also always there.
+- **"Paying student" means a fee payment recorded in the last 6 months.** That's what FeeBook can
+  actually prove. A tutor could record a fake payment to invite a friend, but they'd need a real
+  student with the parent's real WhatsApp number, and one invite per student per 6 months caps it.
+- **Reviews are anonymous on the page** ("Verified parent · month"), because they're about
+  children. The 2-review minimum also stops a single review from identifying a family.
+- **Remind is no longer a bottom tab.** Five tabs is the most that fit comfortably on a phone, and
+  the spec puts Enquiries first. "Remind all" is one tap from the Fees tab, unchanged.
+- **Small buttons got bigger (36px → 44px).** This makes some screens a little taller, but the
+  spec asks for 44px tap targets and many tutors use the app one-handed.
+- **Kept the existing look rather than redesigning it.** The spec asks to extend, not rebuild; the
+  cream/teal palette, Sora and Manrope already felt warm and trustworthy, so Phase 8 made them
+  consistent and accessible instead of replacing them.
 
 ## TODO
 
-- **Notify tutors automatically about new parent requests** (WhatsApp Business API or email).
-  Today tutors see them when they open the app.
-- (More filled in as phases are completed.)
+**Before launch**
+- Apply the migrations above in order, then publish.
+- Replace the 10 placeholder schools and 10 placeholder societies with real ones (admin only;
+  for now through the database, see the next item).
+- Have a native speaker proofread the Kannada and Hindi text (all three languages sit side by
+  side in `src/lib/i18n.ts`).
+- Send yourself a test enquiry, request and review end to end on the live site.
+
+**Next features**
+- **Notify tutors automatically** about new parent requests and enquiries (WhatsApp Business API,
+  push or email). Today tutors see them when they open the app.
+- **Admin screens to add/edit schools and societies** (with aliases). The database already
+  allows admin-only edits; there's no form for it yet.
+- **Real distance.** "Same area" is matched by area name today. Storing map coordinates for
+  schools, societies and tutors would allow "within 3 km".
+- **Verified outcomes** for ranking ("level fit ... and later verified outcomes" in the spec):
+  e.g. marks before/after recorded by tutors and confirmed by parents in reviews.
+- **Translate the privacy policy and terms.** The pages now have the language switcher, but the
+  legal text itself is still English only.
+- **Formatting:** `npx eslint src --fix` would reformat ~1,700 lines to the Prettier style. It was
+  left alone to keep these commits readable and avoid clashing with Lovable's edits.
+- Per-tutor **"report a problem"** for parents (beyond reporting reviews).
