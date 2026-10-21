@@ -35,6 +35,41 @@ export type Database = {
         }
         Relationships: []
       }
+      fee_changes: {
+        Row: {
+          created_at: string
+          from_month: string
+          id: string
+          monthly_fee: number
+          student_id: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          from_month: string
+          id?: string
+          monthly_fee: number
+          student_id: string
+          user_id?: string
+        }
+        Update: {
+          created_at?: string
+          from_month?: string
+          id?: string
+          monthly_fee?: number
+          student_id?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "fee_changes_student_id_fkey"
+            columns: ["student_id"]
+            isOneToOne: false
+            referencedRelation: "students"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       payments: {
         Row: {
           amount: number
