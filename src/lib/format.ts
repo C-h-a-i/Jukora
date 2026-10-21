@@ -22,8 +22,42 @@ export function waLink(phone: string, text: string) {
   return `https://wa.me/91${phone}?text=${encodeURIComponent(text)}`;
 }
 
-export function reminderText(o: { parent: string; student: string; amount: number; month: string; tutor: string }) {
-  return `Namaste ${o.parent}, this is a gentle reminder that ${o.student}'s tuition fee of ${rupees(o.amount)} for ${monthLabel(o.month)} is pending. Kindly pay at your convenience. Thank you! – ${o.tutor}`;
+export function reminderText(o: {
+  parent: string;
+  student: string;
+  amount: number;
+  month: string;
+  tutor: string;
+  /** Unpaid amount from earlier months, if any. */
+  arrears?: number;
+  /** Link that opens the parent's UPI app with the amount filled in. */
+  payLink?: string | null;
+}) {
+  const older = o.arrears && o.arrears > 0
+    ? ` ${rupees(o.arrears)} from earlier months is also pending, so the total due is ${rupees(o.amount + o.arrears)}.`
+    : "";
+  const pay = o.payLink ? `\n\nPay instantly with any UPI app: ${o.payLink}` : "";
+  return `Namaste ${o.parent}, this is a gentle reminder that ${o.student}'s tuition fee of ${rupees(o.amount)} for ${monthLabel(o.month)} is pending.${older} Kindly pay at your convenience.${pay}\n\nThank you! – ${o.tutor}`;
+}
+
+/** Valid UPI ID like name@okhdfcbank or 9876543210@ybl. */
+export const isValidUpiId = (v: string) => /^[A-Za-z0-9._-]{2,256}@[A-Za-z][A-Za-z0-9.-]{1,63}$/.test(v);
+
+/** upi:// deep link that opens a UPI app with payee, amount and note filled in. */
+export function upiLink(o: { upiId: string; name: string; amount?: number | null; note?: string }) {
+  const q = new URLSearchParams({ pa: o.upiId, pn: o.name || "Tutor", cu: "INR" });
+  if (o.amount && o.amount > 0) q.set("am", o.amount.toFixed(2));
+  if (o.note) q.set("tn", o.note.slice(0, 50));
+  return `upi://pay?${q.toString().replace(/\+/g, "%20")}`;
+}
+
+/**
+ * Public FeeBook page that parents open from WhatsApp (WhatsApp doesn't make upi:// links tappable).
+ * Only the amount and a short note go in the link; the UPI ID is looked up from the tutor's profile.
+ */
+export function feePayLink(origin: string, tutorId: string, amount: number, note: string) {
+  const q = new URLSearchParams({ a: String(Math.round(amount)), n: note.slice(0, 50) });
+  return `${origin}/p/${tutorId}?${q.toString()}`;
 }
 
 export function receiptText(o: {

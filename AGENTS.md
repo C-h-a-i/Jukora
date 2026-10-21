@@ -15,3 +15,5 @@
 - Subscription changes go only through the `submit_subscription_payment` / `review_subscription_payment` security-definer functions (admin checked via `has_role`); users have no direct write access to subscriptions.
 - All signed-in data loads through one `useAppData()` query (key `["app"]`); mutations call `useRefresh()` afterwards.
 - Payment details (UPI ID, QR URL, support contact) live in `src/lib/config.ts`.
+- Older dues (`arrearsBefore`) count only from the month a student was added to FeeBook, so untracked history never shows up as dues.
+- `/p/$tutorId` is the public parent pay page; it reads only name + UPI ID via the `get_pay_info` security-definer function. Links carry just amount and note.

@@ -11,6 +11,7 @@ export interface Student {
   due_day: number;
   joining_date: string; // YYYY-MM-DD
   active: boolean;
+  created_at?: string; // when the student was added to FeeBook
 }
 export interface Payment {
   id: string;
@@ -76,6 +77,9 @@ export interface MonthRow {
   status: FeeStatus;
   overdueDays: number;
   lastReminder: Reminder | null;
+  /** Unpaid amount from earlier months (see arrearsBefore). */
+  arrears: number;
+  arrearsMonths: string[];
 }
 
 export function buildMonthRows(
@@ -103,16 +107,61 @@ export function buildMonthRows(
       status: feeStatus(fee, paid),
       overdueDays: daysOverdue(month, s.due_day, today),
       lastReminder: rs[0] ?? null,
+      ...arrearsBefore(s, payments, month),
     });
   }
   return rows;
 }
 
-/** Unpaid/partial rows, most overdue first. */
+/**
+ * Unpaid fees from months before `month`.
+ * Counting starts from the later of the joining month and the month the student
+ * was added to FeeBook, so old months the tutor never tracked here don't show up as dues.
+ */
+export function arrearsBefore(
+  s: Student,
+  payments: Payment[],
+  month: string,
+): { arrears: number; arrearsMonths: string[] } {
+  const joined = s.joining_date.slice(0, 7) + "-01";
+  const added = s.created_at ? monthKey(new Date(s.created_at)) : joined;
+  let m = joined > added ? joined : added;
+  let arrears = 0;
+  const arrearsMonths: string[] = [];
+  for (let i = 0; m < month && i < 36; i++, m = shiftMonth(m, 1)) {
+    const fee = feeForMonth(s, m);
+    const paid = payments.filter((p) => p.student_id === s.id && p.month === m).reduce((a, p) => a + p.amount, 0);
+    if (fee > paid) {
+      arrears += fee - paid;
+      arrearsMonths.push(m);
+    }
+  }
+  return { arrears, arrearsMonths };
+}
+
+/** Total older dues across active students, as of `month`. */
+export function totalArrears(students: Student[], payments: Payment[], month: string): { amount: number; students: number } {
+  let amount = 0;
+  let count = 0;
+  for (const s of students) {
+    if (!s.active) continue;
+    const a = arrearsBefore(s, payments, month).arrears;
+    if (a > 0) {
+      amount += a;
+      count++;
+    }
+  }
+  return { amount, students: count };
+}
+
+/** Unpaid/partial rows: students owing the most months first, then most overdue. */
 export function unpaidSorted(rows: MonthRow[]): MonthRow[] {
   return rows
     .filter((r) => r.pending > 0)
-    .sort((a, b) => b.overdueDays - a.overdueDays || b.pending - a.pending);
+    .sort(
+      (a, b) =>
+        b.arrearsMonths.length - a.arrearsMonths.length || b.overdueDays - a.overdueDays || b.pending - a.pending,
+    );
 }
 
 const WEEK = 7 * 86400000;

@@ -52,7 +52,13 @@ function RemindPage() {
                 <p className="font-display text-2xl font-bold">{row.student.name}</p>
                 <p className="text-muted-foreground">Parent: {row.student.parent_name || "—"}</p>
               </div>
-              <p className="font-display text-3xl font-bold text-primary">{rupees(row.pending)}</p>
+              <p className="font-display text-3xl font-bold text-primary">{rupees(row.pending + row.arrears)}</p>
+              {row.arrears > 0 && (
+                <p className="text-sm text-muted-foreground">
+                  {rupees(row.pending)} this month + {rupees(row.arrears)} from {row.arrearsMonths.length} earlier month
+                  {row.arrearsMonths.length === 1 ? "" : "s"}
+                </p>
+              )}
               <p className="text-sm text-warning-foreground">{overdueText(row.overdueDays)}</p>
               {lastRem && <p className="text-xs text-muted-foreground">Last reminder: {fmtDateTime(lastRem.sent_at)}</p>}
               <Button size="lg" variant="whatsapp" className="w-full" onClick={() => { send(row, month); setI(i + 1); }}>

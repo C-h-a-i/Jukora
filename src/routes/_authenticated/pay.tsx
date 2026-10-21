@@ -41,7 +41,7 @@ function PayPage() {
     if (error) { setBusy(false); toast.error(error.message); return; }
     try { await sendEmail({ data: { path } }); } catch (e) { console.error(e); }
     setBusy(false);
-    toast.success("Thank you! You have full access while we verify.");
+    toast.success("Thank you! We will verify your payment soon.");
     await refresh();
     navigate({ to: "/settings" });
   }

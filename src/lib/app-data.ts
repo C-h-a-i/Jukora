@@ -11,6 +11,7 @@ export interface Profile {
   email: string | null;
   user_type: "tutor" | "centre" | null;
   batches_enabled: boolean;
+  upi_id: string | null;
 }
 export interface Batch {
   id: string;

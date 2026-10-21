@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
-import { buildMonthRows, daysOverdue, feeStatus, isAfterReminder, unpaidSorted, type Student } from "@/lib/fees";
+import { arrearsBefore, buildMonthRows, daysOverdue, feeStatus, isAfterReminder, unpaidSorted, type Payment, type Student } from "@/lib/fees";
 import { getAccess } from "@/lib/subscription";
-import { reminderText } from "@/lib/format";
+import { feePayLink, isValidUpiId, reminderText, upiLink } from "@/lib/format";
 
 const st = (id: string, fee: number, due = 5, join = "2026-01-01"): Student => ({
   id, name: id, parent_name: "P", parent_phone: "9876543210", subjects: [], batch_id: null,
@@ -29,6 +29,50 @@ describe("fees", () => {
   });
   it("reminder text uses +rupee amount", () => {
     expect(reminderText({ parent: "Mrs Sharma", student: "Riya", amount: 1500, month: "2026-10-01", tutor: "Anita" })).toContain("₹1,500 for October 2026");
+  });
+});
+
+describe("older dues", () => {
+  const pay = (month: string, amount: number): Payment => ({
+    id: month, student_id: "a", month, amount, paid_on: month, mode: "upi", created_at: month + "T10:00:00Z",
+  });
+  it("counts unpaid and partial earlier months", () => {
+    const s = { ...st("a", 1000, 5, "2026-07-10"), created_at: "2026-07-10T00:00:00Z" };
+    const r = arrearsBefore(s, [pay("2026-07-01", 1000), pay("2026-08-01", 400)], "2026-10-01");
+    expect(r.arrears).toBe(600 + 1000);
+    expect(r.arrearsMonths).toEqual(["2026-08-01", "2026-09-01"]);
+  });
+  it("ignores months before the student was added to FeeBook", () => {
+    const s = { ...st("a", 1000, 5, "2024-01-01"), created_at: "2026-10-02T00:00:00Z" };
+    expect(arrearsBefore(s, [], "2026-10-01").arrears).toBe(0);
+    expect(arrearsBefore(s, [], "2026-11-01").arrears).toBe(1000);
+  });
+  it("students owing several months sort first", () => {
+    const a = { ...st("a", 500, 20), created_at: "2026-10-01T00:00:00Z" };
+    const b = { ...st("b", 500, 20), created_at: "2026-08-01T00:00:00Z" };
+    const rows = buildMonthRows([a, b], [], [], "2026-10-01", new Date(2026, 9, 21));
+    expect(unpaidSorted(rows).map((r) => r.student.id)).toEqual(["b", "a"]);
+  });
+  it("reminder mentions older dues, total and pay link", () => {
+    const t = reminderText({ parent: "P", student: "Riya", amount: 1500, arrears: 3000, month: "2026-10-01", tutor: "Anita", payLink: "https://x/p/1?a=4500" });
+    expect(t).toContain("₹1,500 for October 2026");
+    expect(t).toContain("₹3,000 from earlier months");
+    expect(t).toContain("₹4,500");
+    expect(t).toContain("https://x/p/1?a=4500");
+  });
+});
+
+describe("upi", () => {
+  it("validates UPI IDs", () => {
+    expect(isValidUpiId("9876543210@ybl")).toBe(true);
+    expect(isValidUpiId("anita.sharma@okhdfcbank")).toBe(true);
+    expect(isValidUpiId("anita sharma")).toBe(false);
+    expect(isValidUpiId("@ybl")).toBe(false);
+  });
+  it("builds upi and pay links", () => {
+    const l = upiLink({ upiId: "a@ybl", name: "Anita S", amount: 1500, note: "Riya fee" });
+    expect(l.startsWith("upi://pay?pa=a%40ybl&pn=Anita%20S&cu=INR&am=1500.00&tn=Riya%20fee")).toBe(true);
+    expect(feePayLink("https://feebook.app", "abc", 1500, "Riya fee")).toBe("https://feebook.app/p/abc?a=1500&n=Riya+fee");
   });
 });
 

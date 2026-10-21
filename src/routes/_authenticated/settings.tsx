@@ -10,7 +10,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Switch } from "@/components/ui/switch";
 import { useAppData, useRefresh, useWriteGuard } from "@/lib/app-data";
-import { fmtDate } from "@/lib/format";
+import { fmtDate, isValidUpiId } from "@/lib/format";
 
 export const Route = createFileRoute("/_authenticated/settings")({
   head: () => ({ meta: [{ title: "Settings — FeeBook" }] }),
@@ -27,13 +27,28 @@ function SettingsPage() {
   const navigate = useNavigate();
   const [name, setName] = useState("");
   const [batchName, setBatchName] = useState("");
+  const [upi, setUpi] = useState("");
   useEffect(() => setName(data?.profile?.full_name ?? ""), [data?.profile?.full_name]);
+  useEffect(() => setUpi(data?.profile?.upi_id ?? ""), [data?.profile?.upi_id]);
 
-  async function updateProfile(patch: { full_name?: string; user_type?: "tutor" | "centre"; batches_enabled?: boolean }) {
+  async function updateProfile(patch: {
+    full_name?: string;
+    user_type?: "tutor" | "centre";
+    batches_enabled?: boolean;
+    upi_id?: string | null;
+  }) {
     const { error } = await supabase.from("profiles").update(patch).eq("id", data!.userId);
     if (error) { toast.error("Could not save"); return; }
     toast.success("Saved");
     refresh();
+  }
+  function saveUpi() {
+    const v = upi.trim();
+    if (v && !isValidUpiId(v)) {
+      toast.error("That doesn't look like a UPI ID. It should look like name@okhdfcbank or 98xxxxxxxx@ybl");
+      return;
+    }
+    updateProfile({ upi_id: v || null });
   }
   async function addBatch() {
     if (!batchName.trim()) return;
@@ -86,6 +101,24 @@ function SettingsPage() {
                 <Input value={name} onChange={(e) => setName(e.target.value)} className="h-11" />
                 <Button onClick={() => updateProfile({ full_name: name.trim() })}>Save</Button>
               </div>
+            </div>
+            <div className="space-y-1.5">
+              <Label htmlFor="upi">Your UPI ID (for parents to pay you)</Label>
+              <div className="flex gap-2">
+                <Input
+                  id="upi"
+                  value={upi}
+                  onChange={(e) => setUpi(e.target.value.replace(/\s/g, ""))}
+                  placeholder="e.g. 98xxxxxxxx@ybl"
+                  autoCapitalize="none"
+                  className="h-11"
+                />
+                <Button onClick={saveUpi}>Save</Button>
+              </div>
+              <p className="text-xs text-muted-foreground">
+                Reminders will include a "Pay now" link that opens the parent's UPI app with the exact amount filled in.
+                Parents will see your name and this UPI ID.
+              </p>
             </div>
             <p className="text-sm text-muted-foreground">{data.profile?.email}</p>
             <div className="grid grid-cols-2 gap-2">

@@ -1,11 +1,11 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useMemo, useState } from "react";
-import { Sparkles, Send } from "lucide-react";
+import { History, Sparkles, Send } from "lucide-react";
 import { AppShell, Card } from "@/components/AppShell";
 import { MonthSwitcher, PaymentSheet, ReminderButton, overdueText, StatusPill } from "@/components/fee-actions";
 import { Button } from "@/components/ui/button";
 import { useAppData, useWriteGuard } from "@/lib/app-data";
-import { buildMonthRows, monthKey, paymentsMarkedIn, sumAfterReminders, unpaidSorted, type MonthRow } from "@/lib/fees";
+import { buildMonthRows, monthKey, paymentsMarkedIn, sumAfterReminders, totalArrears, unpaidSorted, type MonthRow } from "@/lib/fees";
 import { fmtDateTime, rupees } from "@/lib/format";
 
 export const Route = createFileRoute("/_authenticated/home")({
@@ -31,7 +31,8 @@ function HomePage() {
       const key = usesBatches ? (data.batches.find((b) => b.id === r.student.batch_id)?.name ?? "No batch") : "";
       groups.set(key, [...(groups.get(key) ?? []), r]);
     }
-    return { expected, collected, pending: Math.max(0, expected - collected), unpaid, groups, afterRem, total: rows.length };
+    const older = totalArrears(data.students, data.payments, month);
+    return { expected, collected, pending: Math.max(0, expected - collected), unpaid, groups, afterRem, older, total: rows.length };
   }, [data, month, usesBatches]);
 
   return (
@@ -50,6 +51,25 @@ function HomePage() {
               Collected after reminders this month: <b className="text-primary">{rupees(view.afterRem)}</b>
             </p>
           </Card>
+
+          {!data!.profile?.upi_id && data!.students.length > 0 && (
+            <Card className="space-y-2">
+              <p className="text-sm">
+                <b>Get paid faster:</b> add your UPI ID and every reminder will include a "Pay now" link with the exact amount.
+              </p>
+              <Button asChild size="sm" variant="outline"><Link to="/settings">Add UPI ID</Link></Button>
+            </Card>
+          )}
+
+          {view.older.amount > 0 && (
+            <Card className="flex items-center gap-3 bg-warning-soft">
+              <History className="size-5 shrink-0 text-warning-foreground" />
+              <p className="text-sm">
+                Older dues: <b>{rupees(view.older.amount)}</b> from {view.older.students} student
+                {view.older.students === 1 ? "" : "s"}. Reminders include these automatically.
+              </p>
+            </Card>
+          )}
 
           <div className="flex items-center justify-between pt-2">
             <h2 className="text-lg font-bold">Unpaid ({view.unpaid.length})</h2>
@@ -84,6 +104,9 @@ function HomePage() {
                       <div className="text-right">
                         <p className="font-display font-bold">{rupees(r.pending)}</p>
                         <StatusPill status={r.status} />
+                        {r.arrears > 0 && (
+                          <p className="mt-1 text-xs font-semibold text-warning-foreground">+ {rupees(r.arrears)} older</p>
+                        )}
                       </div>
                     </div>
                     <div className="grid grid-cols-2 gap-2">

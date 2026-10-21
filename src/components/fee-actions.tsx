@@ -7,7 +7,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Sheet, SheetContent, SheetHeader, SheetTitle } from "@/components/ui/sheet";
 import { monthLabel, shiftMonth, todayISO, type MonthRow, type PayMode, type Student } from "@/lib/fees";
-import { receiptText, reminderText, rupees, waLink } from "@/lib/format";
+import { feePayLink, receiptText, reminderText, rupees, waLink } from "@/lib/format";
 import { useAppData, useRefresh, useWriteGuard } from "@/lib/app-data";
 
 export function MonthSwitcher({ month, onChange }: { month: string; onChange: (m: string) => void }) {
@@ -31,12 +31,19 @@ export function useSendReminder() {
   const guard = useWriteGuard();
   return (row: MonthRow, month: string) =>
     guard(() => {
+      const total = row.pending + row.arrears;
+      const payLink =
+        data?.profile?.upi_id && total > 0
+          ? feePayLink(window.location.origin, data.userId, total, `${row.student.name} fee ${monthLabel(month)}`)
+          : null;
       const text = reminderText({
         parent: row.student.parent_name || "Parent",
         student: row.student.name,
         amount: row.pending,
+        arrears: row.arrears,
         month,
         tutor: data?.profile?.full_name || "Your tutor",
+        payLink,
       });
       window.open(waLink(row.student.parent_phone, text), "_blank");
       supabase
