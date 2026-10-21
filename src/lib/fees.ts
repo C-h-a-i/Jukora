@@ -12,6 +12,12 @@ export interface Student {
   joining_date: string; // YYYY-MM-DD
   active: boolean;
   created_at?: string; // when the student was added to FeeBook
+  /** "From this month on, the fee is X", sorted by from_month. Empty = monthly_fee applies to every month. */
+  fee_history?: FeeChange[];
+}
+export interface FeeChange {
+  from_month: string; // YYYY-MM-01
+  monthly_fee: number;
 }
 export interface Payment {
   id: string;
@@ -46,12 +52,33 @@ export function todayISO(d = new Date()): string {
   return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
 }
 
+/** The student's fee rate in a given month, using fee history when there is any. */
+export function rateForMonth(s: Student, month: string): number {
+  const h = s.fee_history ?? [];
+  if (h.length === 0) return s.monthly_fee;
+  let rate = h[0]!.monthly_fee; // months before the first recorded change use the earliest known fee
+  for (const c of h) if (c.from_month <= month) rate = c.monthly_fee;
+  return rate;
+}
+
 /** Fee owed for a month: only if the student had joined by the end of that month. */
 export function feeForMonth(s: Student, month: string): number {
   const [y = 0, m = 1] = month.split("-").map(Number);
   const lastDay = new Date(y, m, 0).getDate();
   const monthEnd = `${y}-${pad(m)}-${pad(lastDay)}`;
-  return s.joining_date <= monthEnd ? s.monthly_fee : 0;
+  return s.joining_date <= monthEnd ? rateForMonth(s, month) : 0;
+}
+
+/**
+ * Fee-history rows to save when a student's fee changes from `oldFee` to `newFee` starting `fromMonth`.
+ * The first time, it also records the old fee from the joining month, so earlier months keep it.
+ */
+export function feeChangeRows(s: Student, oldFee: number, newFee: number, fromMonth: string): FeeChange[] {
+  const rows: FeeChange[] = [];
+  const joined = s.joining_date.slice(0, 7) + "-01";
+  if (!s.fee_history?.length && joined < fromMonth) rows.push({ from_month: joined, monthly_fee: oldFee });
+  rows.push({ from_month: fromMonth, monthly_fee: newFee });
+  return rows;
 }
 
 export type FeeStatus = "paid" | "partial" | "unpaid";

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { allocatePayment, arrearsBefore, buildMonthRows, daysOverdue, feeStatus, isAfterReminder, unpaidSorted, type Payment, type Student } from "@/lib/fees";
+import { allocatePayment, arrearsBefore, buildMonthRows, feeChangeRows, feeForMonth, daysOverdue, feeStatus, isAfterReminder, unpaidSorted, type Payment, type Student } from "@/lib/fees";
 import { getAccess } from "@/lib/subscription";
 import { feePayLink, isValidUpiId, ordinal, reminderText, upiLink } from "@/lib/format";
 
@@ -77,6 +77,31 @@ describe("older dues", () => {
     expect(t).toContain("₹3,000 from earlier months");
     expect(t).toContain("₹4,500");
     expect(t).toContain("https://x/p/1?a=4500");
+  });
+});
+
+describe("fee history", () => {
+  it("a fee raise doesn't change what past months owed", () => {
+    const base = { ...st("a", 1200, 5, "2026-06-15"), created_at: "2026-06-15T00:00:00Z" };
+    const rows = feeChangeRows({ ...base, monthly_fee: 1000 }, 1000, 1200, "2026-10-01");
+    expect(rows).toEqual([
+      { from_month: "2026-06-01", monthly_fee: 1000 },
+      { from_month: "2026-10-01", monthly_fee: 1200 },
+    ]);
+    const s = { ...base, fee_history: rows };
+    expect(feeForMonth(s, "2026-09-01")).toBe(1000);
+    expect(feeForMonth(s, "2026-10-01")).toBe(1200);
+    const paidFull = ["2026-06-01", "2026-07-01", "2026-08-01", "2026-09-01"].map((m) => ({
+      id: m, student_id: "a", month: m, amount: 1000, paid_on: m, mode: "cash" as const, created_at: m + "T10:00:00Z",
+    }));
+    expect(arrearsBefore(s, paidFull, "2026-10-01").arrears).toBe(0);
+  });
+  it("second change only adds the new row", () => {
+    const s = { ...st("a", 1200), fee_history: [{ from_month: "2026-01-01", monthly_fee: 1000 }, { from_month: "2026-10-01", monthly_fee: 1200 }] };
+    expect(feeChangeRows(s, 1200, 1500, "2027-04-01")).toEqual([{ from_month: "2027-04-01", monthly_fee: 1500 }]);
+  });
+  it("no history means monthly_fee everywhere", () => {
+    expect(feeForMonth(st("a", 800), "2026-03-01")).toBe(800);
   });
 });
 

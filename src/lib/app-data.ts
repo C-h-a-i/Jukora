@@ -2,7 +2,7 @@ import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useNavigate } from "@tanstack/react-router";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
-import type { Payment, Reminder, Student } from "./fees";
+import type { FeeChange, Payment, Reminder, Student } from "./fees";
 import { getAccess, type Subscription } from "./subscription";
 
 export interface Profile {
@@ -22,7 +22,7 @@ async function fetchAll() {
   const { data: u } = await supabase.auth.getUser();
   const uid = u.user?.id;
   if (!uid) throw new Error("Not signed in");
-  const [p, s, st, b, pay, rem, role] = await Promise.all([
+  const [p, s, st, b, pay, rem, role, fc] = await Promise.all([
     supabase.from("profiles").select("*").eq("id", uid).maybeSingle(),
     supabase.from("subscriptions").select("*").eq("user_id", uid).maybeSingle(),
     supabase.from("students").select("*").order("name"),
@@ -30,13 +30,20 @@ async function fetchAll() {
     supabase.from("payments").select("*").order("created_at", { ascending: false }).range(0, 9999),
     supabase.from("reminders").select("*").order("sent_at", { ascending: false }).range(0, 9999),
     supabase.rpc("has_role", { _user_id: uid, _role: "admin" }),
+    supabase.from("fee_changes").select("student_id,from_month,monthly_fee").order("from_month").range(0, 9999),
   ]);
   for (const r of [p, s, st, b, pay, rem]) if (r.error) throw r.error;
+  // Attach each student's fee history (if the table isn't there yet, everyone just uses monthly_fee).
+  const history = new Map<string, FeeChange[]>();
+  for (const c of fc.error ? [] : fc.data ?? []) {
+    history.set(c.student_id, [...(history.get(c.student_id) ?? []), { from_month: c.from_month, monthly_fee: c.monthly_fee }]);
+  }
+  const students = ((st.data ?? []) as Student[]).map((x) => ({ ...x, fee_history: history.get(x.id) ?? [] }));
   return {
     userId: uid,
     profile: p.data as Profile | null,
     subscription: s.data as Subscription | null,
-    students: (st.data ?? []) as Student[],
+    students,
     batches: (b.data ?? []) as Batch[],
     payments: (pay.data ?? []) as Payment[],
     reminders: (rem.data ?? []) as Reminder[],

@@ -1,11 +1,11 @@
-import { useState, type ChangeEvent, type FormEvent, type ReactNode } from "react";
+import { useEffect, useState, type ChangeEvent, type FormEvent, type ReactNode } from "react";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Sheet, SheetContent, SheetHeader, SheetTitle } from "@/components/ui/sheet";
-import { todayISO, type Student } from "@/lib/fees";
+import { feeChangeRows, monthKey, monthLabel, shiftMonth, todayISO, type Student } from "@/lib/fees";
 import { cleanPhone, isValidPhone } from "@/lib/format";
 import { useAppData, useRefresh } from "@/lib/app-data";
 
@@ -14,6 +14,17 @@ export function StudentForm({ open, onOpenChange, student }: { open: boolean; on
   const refresh = useRefresh();
   const [f, setF] = useState(() => init(student));
   const [saving, setSaving] = useState(false);
+  const thisMonth = monthKey(new Date());
+  // When an existing student's fee changes: "this" month, "next" month, or "always" (fixing a mistake).
+  const [feeFrom, setFeeFrom] = useState<"this" | "next" | "always">("this");
+
+  // Start fresh every time the form opens (it's opened by the parent, not by Radix).
+  useEffect(() => {
+    if (!open) return;
+    setF(init(student));
+    setFeeFrom("this");
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [open, student?.id]);
 
   function init(s?: Student | null) {
     return {
@@ -49,6 +60,19 @@ export function StudentForm({ open, onOpenChange, student }: { open: boolean; on
       joining_date: f.joining_date,
     };
     setSaving(true);
+    // Fee changed: record when it applies, so past months keep the old fee.
+    if (student && row.monthly_fee !== student.monthly_fee) {
+      const h =
+        feeFrom === "always"
+          ? await supabase.from("fee_changes").delete().eq("student_id", student.id)
+          : await supabase.from("fee_changes").upsert(
+              feeChangeRows(student, student.monthly_fee, row.monthly_fee, feeFrom === "next" ? shiftMonth(thisMonth, 1) : thisMonth).map(
+                (c) => ({ ...c, student_id: student.id }),
+              ),
+              { onConflict: "student_id,from_month" },
+            );
+      if (h.error) { setSaving(false); toast.error("Could not save the fee change. Please try again."); return; }
+    }
     const { error } = student
       ? await supabase.from("students").update(row).eq("id", student.id)
       : await supabase.from("students").insert(row);
@@ -62,10 +86,7 @@ export function StudentForm({ open, onOpenChange, student }: { open: boolean; on
   return (
     <Sheet
       open={open}
-      onOpenChange={(o) => {
-        if (o) setF(init(student));
-        onOpenChange(o);
-      }}
+      onOpenChange={onOpenChange}
     >
       <SheetContent side="bottom" className="mx-auto max-h-[92vh] max-w-xl overflow-y-auto rounded-t-3xl">
         <SheetHeader>
@@ -93,6 +114,19 @@ export function StudentForm({ open, onOpenChange, student }: { open: boolean; on
             <Field label="Monthly fee (₹)"><Input inputMode="numeric" value={f.monthly_fee} onChange={set("monthly_fee")} className="h-11" /></Field>
             <Field label="Due day of month"><Input inputMode="numeric" value={f.due_day} onChange={set("due_day")} className="h-11" /></Field>
           </div>
+          {student && f.monthly_fee !== "" && Number(f.monthly_fee) !== student.monthly_fee && (
+            <Field label="New fee applies from">
+              <select
+                value={feeFrom}
+                onChange={(e) => setFeeFrom(e.target.value as typeof feeFrom)}
+                className="h-11 w-full rounded-md border bg-card px-3"
+              >
+                <option value="this">{monthLabel(thisMonth)} (this month)</option>
+                <option value="next">{monthLabel(shiftMonth(thisMonth, 1))} (next month)</option>
+                <option value="always">Always — I typed the old fee wrong</option>
+              </select>
+            </Field>
+          )}
           <Field label="Joining date"><Input type="date" value={f.joining_date} onChange={set("joining_date")} className="h-11" /></Field>
           <Button type="submit" size="lg" className="w-full" disabled={saving}>{saving ? "Saving…" : "Save"}</Button>
         </form>
