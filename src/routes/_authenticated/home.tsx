@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useMemo, useState } from "react";
 import { History, Sparkles, Send } from "lucide-react";
 import { AppShell, Card } from "@/components/AppShell";
+import { InstallCard } from "@/components/InstallApp";
 import { MonthSwitcher, PaymentSheet, ReminderButton, overdueText, StatusPill } from "@/components/fee-actions";
 import { Button } from "@/components/ui/button";
 import { useAppData, useWriteGuard } from "@/lib/app-data";
@@ -39,6 +40,7 @@ function HomePage() {
     <AppShell title={`Hi${data?.profile?.full_name ? ", " + data.profile.full_name.split(" ")[0] : ""}`}>
       {view && (
         <div className="space-y-4">
+          <InstallCard />
           <MonthSwitcher month={month} onChange={setMonth} />
           <div className="grid grid-cols-3 gap-2">
             <Stat label="Expected" value={view.expected} />

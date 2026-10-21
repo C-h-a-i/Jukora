@@ -11,6 +11,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Switch } from "@/components/ui/switch";
 import { useAppData, useRefresh, useWriteGuard } from "@/lib/app-data";
+import { InstallSetting } from "@/components/InstallApp";
 import { fmtDate, isValidUpiId } from "@/lib/format";
 
 export const Route = createFileRoute("/_authenticated/settings")({
@@ -89,6 +90,7 @@ function SettingsPage() {
             )}
           </Card>
 
+          <InstallSetting />
           <Button asChild variant="outline" className="w-full justify-start"><Link to="/summary"><BarChart3 /> Monthly summary</Link></Button>
           {data.isAdmin && (
             <Button asChild variant="outline" className="w-full justify-start"><Link to="/admin"><ShieldCheck /> Admin: pending payments</Link></Button>
