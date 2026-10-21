@@ -1,0 +1,94 @@
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { useMemo, useState } from "react";
+import { Plus, Search } from "lucide-react";
+import { AppShell, Card } from "@/components/AppShell";
+import { StudentForm } from "@/components/StudentForm";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { useAppData, useWriteGuard } from "@/lib/app-data";
+import { rupees } from "@/lib/format";
+
+export const Route = createFileRoute("/_authenticated/students/")({
+  head: () => ({ meta: [{ title: "Students — FeeBook" }] }),
+  component: StudentsPage,
+});
+
+function StudentsPage() {
+  const { data, usesBatches } = useAppData();
+  const guard = useWriteGuard();
+  const [q, setQ] = useState("");
+  const [status, setStatus] = useState<"active" | "inactive" | "all">("active");
+  const [batch, setBatch] = useState("");
+  const [subject, setSubject] = useState("");
+  const [adding, setAdding] = useState(false);
+
+  const subjects = useMemo(() => [...new Set(data?.students.flatMap((s) => s.subjects) ?? [])].sort(), [data]);
+  const list = useMemo(() => {
+    const t = q.toLowerCase().trim();
+    return (data?.students ?? []).filter(
+      (s) =>
+        (status === "all" || (status === "active") === s.active) &&
+        (!batch || s.batch_id === batch) &&
+        (!subject || s.subjects.includes(subject)) &&
+        (!t || s.name.toLowerCase().includes(t) || s.parent_name.toLowerCase().includes(t) || s.parent_phone.includes(t)),
+    );
+  }, [data, q, status, batch, subject]);
+
+  const sel = "h-10 rounded-xl border bg-card px-3 text-sm";
+
+  return (
+    <AppShell
+      title="Students"
+      action={<Button size="sm" onClick={() => guard(() => setAdding(true))}><Plus /> Add</Button>}
+    >
+      <div className="space-y-3">
+        <div className="relative">
+          <Search className="absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
+          <Input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search name or phone" className="h-11 rounded-xl bg-card pl-9" />
+        </div>
+        <div className="flex gap-2 overflow-x-auto pb-1">
+          <select className={sel} value={status} onChange={(e) => setStatus(e.target.value as typeof status)}>
+            <option value="active">Active</option>
+            <option value="inactive">Inactive</option>
+            <option value="all">All</option>
+          </select>
+          {usesBatches && (
+            <select className={sel} value={batch} onChange={(e) => setBatch(e.target.value)}>
+              <option value="">All batches</option>
+              {data?.batches.map((b) => <option key={b.id} value={b.id}>{b.name}</option>)}
+            </select>
+          )}
+          {subjects.length > 0 && (
+            <select className={sel} value={subject} onChange={(e) => setSubject(e.target.value)}>
+              <option value="">All subjects</option>
+              {subjects.map((s) => <option key={s}>{s}</option>)}
+            </select>
+          )}
+        </div>
+        {list.length === 0 ? (
+          <Card className="text-center text-muted-foreground">
+            {data?.students.length ? "No students match." : "No students yet. Tap Add to get started."}
+          </Card>
+        ) : (
+          list.map((s) => (
+            <Link key={s.id} to="/students/$id" params={{ id: s.id }} className="block">
+              <Card className="flex items-center justify-between gap-3 p-3.5">
+                <div className="min-w-0">
+                  <p className="truncate font-semibold">{s.name}{!s.active && <span className="ml-2 text-xs text-muted-foreground">(inactive)</span>}</p>
+                  <p className="truncate text-xs text-muted-foreground">
+                    {[s.subjects.join(", "), usesBatches && data?.batches.find((b) => b.id === s.batch_id)?.name].filter(Boolean).join(" · ") || s.parent_name}
+                  </p>
+                </div>
+                <div className="text-right">
+                  <p className="font-display font-bold">{rupees(s.monthly_fee)}</p>
+                  <p className="text-xs text-muted-foreground">due {s.due_day}th</p>
+                </div>
+              </Card>
+            </Link>
+          ))
+        )}
+      </div>
+      <StudentForm open={adding} onOpenChange={setAdding} />
+    </AppShell>
+  );
+}
