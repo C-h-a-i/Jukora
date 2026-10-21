@@ -184,6 +184,7 @@ export type Database = {
           due_day: number
           id: string
           joining_date: string
+          left_reason: string | null
           message_language: string | null
           monthly_fee: number
           name: string
@@ -201,6 +202,7 @@ export type Database = {
           due_day?: number
           id?: string
           joining_date?: string
+          left_reason?: string | null
           message_language?: string | null
           monthly_fee: number
           name: string
@@ -218,6 +220,7 @@ export type Database = {
           due_day?: number
           id?: string
           joining_date?: string
+          left_reason?: string | null
           message_language?: string | null
           monthly_fee?: number
           name?: string
@@ -328,6 +331,7 @@ export type Database = {
           photo_url: string | null
           published: boolean
           qualifications: string
+          show_retention: boolean
           show_schools: boolean
           show_societies: boolean
           slug: string | null
@@ -359,6 +363,7 @@ export type Database = {
           photo_url?: string | null
           published?: boolean
           qualifications?: string
+          show_retention?: boolean
           show_schools?: boolean
           show_societies?: boolean
           slug?: string | null
@@ -390,6 +395,7 @@ export type Database = {
           photo_url?: string | null
           published?: boolean
           qualifications?: string
+          show_retention?: boolean
           show_schools?: boolean
           show_societies?: boolean
           slug?: string | null
@@ -428,6 +434,7 @@ export type Database = {
     Functions: {
       can_write: { Args: { _uid: string }; Returns: boolean }
       get_public_profile: { Args: { _slug: string }; Returns: Json }
+      get_my_retention: { Args: never; Returns: Json }
       get_pay_info: {
         Args: { _tutor: string }
         Returns: {

@@ -15,6 +15,7 @@ export interface Student {
   message_language?: string | null; // null = tutor's default
   school?: string | null;
   society?: string | null;
+  left_reason?: string | null;
   /** "From this month on, the fee is X", sorted by from_month. Empty = monthly_fee applies to every month. */
   fee_history?: FeeChange[];
 }

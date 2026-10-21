@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { cleanSlug, EMPTY_PROFILE, feeRange, missingForPublish, profileCompleteness, SLUG_RE, suggestSlug } from "@/lib/profile";
+import { academicYear, cleanSlug, EMPTY_PROFILE, feeRange, missingForPublish, profileCompleteness, SLUG_RE, suggestSlug } from "@/lib/profile";
 import { DICT } from "@/lib/i18n";
 import { rupees } from "@/lib/format";
 
@@ -26,6 +26,16 @@ describe("tutor profile", () => {
   it("scores completeness", () => {
     expect(profileCompleteness(EMPTY_PROFILE)).toBe(0);
     expect(profileCompleteness({ ...EMPTY_PROFILE, subjects: ["Maths"], classes: ["9-10"] })).toBeGreaterThan(0);
+  });
+  it("labels academic years and retention in all languages", () => {
+    expect(academicYear(2026)).toBe("2026–27");
+    expect(academicYear(2099)).toBe("2099–00");
+    expect(DICT.en.pf.retention.avgStay(14)).toBe("Students stay 14 months on average");
+    expect(DICT.en.pf.retention.reenrol(89, "2026–27")).toBe("89% came back for the 2026–27 academic year");
+    for (const lang of ["kn", "hi"] as const) {
+      expect(DICT[lang].pf.retention.avgStay(14)).toContain("14");
+      expect(DICT[lang].pf.retention.reenrol(89, "2026–27")).toContain("89%");
+    }
   });
   it("formats fee ranges", () => {
     expect(feeRange(1500, 2500, rupees, "From")).toBe("₹1,500 – ₹2,500");

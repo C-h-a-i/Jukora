@@ -26,6 +26,7 @@ function StudentPage() {
   const refresh = useRefresh();
   const [editing, setEditing] = useState(false);
   const [paying, setPaying] = useState<{ row: MonthRow; month: string } | null>(null);
+  const [askLeaving, setAskLeaving] = useState(false);
   const s = data?.students.find((x) => x.id === id);
 
   const months = useMemo(() => {
@@ -62,9 +63,11 @@ function StudentPage() {
     window.open(waLink(s.parent_phone, text), "_blank");
   }
 
-  async function toggleActive() {
+  // Deactivating asks why: students who finished don't count against the tutor's retention.
+  async function setActive(active: boolean, reason: "completed" | "left" | null) {
     if (!s) return;
-    const { error } = await supabase.from("students").update({ active: !s.active }).eq("id", s.id);
+    setAskLeaving(false);
+    const { error } = await supabase.from("students").update({ active, left_reason: reason }).eq("id", s.id);
     if (error) { toast.error(t.couldNotUpdate); return; }
     toast.success(s.active ? t.deactivated : t.reactivated);
     refresh();
@@ -99,8 +102,28 @@ function StudentPage() {
             </p>
             <div className="grid grid-cols-2 gap-2 pt-2">
               <Button variant="outline" onClick={() => guard(() => setEditing(true))}><Pencil /> {t.edit}</Button>
-              <Button variant="outline" onClick={() => guard(toggleActive)}>{s.active ? t.deactivate : t.reactivate}</Button>
+              <Button
+                variant="outline"
+                onClick={() => guard(() => (s.active ? setAskLeaving(true) : setActive(true, null)))}
+              >
+                {s.active ? t.deactivate : t.reactivate}
+              </Button>
             </div>
+            {askLeaving && (
+              <div className="space-y-2 rounded-xl border-2 border-primary/30 bg-primary-soft p-3">
+                <p className="font-semibold">{t.pf.retention.leavingTitle(s.name)}</p>
+                <p className="text-sm text-muted-foreground">{t.pf.retention.leavingHelp}</p>
+                <Button variant="outline" className="h-auto w-full justify-start whitespace-normal py-2 text-left" onClick={() => setActive(false, "completed")}>
+                  {t.pf.retention.completed}
+                </Button>
+                <Button variant="outline" className="w-full justify-start" onClick={() => setActive(false, "left")}>
+                  {t.pf.retention.left}
+                </Button>
+                <Button variant="ghost" className="w-full" onClick={() => setAskLeaving(false)}>
+                  {t.pf.retention.cancel}
+                </Button>
+              </div>
+            )}
           </Card>
 
           <h2 className="text-lg font-bold">{t.feeHistory}</h2>

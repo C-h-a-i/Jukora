@@ -29,6 +29,8 @@ import {
   missingForPublish,
   profileCompleteness,
   suggestSlug,
+  academicYear,
+  type Retention,
   type TutorProfile,
 } from "@/lib/profile";
 
@@ -64,6 +66,14 @@ function ProfilePage() {
   const pf = t.pf;
   const qc = useQueryClient();
   const q = useTutorProfile();
+  const ret = useQuery({
+    queryKey: ["my-retention"],
+    queryFn: async () => {
+      const { data: r, error } = await supabase.rpc("get_my_retention");
+      if (error) throw error;
+      return r as unknown as Retention;
+    },
+  });
   const [p, setP] = useState<TutorProfile>(EMPTY_PROFILE);
   const [name, setName] = useState("");
   const [otherSubject, setOtherSubject] = useState("");
@@ -412,6 +422,21 @@ function ProfilePage() {
             <Toggle label={pf.showSchools} checked={p.show_schools} onChange={(v) => set("show_schools", v)} />
             <Toggle label={pf.showSocieties} checked={p.show_societies} onChange={(v) => set("show_societies", v)} />
             <p className="text-sm text-muted-foreground">{pf.localHelp}</p>
+          </Section>
+
+          {/* Retention: computed by FeeBook, not editable */}
+          <Section title={pf.retention.secTitle}>
+            <Toggle label={pf.retention.show} checked={p.show_retention} onChange={(v) => set("show_retention", v)} />
+            <p className="text-sm text-muted-foreground">{pf.retention.help}</p>
+            <div className="space-y-1 rounded-xl bg-secondary p-3 text-sm">
+              <p className="font-semibold">{pf.retention.yourNumbers}</p>
+              <p>{ret.data?.avg_stay_months != null ? pf.retention.avgStay(ret.data.avg_stay_months) : pf.retention.avgPending}</p>
+              <p>
+                {ret.data?.reenrol_pct != null
+                  ? pf.retention.reenrol(ret.data.reenrol_pct, academicYear(ret.data.reenrol_year))
+                  : pf.retention.reenrolPending}
+              </p>
+            </div>
           </Section>
 
           {/* Enquiries */}

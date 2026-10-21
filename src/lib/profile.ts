@@ -66,18 +66,33 @@ export interface TutorProfile {
   enquiry_phone: string | null;
   show_schools: boolean;
   show_societies: boolean;
+  show_retention: boolean;
 }
 
 /** What parents see (from get_public_profile). */
 export interface PublicProfile
-  extends Omit<TutorProfile, "published" | "show_schools" | "show_societies" | "slug"> {
+  extends Omit<TutorProfile, "published" | "show_schools" | "show_societies" | "show_retention" | "slug"> {
   slug: string;
   name: string;
   member_since: string;
   active_students: number;
   schools: string[];
   societies: string[];
+  retention?: Retention | null;
 }
+
+/** Computed by the database from FeeBook payment records (retention_stats). Nulls = not enough data yet. */
+export interface Retention {
+  tracked_since: string | null;
+  students_counted: number;
+  avg_stay_months: number | null;
+  reenrol_year: number;
+  reenrol_cohort: number;
+  reenrol_pct: number | null;
+}
+
+/** 2026 → "2026–27" */
+export const academicYear = (y: number) => `${y}–${String((y + 1) % 100).padStart(2, "0")}`;
 
 export const EMPTY_PROFILE: TutorProfile = {
   slug: null,
@@ -106,6 +121,7 @@ export const EMPTY_PROFILE: TutorProfile = {
   enquiry_phone: null,
   show_schools: false,
   show_societies: false,
+  show_retention: true,
 };
 
 export const SLUG_RE = /^[a-z0-9]([a-z0-9-]{1,38})[a-z0-9]$/;

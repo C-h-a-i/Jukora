@@ -10,6 +10,7 @@ import {
   MessageCircle,
   School,
   Sparkles,
+  ShieldCheck,
   Trophy,
   Users,
 } from "lucide-react";
@@ -20,7 +21,7 @@ import { Button } from "@/components/ui/button";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 import { rupees } from "@/lib/format";
 import { DICT, useT } from "@/lib/i18n";
-import { feeRange, type PublicProfile } from "@/lib/profile";
+import { academicYear, feeRange, type PublicProfile } from "@/lib/profile";
 
 // Public tutor page: getfeebook.in/t/<slug>. Loaded on the server so link previews in WhatsApp show the tutor.
 export const Route = createFileRoute("/t/$slug")({
@@ -135,6 +136,34 @@ function TutorPage() {
           )}
         </div>
       </div>
+
+      {/* Retention: from FeeBook fee records, can't be typed in */}
+      {(p.retention?.avg_stay_months != null || p.retention?.reenrol_pct != null) && (
+        <section className="space-y-3 rounded-3xl border-2 border-success/40 bg-success-soft p-5">
+          <div className="grid gap-3 sm:grid-cols-2">
+            {p.retention?.avg_stay_months != null && (
+              <div>
+                <p className="font-display text-3xl font-extrabold text-success">
+                  {p.retention.avg_stay_months}{" "}
+                  <span className="text-lg font-bold">{pf.retention.months(p.retention.avg_stay_months)}</span>
+                </p>
+                <p className="font-semibold">{pf.retention.avgStayLabel}</p>
+              </div>
+            )}
+            {p.retention?.reenrol_pct != null && (
+              <div>
+                <p className="font-display text-3xl font-extrabold text-success">{p.retention.reenrol_pct}%</p>
+                <p className="font-semibold">{pf.retention.reenrolLabel(academicYear(p.retention.reenrol_year))}</p>
+              </div>
+            )}
+          </div>
+          <p className="inline-flex items-center gap-1.5 text-sm text-muted-foreground">
+            <ShieldCheck className="size-4 text-success" /> {pf.retention.verified}
+            {p.retention?.tracked_since &&
+              ` · ${pf.retention.trackedSince(new Date(p.retention.tracked_since).toLocaleDateString(locale, { month: "long", year: "numeric" }))}`}
+          </p>
+        </section>
+      )}
 
       {/* What they're best at: the differentiator */}
       {p.strengths.length > 0 && (
