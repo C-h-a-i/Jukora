@@ -12,10 +12,10 @@ import { rupees, upiLink } from "@/lib/format";
 export const Route = createFileRoute("/p/$tutorId")({
   ssr: false,
   validateSearch: (s: Record<string, unknown>) => {
-    const a = Math.round(Number(s.a));
+    const a = Math.round(Number(s["a"]));
     return {
       a: Number.isFinite(a) && a > 0 && a <= 1_000_000 ? a : undefined,
-      n: typeof s.n === "string" ? s.n.slice(0, 50) : undefined,
+      n: typeof s["n"] === "string" ? s["n"].slice(0, 50) : undefined,
     };
   },
   head: () => ({

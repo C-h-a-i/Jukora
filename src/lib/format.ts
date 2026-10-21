@@ -44,7 +44,7 @@ export function reminderText(o: {
 export const isValidUpiId = (v: string) => /^[A-Za-z0-9._-]{2,256}@[A-Za-z][A-Za-z0-9.-]{1,63}$/.test(v);
 
 /** upi:// deep link that opens a UPI app with payee, amount and note filled in. */
-export function upiLink(o: { upiId: string; name: string; amount?: number | null; note?: string }) {
+export function upiLink(o: { upiId: string; name: string; amount?: number | null | undefined; note?: string | undefined }) {
   const q = new URLSearchParams({ pa: o.upiId, pn: o.name || "Tutor", cu: "INR" });
   if (o.amount && o.amount > 0) q.set("am", o.amount.toFixed(2));
   if (o.note) q.set("tn", o.note.slice(0, 50));
