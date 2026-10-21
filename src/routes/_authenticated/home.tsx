@@ -45,6 +45,17 @@ function HomePage() {
       {view && (
         <div className="space-y-4">
           <InstallCard />
+          {(() => {
+            const n = data?.students.filter((x) => !x.consent_method).length ?? 0;
+            return n > 0 ? (
+              <Card className="space-y-2 bg-warning-soft">
+                <p className="text-sm text-warning-foreground">{t.consent.nudge(n)}</p>
+                <Button asChild size="sm" variant="outline">
+                  <Link to="/students" search={{ consent: "missing" }}>{t.consent.review}</Link>
+                </Button>
+              </Card>
+            ) : null;
+          })()}
           <MonthSwitcher month={month} onChange={setMonth} />
           <div className="grid grid-cols-3 gap-2">
             <Stat label={t.expected} value={view.expected} />

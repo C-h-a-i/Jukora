@@ -28,6 +28,8 @@ export function ImportStudents({ open, onOpenChange }: { open: boolean; onOpenCh
   const [batchId, setBatchId] = useState("");
   const [joining, setJoining] = useState(todayISO());
   const [saving, setSaving] = useState(false);
+  const [attested, setAttested] = useState(false);
+  const [listing, setListing] = useState(false);
 
   const rows = useMemo(
     () =>
@@ -57,6 +59,7 @@ export function ImportStudents({ open, onOpenChange }: { open: boolean; onOpenCh
     if (!(due >= 1 && due <= 28)) { toast.error(t.dueRange); return; }
     if (ready.length === 0) return;
     setSaving(true);
+    if (!attested) { toast.error(t.consent.importAttestRequired); return; }
     const records = ready.map((r) => ({
       name: r.name,
       parent_name: r.parent,
@@ -66,6 +69,8 @@ export function ImportStudents({ open, onOpenChange }: { open: boolean; onOpenCh
       due_day: due,
       joining_date: joining,
       batch_id: batchId || null,
+      consent_method: "import_attestation",
+      listing_consent: listing,
     }));
     for (let i = 0; i < records.length; i += 100) {
       const { error } = await supabase.from("students").insert(records.slice(i, i + 100));
@@ -174,7 +179,17 @@ export function ImportStudents({ open, onOpenChange }: { open: boolean; onOpenCh
             </div>
           )}
 
-          <Button size="lg" className="w-full" disabled={saving || ready.length === 0} onClick={importAll}>
+          <div className="space-y-2 rounded-xl border bg-secondary/40 p-3 text-sm">
+            <label className="flex items-start gap-3">
+              <input type="checkbox" className="mt-1 size-5 shrink-0 accent-[var(--primary)]" checked={attested} onChange={(e) => setAttested(e.target.checked)} />
+              <span className="font-medium">{t.consent.importAttest}</span>
+            </label>
+            <label className="flex items-start gap-3">
+              <input type="checkbox" className="mt-1 size-5 shrink-0 accent-[var(--primary)]" checked={listing} onChange={(e) => setListing(e.target.checked)} />
+              <span>{t.consent.importListing}</span>
+            </label>
+          </div>
+          <Button size="lg" className="w-full" disabled={saving || ready.length === 0 || !attested} onClick={importAll}>
             {saving ? t.adding : ready.length ? t.addNStudents(ready.length) : t.addStudents}
           </Button>
         </div>

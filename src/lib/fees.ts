@@ -16,6 +16,9 @@ export interface Student {
   school?: string | null;
   society?: string | null;
   left_reason?: string | null;
+  consent_at?: string | null;
+  consent_method?: string | null;
+  listing_consent?: boolean;
   /** "From this month on, the fee is X", sorted by from_month. Empty = monthly_fee applies to every month. */
   fee_history?: FeeChange[];
 }

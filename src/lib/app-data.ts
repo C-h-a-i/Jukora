@@ -5,6 +5,7 @@ import { supabase } from "@/integrations/supabase/client";
 import type { FeeChange, Payment, Reminder, Student } from "./fees";
 import { getAccess, type Subscription } from "./subscription";
 import { getT } from "./i18n";
+import { fetchAllPages } from "./paging";
 
 export interface Profile {
   id: string;
@@ -14,6 +15,7 @@ export interface Profile {
   batches_enabled: boolean;
   upi_id: string | null;
   message_language?: string;
+  photo_key?: string;
 }
 export interface Batch {
   id: string;
@@ -24,31 +26,33 @@ async function fetchAll() {
   const { data: u } = await supabase.auth.getUser();
   const uid = u.user?.id;
   if (!uid) throw new Error("Not signed in");
-  const [p, s, st, b, pay, rem, role, fc] = await Promise.all([
+  // Everything that can grow past 1,000 rows is loaded page by page (see paging.ts).
+  const [p, s, b, role, students0, payments, reminders, feeChanges] = await Promise.all([
     supabase.from("profiles").select("*").eq("id", uid).maybeSingle(),
     supabase.from("subscriptions").select("*").eq("user_id", uid).maybeSingle(),
-    supabase.from("students").select("*").order("name"),
     supabase.from("batches").select("id,name").order("name"),
-    supabase.from("payments").select("*").order("created_at", { ascending: false }).range(0, 9999),
-    supabase.from("reminders").select("*").order("sent_at", { ascending: false }).range(0, 9999),
     supabase.rpc("has_role", { _user_id: uid, _role: "admin" }),
-    supabase.from("fee_changes").select("student_id,from_month,monthly_fee").order("from_month").range(0, 9999),
+    fetchAllPages((from, to) => supabase.from("students").select("*").order("name").order("id").range(from, to)),
+    fetchAllPages((from, to) => supabase.from("payments").select("*").order("created_at", { ascending: false }).order("id").range(from, to)),
+    fetchAllPages((from, to) => supabase.from("reminders").select("*").order("sent_at", { ascending: false }).order("id").range(from, to)),
+    fetchAllPages((from, to) =>
+      supabase.from("fee_changes").select("student_id,from_month,monthly_fee").order("from_month").order("id").range(from, to),
+    ).catch(() => []), // if the table isn't there yet, everyone just uses monthly_fee
   ]);
-  for (const r of [p, s, st, b, pay, rem]) if (r.error) throw r.error;
-  // Attach each student's fee history (if the table isn't there yet, everyone just uses monthly_fee).
+  for (const r of [p, s, b]) if (r.error) throw r.error;
   const history = new Map<string, FeeChange[]>();
-  for (const c of fc.error ? [] : fc.data ?? []) {
+  for (const c of feeChanges) {
     history.set(c.student_id, [...(history.get(c.student_id) ?? []), { from_month: c.from_month, monthly_fee: c.monthly_fee }]);
   }
-  const students = ((st.data ?? []) as Student[]).map((x) => ({ ...x, fee_history: history.get(x.id) ?? [] }));
+  const students = (students0 as Student[]).map((x) => ({ ...x, fee_history: history.get(x.id) ?? [] }));
   return {
     userId: uid,
     profile: p.data as Profile | null,
     subscription: s.data as Subscription | null,
     students,
     batches: (b.data ?? []) as Batch[],
-    payments: (pay.data ?? []) as Payment[],
-    reminders: (rem.data ?? []) as Reminder[],
+    payments: payments as Payment[],
+    reminders: reminders as Reminder[],
     isAdmin: !!role.data,
   };
 }

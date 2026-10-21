@@ -113,6 +113,7 @@ export type Database = {
       }
       profiles: {
         Row: {
+          photo_key: string
           batches_enabled: boolean
           created_at: string
           email: string | null
@@ -123,6 +124,7 @@ export type Database = {
           user_type: string | null
         }
         Insert: {
+          photo_key?: string
           batches_enabled?: boolean
           created_at?: string
           email?: string | null
@@ -133,6 +135,7 @@ export type Database = {
           user_type?: string | null
         }
         Update: {
+          photo_key?: string
           batches_enabled?: boolean
           created_at?: string
           email?: string | null
@@ -178,6 +181,9 @@ export type Database = {
       }
       students: {
         Row: {
+          consent_at: string | null
+          consent_method: string | null
+          listing_consent: boolean
           active: boolean
           batch_id: string | null
           created_at: string
@@ -196,6 +202,9 @@ export type Database = {
           user_id: string
         }
         Insert: {
+          consent_at?: string | null
+          consent_method?: string | null
+          listing_consent?: boolean
           active?: boolean
           batch_id?: string | null
           created_at?: string
@@ -214,6 +223,9 @@ export type Database = {
           user_id?: string
         }
         Update: {
+          consent_at?: string | null
+          consent_method?: string | null
+          listing_consent?: boolean
           active?: boolean
           batch_id?: string | null
           created_at?: string
@@ -243,6 +255,7 @@ export type Database = {
       }
       subscription_payments: {
         Row: {
+          emailed_at: string | null
           amount: number
           created_at: string
           id: string
@@ -255,6 +268,7 @@ export type Database = {
           utr: string
         }
         Insert: {
+          emailed_at?: string | null
           amount?: number
           created_at?: string
           id?: string
@@ -267,6 +281,7 @@ export type Database = {
           utr: string
         }
         Update: {
+          emailed_at?: string | null
           amount?: number
           created_at?: string
           id?: string
@@ -442,6 +457,7 @@ export type Database = {
     Functions: {
       can_write: { Args: { _uid: string }; Returns: boolean }
       get_my_retention: { Args: never; Returns: Json }
+      claim_payment_email: { Args: { _path: string }; Returns: string | null }
       get_pay_info: {
         Args: { _tutor: string }
         Returns: {

@@ -27,6 +27,12 @@ export const emailPaymentScreenshot = createServerFn({ method: "POST" })
     const gmailKey = process.env["GOOGLE_MAIL_API_KEY"];
     if (!lovableKey || !gmailKey) throw new Error("Email is not configured");
 
+    // Only email for this user's own *pending* payment with this exact screenshot, and only once.
+    // The database marks it as emailed atomically, so repeated calls can't spam the inbox.
+    const claim = await supabase.rpc("claim_payment_email", { _path: data.path });
+    if (claim.error) throw new Error("Could not check payment");
+    if (!claim.data) return { sent: false };
+
     const [{ data: profile }, file] = await Promise.all([
       supabase.from("profiles").select("full_name,email").eq("id", userId).maybeSingle(),
       supabase.storage.from("payment-proofs").download(data.path),

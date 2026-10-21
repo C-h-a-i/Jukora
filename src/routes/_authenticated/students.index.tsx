@@ -13,6 +13,7 @@ import { StatusPill } from "@/components/fee-actions";
 import { buildMonthRows, monthKey } from "@/lib/fees";
 
 export const Route = createFileRoute("/_authenticated/students/")({
+  validateSearch: (s: Record<string, unknown>): { consent?: "missing" } => (s["consent"] === "missing" ? { consent: "missing" } : {}),
   head: () => ({ meta: [{ title: "Students — FeeBook" }] }),
   component: StudentsPage,
 });
@@ -22,7 +23,8 @@ function StudentsPage() {
   const { t } = useT();
   const guard = useWriteGuard();
   const [q, setQ] = useState("");
-  const [status, setStatus] = useState<"active" | "inactive" | "all">("active");
+  const search = Route.useSearch();
+  const [status, setStatus] = useState<"active" | "inactive" | "all" | "consent">(search.consent === "missing" ? "consent" : "active");
   const [batch, setBatch] = useState("");
   const [subject, setSubject] = useState("");
   const [adding, setAdding] = useState(false);
@@ -33,7 +35,7 @@ function StudentsPage() {
     const t = q.toLowerCase().trim();
     return (data?.students ?? []).filter(
       (s) =>
-        (status === "all" || (status === "active") === s.active) &&
+        (status === "all" || (status === "consent" ? !s.consent_method : (status === "active") === s.active)) &&
         (!batch || s.batch_id === batch) &&
         (!subject || s.subjects.includes(subject)) &&
         (!t || s.name.toLowerCase().includes(t) || s.parent_name.toLowerCase().includes(t) || s.parent_phone.includes(t)),
@@ -78,6 +80,7 @@ function StudentsPage() {
             <option value="active">{t.active}</option>
             <option value="inactive">{t.inactive}</option>
             <option value="all">{t.all}</option>
+            <option value="consent">{t.consent.filter}</option>
           </select>
           {usesBatches && (
             <select className={sel} value={batch} onChange={(e) => setBatch(e.target.value)}>

@@ -193,3 +193,18 @@ export function feeRange(from: number | null, to: number | null, rupees: (n: num
   if (to !== null) return rupees(to);
   return "";
 }
+
+/** Public URL prefix of our own profile-photos bucket. */
+export const photoBase = (supabaseUrl: string) => `${supabaseUrl.replace(/\/+$/, "")}/storage/v1/object/public/profile-photos/`;
+
+/**
+ * The storage path ("<folder>/<file>") of a photo URL, but only if it's in our own bucket.
+ * Anything else (another site, odd characters) returns null and is never saved or deleted.
+ */
+export function photoPathFromUrl(url: string | null | undefined, supabaseUrl: string): string | null {
+  if (!url) return null;
+  const base = photoBase(supabaseUrl);
+  if (!url.startsWith(base)) return null;
+  const path = url.slice(base.length);
+  return /^[A-Za-z0-9-]+\/[A-Za-z0-9._-]+$/.test(path) ? path : null;
+}

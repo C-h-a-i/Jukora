@@ -31,6 +31,7 @@ import {
   suggestSlug,
   academicYear,
   type Retention,
+  photoPathFromUrl,
   type TutorProfile,
 } from "@/lib/profile";
 
@@ -156,6 +157,8 @@ function ProfilePage() {
       toast.error(error.message.includes("tutor_profiles_slug_key") ? pf.linkTaken : pf.saveFailed);
       return;
     }
+    // The saved photo changed: delete the old file so replaced photos don't linger.
+    if (q.data?.photo_url && q.data.photo_url !== row.photo_url) removePhotoFile(q.data.photo_url);
     setP(row);
     qc.setQueryData(PROFILE_KEY, row);
     qc.invalidateQueries({ queryKey: ["app"] });
@@ -164,23 +167,39 @@ function ProfilePage() {
     else toast.success(pf.savedToast);
   }
 
+  const SUPA = import.meta.env["VITE_SUPABASE_URL"] as string;
+  // Remove a photo file from storage (only ever our own bucket). Best effort: a leftover file is harmless.
+  const removePhotoFile = (url: string | null | undefined) => {
+    const path = photoPathFromUrl(url, SUPA);
+    if (path) void supabase.storage.from("profile-photos").remove([path]);
+  };
+
   async function uploadPhoto(e: ChangeEvent<HTMLInputElement>) {
     const f = e.target.files?.[0];
     e.target.value = "";
-    if (!f || !data) return;
+    const key = data?.profile?.photo_key;
+    if (!f || !key) return;
     if (f.size > 3 * 1024 * 1024 || !/^image\/(jpeg|png|webp)$/.test(f.type)) {
       toast.error(pf.photoFailed);
       return;
     }
     setUploading(true);
-    const path = `${data.userId}/photo-${Date.now()}.${f.type.split("/")[1]}`;
-    const up = await supabase.storage.from("profile-photos").upload(path, f, { upsert: true, contentType: f.type });
+    // Folder = the tutor's random photo key, so the public URL doesn't reveal their account ID.
+    const path = `${key}/photo-${Date.now()}.${f.type.split("/")[1]}`;
+    const up = await supabase.storage.from("profile-photos").upload(path, f, { contentType: f.type });
     setUploading(false);
     if (up.error) {
       toast.error(pf.photoFailed);
       return;
     }
-    set("photo_url", supabase.storage.from("profile-photos").getPublicUrl(path).data.publicUrl);
+    const newUrl = supabase.storage.from("profile-photos").getPublicUrl(path).data.publicUrl;
+    if (!photoPathFromUrl(newUrl, SUPA)) {
+      toast.error(pf.photoFailed);
+      return;
+    }
+    // A previous upload that was never saved is no longer needed.
+    if (p.photo_url && p.photo_url !== q.data?.photo_url) removePhotoFile(p.photo_url);
+    set("photo_url", newUrl);
   }
 
   const url = p.slug ? pageUrl(p.slug) : "";

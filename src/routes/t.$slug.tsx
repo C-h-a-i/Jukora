@@ -1,4 +1,5 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute, Link, notFound } from "@tanstack/react-router";
+import { SITE_URL } from "@/lib/config";
 import {
   BookOpen,
   Clock,
@@ -27,18 +28,20 @@ import { academicYear, feeRange, type PublicProfile } from "@/lib/profile";
 export const Route = createFileRoute("/t/$slug")({
   loader: async ({ params }) => {
     const slug = params.slug.toLowerCase();
-    if (!/^[a-z0-9-]{3,40}$/.test(slug)) return { profile: null };
+    // Unknown, unpublished or expired pages are a real 404 (not a 200 "not found" page) so Google drops them.
+    if (!/^[a-z0-9-]{3,40}$/.test(slug)) throw notFound();
     const { data, error } = await supabase.rpc("get_public_profile", { _slug: slug });
-    if (error) {
-      console.error("get_public_profile failed", error);
-      return { profile: null };
-    }
-    return { profile: (data as unknown as PublicProfile | null) ?? null };
+    if (error) throw error;
+    const profile = (data as unknown as PublicProfile | null) ?? null;
+    if (!profile) throw notFound();
+    return { profile };
   },
+  notFoundComponent: NotFoundPage,
   head: ({ loaderData }) => {
     const p = loaderData?.profile;
     const en = DICT.en.pf;
-    if (!p) return { meta: [{ title: "Tutor — FeeBook" }, { name: "robots", content: "noindex" }] };
+    if (!p) return { meta: [{ title: "Page not found — FeeBook" }, { name: "robots", content: "noindex" }] };
+    const canonical = `${SITE_URL}/t/${p.slug}`;
     const title = en.metaTitle(p.name, p.subjects.slice(0, 3).join(", "));
     const desc = p.headline || en.metaDesc(p.area, p.classes.map((c) => en.classLabels[c] ?? c).join(", "));
     return {
@@ -49,8 +52,10 @@ export const Route = createFileRoute("/t/$slug")({
         { property: "og:title", content: title },
         { property: "og:description", content: desc },
         ...(p.photo_url ? [{ property: "og:image", content: p.photo_url }] : []),
+        { property: "og:url", content: canonical },
         { name: "twitter:card", content: "summary" },
       ],
+      links: [{ rel: "canonical", href: canonical }],
     };
   },
   component: TutorPage,
@@ -61,22 +66,11 @@ function TutorPage() {
   const { t, locale } = useT();
   const pf = t.pf;
 
-  if (!p) {
-    return (
-      <Shell>
-        <div className="rounded-3xl border bg-card p-8 text-center">
-          <p className="font-display text-xl font-bold">{pf.notFoundTitle}</p>
-          <p className="mt-2 text-muted-foreground">{pf.notFoundBody}</p>
-        </div>
-      </Shell>
-    );
-  }
-
   const fee = feeRange(p.fee_from, p.fee_to, rupees, pf.from);
   const classes = p.classes.map((c) => pf.classLabels[c] ?? c);
   const waText = pf.enquiryMsg(p.name, p.subjects[0] ?? "");
   const waHref = p.enquiry_phone ? `https://wa.me/91${p.enquiry_phone}?text=${encodeURIComponent(waText)}` : null;
-  const url = typeof window !== "undefined" ? window.location.href : `https://getfeebook.in/t/${p.slug}`;
+  const url = `${SITE_URL}/t/${p.slug}`;
   const since = new Date(p.member_since).toLocaleDateString(locale, { month: "long", year: "numeric" });
 
   return (
@@ -273,6 +267,18 @@ function TutorPage() {
           </Button>
         </div>
       )}
+    </Shell>
+  );
+}
+
+function NotFoundPage() {
+  const { t } = useT();
+  return (
+    <Shell>
+      <div className="rounded-3xl border bg-card p-8 text-center">
+        <p className="font-display text-xl font-bold">{t.pf.notFoundTitle}</p>
+        <p className="mt-2 text-muted-foreground">{t.pf.notFoundBody}</p>
+      </div>
     </Shell>
   );
 }

@@ -14,7 +14,7 @@ export const Route = createFileRoute("/privacy")({
 
 function Privacy() {
   return (
-    <LegalPage title="Privacy Policy" updated="21 October 2026">
+    <LegalPage title="Privacy Policy" updated="22 October 2026">
       <p>
         FeeBook is a fee tracking app for tuition teachers in India, run by {OPERATOR_NAME} in Bengaluru, Karnataka
         ("we", "us"). This policy explains what information we collect, why, and what choices you have. We keep it
@@ -61,6 +61,16 @@ function Privacy() {
         You decide what student and parent information to add. Please only add details of families you actually teach,
         and only use them to communicate about fees and tuition.
       </p>
+      <p>
+        <b>Parent consent.</b> Before adding a student, you must have the parent's agreement to keep their details in
+        FeeBook, and you record how they agreed (in person, in writing or on WhatsApp). When adding many students at
+        once, you confirm this for the whole list. FeeBook records the date you recorded consent.
+      </p>
+      <p>
+        <b>Public numbers.</b> Your public page can show the schools and societies your students come from and how long
+        students stay with you. Only students whose parents separately agreed to this are counted, names are never
+        shown, and a school or society appears only when two or more such students share it.
+      </p>
 
       <h2>Who processes the data</h2>
       <p>
@@ -83,12 +93,18 @@ function Privacy() {
         come back. If you ask us to delete your account, we delete your account and all student, payment and reminder
         records within 30 days, except anything we must keep by law.
       </p>
+      <p>
+        Tutors can permanently delete a student at any time, even after their plan ends. This removes the student's
+        details, fees and reminders. FeeBook keeps only an anonymous list of the months that student was paid for (no
+        name, phone number or other details), so that public retention numbers stay honest.
+      </p>
 
       <h2>Your choices</h2>
       <ul>
         <li>You can view, edit, and correct your information in the app at any time.</li>
         <li>You can ask us for a copy of your data, or to delete your account and all its data.</li>
-        <li>Parents who want their details removed can ask their tutor, or contact us directly.</li>
+        <li>Parents who want their details removed can ask their tutor to delete them, or contact us directly.</li>
+        <li>Parents can withdraw agreement to being counted in public numbers at any time by asking their tutor.</li>
       </ul>
 
       <h2>Children</h2>

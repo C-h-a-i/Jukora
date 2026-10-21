@@ -11,3 +11,6 @@ export const ADMIN_EMAIL = "chaitanya.assudani@gmail.com";
 /** Shown on the privacy policy and terms pages. */
 export const OPERATOR_NAME = "Chaitanya Assudani";
 export const SUPPORT_EMAIL = "chaitanya.assudani@gmail.com";
+
+/** Public site address, used for canonical links, sitemaps and share links. */
+export const SITE_URL = "https://getfeebook.in";

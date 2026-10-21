@@ -1,4 +1,4 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useMemo, useState } from "react";
 import { ArrowLeft, MessageCircle, Pencil, Phone, Trash2 } from "lucide-react";
 import { toast } from "sonner";
@@ -64,6 +64,17 @@ function StudentPage() {
   }
 
   // Deactivating asks why: students who finished don't count against the tutor's retention.
+  const navigate = useNavigate();
+  // Permanent delete: removes the student, their fees and reminders. Allowed even after the plan ends.
+  async function deleteStudent() {
+    if (!s || !window.confirm(t.del.confirm(s.name))) return;
+    const { error } = await supabase.from("students").delete().eq("id", s.id);
+    if (error) { toast.error(t.del.failed); return; }
+    toast.success(t.del.done);
+    refresh();
+    navigate({ to: "/students", replace: true });
+  }
+
   async function setActive(active: boolean, reason: "completed" | "left" | null) {
     if (!s) return;
     setAskLeaving(false);
@@ -124,6 +135,12 @@ function StudentPage() {
                 </Button>
               </div>
             )}
+            {!s.consent_method && (
+              <p className="rounded-lg bg-warning-soft px-3 py-2 text-sm text-warning-foreground">{t.consent.missing}</p>
+            )}
+            <Button variant="ghost" className="w-full text-destructive" onClick={deleteStudent}>
+              <Trash2 /> {t.del.action}
+            </Button>
           </Card>
 
           <h2 className="text-lg font-bold">{t.feeHistory}</h2>

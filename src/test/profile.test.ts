@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { academicYear, cleanSlug, EMPTY_PROFILE, feeRange, missingForPublish, profileCompleteness, SLUG_RE, suggestSlug } from "@/lib/profile";
+import { academicYear, cleanSlug, EMPTY_PROFILE, photoPathFromUrl, feeRange, missingForPublish, profileCompleteness, SLUG_RE, suggestSlug } from "@/lib/profile";
 import { DICT } from "@/lib/i18n";
 import { rupees } from "@/lib/format";
 
@@ -49,5 +49,14 @@ describe("tutor profile", () => {
       for (const k of ["kg", "1-5", "6-8", "9-10", "11-12", "college"]) expect(pf.classLabels[k]).toBeTruthy();
       for (const k of ["student_home", "tutor_home", "centre", "online"]) expect(pf.modeLabels[k]).toBeTruthy();
     }
+  });
+  it("only accepts photo URLs from our own bucket", () => {
+    const base = "https://abc.supabase.co";
+    const own = "https://abc.supabase.co/storage/v1/object/public/profile-photos/0b9f6a2e-1111/photo-1.png";
+    expect(photoPathFromUrl(own, base)).toBe("0b9f6a2e-1111/photo-1.png");
+    expect(photoPathFromUrl("https://evil.com/storage/v1/object/public/profile-photos/a/b.png", base)).toBeNull();
+    expect(photoPathFromUrl("https://abc.supabase.co/storage/v1/object/public/payment-proofs/a/b.png", base)).toBeNull();
+    expect(photoPathFromUrl(own.replace("photo-1.png", "../../x.png"), base)).toBeNull();
+    expect(photoPathFromUrl(null, base)).toBeNull();
   });
 });

@@ -41,6 +41,8 @@ export function StudentForm({ open, onOpenChange, student }: { open: boolean; on
       due_day: s ? String(s.due_day) : "5",
       joining_date: s?.joining_date ?? todayISO(),
       message_language: s?.message_language ?? "",
+      consent_method: s?.consent_method ?? "",
+      listing_consent: s?.listing_consent ?? false,
       school: s?.school ?? "",
       society: s?.society ?? "",
     };
@@ -56,6 +58,7 @@ export function StudentForm({ open, onOpenChange, student }: { open: boolean; on
     if (!(fee >= 0) || f.monthly_fee === "") { toast.error(t.enterFee); return; }
     const due = Number(f.due_day);
     if (!(due >= 1 && due <= 28)) { toast.error(t.dueRange); return; }
+    if (!f.consent_method) { toast.error(t.consent.required); return; }
     const row = {
       name: f.name.trim(),
       parent_name: f.parent_name.trim(),
@@ -65,6 +68,8 @@ export function StudentForm({ open, onOpenChange, student }: { open: boolean; on
       monthly_fee: Math.round(fee),
       due_day: due,
       joining_date: f.joining_date,
+      consent_method: f.consent_method,
+      listing_consent: f.listing_consent,
       school: f.school.trim() || null,
       society: f.society.trim() || null,
       // Only send the language when one is chosen (or cleared on an existing student).
@@ -159,6 +164,28 @@ export function StudentForm({ open, onOpenChange, student }: { open: boolean; on
           <datalist id="fb-societies">
             {[...new Set((data?.students ?? []).map((x) => x.society).filter(Boolean))].map((v) => <option key={v!} value={v!} />)}
           </datalist>
+          <div className="space-y-2 rounded-xl border bg-secondary/40 p-3">
+            <Field label={t.consent.method}>
+              <select value={f.consent_method} onChange={set("consent_method")} className="h-11 w-full rounded-md border bg-card px-3" required>
+                <option value="">{t.consent.choose}</option>
+                {(["verbal", "written", "whatsapp"] as const).map((m) => (
+                  <option key={m} value={m}>{t.consent.methods[m]}</option>
+                ))}
+                {f.consent_method === "import_attestation" && (
+                  <option value="import_attestation">{t.consent.methods["import_attestation"]}</option>
+                )}
+              </select>
+            </Field>
+            <label className="flex items-start gap-3 text-sm">
+              <input
+                type="checkbox"
+                className="mt-1 size-5 shrink-0 accent-[var(--primary)]"
+                checked={f.listing_consent}
+                onChange={(e) => setF({ ...f, listing_consent: e.target.checked })}
+              />
+              <span>{t.consent.listing}</span>
+            </label>
+          </div>
           <Field label={t.messagesIn}>
             <select value={f.message_language} onChange={set("message_language")} className="h-11 w-full rounded-md border bg-card px-3">
               <option value="">
