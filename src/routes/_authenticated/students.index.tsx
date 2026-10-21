@@ -6,7 +6,7 @@ import { StudentForm } from "@/components/StudentForm";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { useAppData, useWriteGuard } from "@/lib/app-data";
-import { rupees } from "@/lib/format";
+import { ordinal, rupees } from "@/lib/format";
 
 export const Route = createFileRoute("/_authenticated/students/")({
   head: () => ({ meta: [{ title: "Students — FeeBook" }] }),
@@ -81,7 +81,7 @@ function StudentsPage() {
                 </div>
                 <div className="text-right">
                   <p className="font-display font-bold">{rupees(s.monthly_fee)}</p>
-                  <p className="text-xs text-muted-foreground">due {s.due_day}th</p>
+                  <p className="text-xs text-muted-foreground">due {ordinal(s.due_day)}</p>
                 </div>
               </Card>
             </Link>

@@ -139,6 +139,31 @@ export function arrearsBefore(
   return { arrears, arrearsMonths };
 }
 
+/**
+ * Splits a payment across months: older unpaid months first (oldest first),
+ * then whatever is left goes to `month` (including any extra paid in advance).
+ */
+export function allocatePayment(
+  s: Student,
+  payments: Payment[],
+  month: string,
+  amount: number,
+): { month: string; amount: number }[] {
+  const out: { month: string; amount: number }[] = [];
+  let left = Math.round(amount);
+  for (const m of arrearsBefore(s, payments, month).arrearsMonths) {
+    if (left <= 0) break;
+    const paid = payments.filter((p) => p.student_id === s.id && p.month === m).reduce((a, p) => a + p.amount, 0);
+    const take = Math.min(left, feeForMonth(s, m) - paid);
+    if (take > 0) {
+      out.push({ month: m, amount: take });
+      left -= take;
+    }
+  }
+  if (left > 0) out.push({ month, amount: left });
+  return out;
+}
+
 /** Total older dues across active students, as of `month`. */
 export function totalArrears(students: Student[], payments: Payment[], month: string): { amount: number; students: number } {
   let amount = 0;
@@ -165,11 +190,14 @@ export function unpaidSorted(rows: MonthRow[]): MonthRow[] {
 }
 
 const WEEK = 7 * 86400000;
-/** A payment counts as "after reminder" if it was marked within 7 days after a reminder for the same student and month. */
+/**
+ * A payment counts as "after reminder" if it was marked within 7 days after a reminder for the same student
+ * (any month, since one reminder can bring in older dues too).
+ */
 export function isAfterReminder(p: Payment, reminders: Reminder[]): boolean {
   const t = new Date(p.created_at).getTime();
   return reminders.some((r) => {
-    if (r.student_id !== p.student_id || r.month !== p.month) return false;
+    if (r.student_id !== p.student_id) return false;
     const s = new Date(r.sent_at).getTime();
     return t >= s && t <= s + WEEK;
   });

@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useMemo, useState } from "react";
-import { ArrowLeft, Pencil, Phone } from "lucide-react";
+import { ArrowLeft, MessageCircle, Pencil, Phone, Trash2 } from "lucide-react";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 import { AppShell, Card } from "@/components/AppShell";
@@ -8,8 +8,8 @@ import { StudentForm } from "@/components/StudentForm";
 import { PaymentSheet, ReminderButton, StatusPill } from "@/components/fee-actions";
 import { Button } from "@/components/ui/button";
 import { useAppData, useRefresh, useWriteGuard } from "@/lib/app-data";
-import { buildMonthRows, monthKey, monthLabel, shiftMonth, type MonthRow } from "@/lib/fees";
-import { fmtDate, fmtDateTime, modeLabel, rupees } from "@/lib/format";
+import { buildMonthRows, monthKey, monthLabel, shiftMonth, type MonthRow, type Payment } from "@/lib/fees";
+import { fmtDate, fmtDateTime, modeLabel, ordinal, receiptText, rupees, waLink } from "@/lib/format";
 
 export const Route = createFileRoute("/_authenticated/students/$id")({
   head: () => ({ meta: [{ title: "Student — FeeBook" }] }),
@@ -35,6 +35,28 @@ function StudentPage() {
     }
     return out;
   }, [s, data]);
+
+  async function deletePayment(p: Payment) {
+    if (!window.confirm(`Delete this payment of ${rupees(p.amount)} for ${monthLabel(p.month)}?`)) return;
+    const { error } = await supabase.from("payments").delete().eq("id", p.id);
+    if (error) { toast.error("Could not delete. Your plan may have ended."); return; }
+    toast.success("Payment deleted");
+    refresh();
+  }
+
+  function sendReceipt(p: Payment, balance: number) {
+    if (!s) return;
+    const text = receiptText({
+      student: s.name,
+      month: p.month,
+      amount: p.amount,
+      date: p.paid_on,
+      mode: p.mode,
+      tutor: data?.profile?.full_name || "Your tutor",
+      balance,
+    });
+    window.open(waLink(s.parent_phone, text), "_blank");
+  }
 
   async function toggleActive() {
     if (!s) return;
@@ -64,7 +86,7 @@ function StudentPage() {
               </div>
               <div className="text-right">
                 <p className="font-display text-xl font-bold">{rupees(s.monthly_fee)}</p>
-                <p className="text-xs text-muted-foreground">per month · due {s.due_day}th</p>
+                <p className="text-xs text-muted-foreground">per month · due {ordinal(s.due_day)}</p>
               </div>
             </div>
             <p className="text-sm text-muted-foreground">
@@ -89,7 +111,27 @@ function StudentPage() {
                 </div>
                 {row && <p className="text-sm text-muted-foreground">Paid {rupees(row.paid)} of {rupees(row.fee)}</p>}
                 {pays.map((p) => (
-                  <p key={p.id} className="text-sm">✓ {rupees(p.amount)} · {modeLabel[p.mode]} · {fmtDate(p.paid_on)}</p>
+                  <div key={p.id} className="flex items-center justify-between gap-2">
+                    <p className="text-sm">✓ {rupees(p.amount)} · {modeLabel[p.mode]} · {fmtDate(p.paid_on)}</p>
+                    <div className="flex shrink-0">
+                      <Button
+                        variant="ghost"
+                        size="icon"
+                        aria-label="Send receipt on WhatsApp"
+                        onClick={() => sendReceipt(p, row?.pending ?? 0)}
+                      >
+                        <MessageCircle />
+                      </Button>
+                      <Button
+                        variant="ghost"
+                        size="icon"
+                        aria-label="Delete payment"
+                        onClick={() => guard(() => deletePayment(p))}
+                      >
+                        <Trash2 />
+                      </Button>
+                    </div>
+                  </div>
                 ))}
                 {rems.map((r) => (
                   <p key={r.id} className="text-xs text-muted-foreground">Reminder sent {fmtDateTime(r.sent_at)}</p>

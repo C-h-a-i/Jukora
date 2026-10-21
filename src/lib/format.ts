@@ -60,9 +60,18 @@ export function feePayLink(origin: string, tutorId: string, amount: number, note
   return `${origin}/p/${tutorId}?${q.toString()}`;
 }
 
+/** 1st, 2nd, 3rd, 4th … 21st, 22nd */
+export function ordinal(n: number) {
+  const t = n % 100;
+  if (t >= 11 && t <= 13) return `${n}th`;
+  return `${n}${["th", "st", "nd", "rd"][n % 10] ?? "th"}`;
+}
+
 export function receiptText(o: {
   student: string;
   month: string;
+  /** All months this payment covers, if more than one. */
+  months?: string[];
   amount: number;
   date: string;
   mode: PayMode;
@@ -73,7 +82,7 @@ export function receiptText(o: {
     `*Fee Receipt*`,
     ``,
     `Student: ${o.student}`,
-    `Month: ${monthLabel(o.month)}`,
+    o.months && o.months.length > 1 ? `Months: ${o.months.map(monthLabel).join(", ")}` : `Month: ${monthLabel(o.month)}`,
     `Amount paid: ${rupees(o.amount)}`,
     `Date: ${fmtDate(o.date)}`,
     `Payment mode: ${modeLabel[o.mode]}`,

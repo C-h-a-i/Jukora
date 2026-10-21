@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { ChevronLeft, ChevronRight, MessageCircle } from "lucide-react";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Sheet, SheetContent, SheetHeader, SheetTitle } from "@/components/ui/sheet";
-import { monthLabel, shiftMonth, todayISO, type MonthRow, type PayMode, type Student } from "@/lib/fees";
+import { allocatePayment, arrearsBefore, monthLabel, shiftMonth, todayISO, type MonthRow, type PayMode, type Student } from "@/lib/fees";
 import { feePayLink, receiptText, reminderText, rupees, waLink } from "@/lib/format";
 import { useAppData, useRefresh, useWriteGuard } from "@/lib/app-data";
 
@@ -84,28 +84,36 @@ export function PaymentSheet({
   const [date, setDate] = useState(todayISO());
   const [mode, setMode] = useState<PayMode>("upi");
   const [saving, setSaving] = useState(false);
-  const [done, setDone] = useState<null | { amount: number; date: string; mode: PayMode; balance: number }>(null);
+  const [done, setDone] = useState<null | { amount: number; date: string; mode: PayMode; balance: number; months: string[] }>(null);
+  const older = student && data ? arrearsBefore(student, data.payments, month).arrears : 0;
+  const totalDue = pending + older;
 
-  const reset = (o: boolean) => {
-    if (o) {
-      setAmount(String(pending || student?.monthly_fee || ""));
-      setDate(todayISO());
-      setMode("upi");
-      setDone(null);
-    }
-    onOpenChange(o);
-  };
+  // Start fresh every time the sheet opens (it's opened by the parent, not by Radix).
+  useEffect(() => {
+    if (!open) return;
+    setAmount(String(totalDue || student?.monthly_fee || ""));
+    setDate(todayISO());
+    setMode("upi");
+    setDone(null);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [open, student?.id, month]);
+
+  const reset = (o: boolean) => onOpenChange(o);
 
   async function save() {
     if (!student) return;
     const amt = Math.round(Number(amount));
     if (!amt || amt <= 0) { toast.error("Enter an amount"); return; }
+    // Clear older unpaid months first, then this month.
+    const parts = allocatePayment(student, data?.payments ?? [], month, amt);
     setSaving(true);
-    const { error } = await supabase.from("payments").insert({ student_id: student.id, month, amount: amt, paid_on: date, mode });
+    const { error } = await supabase
+      .from("payments")
+      .insert(parts.map((p) => ({ student_id: student.id, month: p.month, amount: p.amount, paid_on: date, mode })));
     setSaving(false);
     if (error) { toast.error("Could not save. Your plan may have ended."); return; }
     toast.success(`${rupees(amt)} marked as paid`);
-    setDone({ amount: amt, date, mode, balance: Math.max(0, pending - amt) });
+    setDone({ amount: amt, date, mode, balance: Math.max(0, totalDue - amt), months: parts.map((p) => p.month) });
     refresh();
   }
 
@@ -119,7 +127,11 @@ export function PaymentSheet({
           <div className="space-y-4 px-4 pb-6">
             <p className="text-sm text-muted-foreground">
               {monthLabel(month)} · Pending {rupees(pending)}
+              {older > 0 && ` + ${rupees(older)} from earlier months = ${rupees(totalDue)}`}
             </p>
+            {older > 0 && (
+              <p className="text-xs text-muted-foreground">Payments clear the oldest unpaid month first.</p>
+            )}
             <div className="space-y-1.5">
               <Label htmlFor="amt">Amount (₹)</Label>
               <Input id="amt" inputMode="numeric" value={amount} onChange={(e) => setAmount(e.target.value.replace(/\D/g, ""))} className="h-12 text-lg" />

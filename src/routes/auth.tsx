@@ -5,6 +5,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { SUPPORT_WA_LINK } from "@/lib/config";
 
 export const Route = createFileRoute("/auth")({
   head: () => ({
@@ -69,6 +70,14 @@ function AuthPage() {
           <Button type="submit" size="lg" className="w-full" disabled={busy}>
             {busy ? "Please wait…" : mode === "signup" ? "Create account" : "Sign in"}
           </Button>
+          {mode === "signin" && (
+            <p className="text-center text-sm text-muted-foreground">
+              Forgot your password?{" "}
+              <a href={SUPPORT_WA_LINK} target="_blank" rel="noreferrer" className="font-semibold text-primary">
+                Message us on WhatsApp
+              </a>
+            </p>
+          )}
           <button type="button" className="w-full text-sm text-primary" onClick={() => setMode(mode === "signup" ? "signin" : "signup")}>
             {mode === "signup" ? "Already have an account? Sign in" : "New here? Start free trial"}
           </button>

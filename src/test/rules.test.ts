@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
-import { arrearsBefore, buildMonthRows, daysOverdue, feeStatus, isAfterReminder, unpaidSorted, type Payment, type Student } from "@/lib/fees";
+import { allocatePayment, arrearsBefore, buildMonthRows, daysOverdue, feeStatus, isAfterReminder, unpaidSorted, type Payment, type Student } from "@/lib/fees";
 import { getAccess } from "@/lib/subscription";
-import { feePayLink, isValidUpiId, reminderText, upiLink } from "@/lib/format";
+import { feePayLink, isValidUpiId, ordinal, reminderText, upiLink } from "@/lib/format";
 
 const st = (id: string, fee: number, due = 5, join = "2026-01-01"): Student => ({
   id, name: id, parent_name: "P", parent_phone: "9876543210", subjects: [], batch_id: null,
@@ -52,6 +52,24 @@ describe("older dues", () => {
     const b = { ...st("b", 500, 20), created_at: "2026-08-01T00:00:00Z" };
     const rows = buildMonthRows([a, b], [], [], "2026-10-01", new Date(2026, 9, 21));
     expect(unpaidSorted(rows).map((r) => r.student.id)).toEqual(["b", "a"]);
+  });
+  it("payments clear the oldest month first, extra goes to the current month", () => {
+    const s = { ...st("a", 1000, 5, "2026-08-01"), created_at: "2026-08-01T00:00:00Z" };
+    const prior = [pay("2026-08-01", 400)];
+    expect(allocatePayment(s, prior, "2026-10-01", 2000)).toEqual([
+      { month: "2026-08-01", amount: 600 },
+      { month: "2026-09-01", amount: 1000 },
+      { month: "2026-10-01", amount: 400 },
+    ]);
+    expect(allocatePayment(s, prior, "2026-10-01", 3000).at(-1)).toEqual({ month: "2026-10-01", amount: 1400 });
+    expect(allocatePayment(s, prior, "2026-10-01", 300)).toEqual([{ month: "2026-08-01", amount: 300 }]);
+  });
+  it("reminder credit counts older-month payments too", () => {
+    const r = [{ id: "r", student_id: "a", month: "2026-10-01", sent_at: "2026-10-10T10:00:00Z" }];
+    expect(isAfterReminder({ ...pay("2026-08-01", 600), created_at: "2026-10-12T10:00:00Z" }, r)).toBe(true);
+  });
+  it("ordinals", () => {
+    expect([1, 2, 3, 4, 11, 12, 13, 21, 22, 23, 28].map(ordinal)).toEqual(["1st", "2nd", "3rd", "4th", "11th", "12th", "13th", "21st", "22nd", "23rd", "28th"]);
   });
   it("reminder mentions older dues, total and pay link", () => {
     const t = reminderText({ parent: "P", student: "Riya", amount: 1500, arrears: 3000, month: "2026-10-01", tutor: "Anita", payLink: "https://x/p/1?a=4500" });
