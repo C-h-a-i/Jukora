@@ -1,0 +1,136 @@
+export type PayMode = "cash" | "upi" | "other";
+
+export interface Student {
+  id: string;
+  name: string;
+  parent_name: string;
+  parent_phone: string;
+  subjects: string[];
+  batch_id: string | null;
+  monthly_fee: number;
+  due_day: number;
+  joining_date: string; // YYYY-MM-DD
+  active: boolean;
+}
+export interface Payment {
+  id: string;
+  student_id: string;
+  month: string; // YYYY-MM-01
+  amount: number;
+  paid_on: string;
+  mode: PayMode;
+  created_at: string;
+}
+export interface Reminder {
+  id: string;
+  student_id: string;
+  month: string;
+  sent_at: string;
+}
+
+const pad = (n: number) => String(n).padStart(2, "0");
+
+export function monthKey(d: Date): string {
+  return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-01`;
+}
+export function shiftMonth(key: string, delta: number): string {
+  const [y, m] = key.split("-").map(Number);
+  return monthKey(new Date(y, m - 1 + delta, 1));
+}
+export function monthLabel(key: string): string {
+  const [y, m] = key.split("-").map(Number);
+  return new Date(y, m - 1, 1).toLocaleDateString("en-IN", { month: "long", year: "numeric" });
+}
+export function todayISO(d = new Date()): string {
+  return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+}
+
+/** Fee owed for a month: only if the student had joined by the end of that month. */
+export function feeForMonth(s: Student, month: string): number {
+  const [y, m] = month.split("-").map(Number);
+  const lastDay = new Date(y, m, 0).getDate();
+  const monthEnd = `${y}-${pad(m)}-${pad(lastDay)}`;
+  return s.joining_date <= monthEnd ? s.monthly_fee : 0;
+}
+
+export type FeeStatus = "paid" | "partial" | "unpaid";
+export function feeStatus(fee: number, paid: number): FeeStatus {
+  if (paid >= fee) return "paid";
+  if (paid > 0) return "partial";
+  return "unpaid";
+}
+
+/** Days past the due date (negative = not due yet). */
+export function daysOverdue(month: string, dueDay: number, today: Date): number {
+  const [y, m] = month.split("-").map(Number);
+  const due = new Date(y, m - 1, dueDay);
+  const t = new Date(today.getFullYear(), today.getMonth(), today.getDate());
+  return Math.round((t.getTime() - due.getTime()) / 86400000);
+}
+
+export interface MonthRow {
+  student: Student;
+  fee: number;
+  paid: number;
+  pending: number;
+  status: FeeStatus;
+  overdueDays: number;
+  lastReminder: Reminder | null;
+}
+
+export function buildMonthRows(
+  students: Student[],
+  payments: Payment[],
+  reminders: Reminder[],
+  month: string,
+  today: Date,
+): MonthRow[] {
+  const rows: MonthRow[] = [];
+  for (const s of students) {
+    const sp = payments.filter((p) => p.student_id === s.id && p.month === month);
+    const paid = sp.reduce((a, p) => a + p.amount, 0);
+    if (!s.active && paid === 0) continue;
+    const fee = feeForMonth(s, month);
+    if (fee === 0 && paid === 0) continue;
+    const rs = reminders
+      .filter((r) => r.student_id === s.id && r.month === month)
+      .sort((a, b) => b.sent_at.localeCompare(a.sent_at));
+    rows.push({
+      student: s,
+      fee,
+      paid,
+      pending: Math.max(0, fee - paid),
+      status: feeStatus(fee, paid),
+      overdueDays: daysOverdue(month, s.due_day, today),
+      lastReminder: rs[0] ?? null,
+    });
+  }
+  return rows;
+}
+
+/** Unpaid/partial rows, most overdue first. */
+export function unpaidSorted(rows: MonthRow[]): MonthRow[] {
+  return rows
+    .filter((r) => r.pending > 0)
+    .sort((a, b) => b.overdueDays - a.overdueDays || b.pending - a.pending);
+}
+
+const WEEK = 7 * 86400000;
+/** A payment counts as "after reminder" if it was marked within 7 days after a reminder for the same student and month. */
+export function isAfterReminder(p: Payment, reminders: Reminder[]): boolean {
+  const t = new Date(p.created_at).getTime();
+  return reminders.some((r) => {
+    if (r.student_id !== p.student_id || r.month !== p.month) return false;
+    const s = new Date(r.sent_at).getTime();
+    return t >= s && t <= s + WEEK;
+  });
+}
+
+export function sumAfterReminders(payments: Payment[], reminders: Reminder[]): number {
+  return payments.filter((p) => isAfterReminder(p, reminders)).reduce((a, p) => a + p.amount, 0);
+}
+
+/** Payments whose marking date falls in a calendar month (for "this month" value stats). */
+export function paymentsMarkedIn(payments: Payment[], month: string): Payment[] {
+  return payments.filter((p) => monthKey(new Date(p.created_at)) === month);
+}
