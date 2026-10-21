@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { PLAN_PRICE } from "@/lib/config";
 import { Check, GraduationCap, History, MessageCircle, School, Receipt, BellRing, Smartphone, Wallet } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import hero from "@/assets/hero.jpg";
@@ -8,7 +9,7 @@ export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
       { title: "FeeBook — Get tuition fees paid on time" },
-      { name: "description", content: "FeeBook helps tuition teachers in India track fees and send polite WhatsApp reminders. ₹299/month, 7 days free." },
+      { name: "description", content: `FeeBook helps tuition teachers in India track fees and send polite WhatsApp reminders. ₹${PLAN_PRICE}/month, 7 days free.` },
       { property: "og:title", content: "FeeBook — Stop chasing fees. Get paid on time." },
       { property: "og:description", content: "Track tuition fees and send WhatsApp reminders and receipts in one tap. 7 days free." },
     ],
@@ -73,7 +74,7 @@ function Landing() {
       <section className="px-5 pb-16">
         <div className="mx-auto max-w-md space-y-5 rounded-3xl bg-hero p-8 text-center text-primary-foreground shadow-soft">
           <p className="text-sm uppercase tracking-widest opacity-80">Simple pricing</p>
-          <p className="font-display text-5xl font-extrabold">₹299<span className="text-lg font-semibold opacity-80">/month</span></p>
+          <p className="font-display text-5xl font-extrabold">₹{PLAN_PRICE}<span className="text-lg font-semibold opacity-80">/month</span></p>
           <ul className="space-y-2 text-left">
             {["First 7 days free", "No card needed to start", "Cancel anytime"].map((x) => (
               <li key={x} className="flex items-center gap-2"><Check className="size-5 text-accent" /> {x}</li>

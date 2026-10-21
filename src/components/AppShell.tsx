@@ -1,4 +1,5 @@
 import { Link, useNavigate } from "@tanstack/react-router";
+import { PLAN_PRICE } from "@/lib/config";
 import { Home, Users, Send, Settings, Loader2 } from "lucide-react";
 import { useEffect, type ReactNode } from "react";
 import { useAppData } from "@/lib/app-data";
@@ -79,7 +80,7 @@ function PlanBanner() {
             ? `Your free trial ends in ${access.daysLeft} day${access.daysLeft === 1 ? "" : "s"}.`
             : `Free trial: ${access.daysLeft} days left`}
         </span>
-        {urgent && <Link to="/pay" className="shrink-0 font-bold underline">Pay ₹299</Link>}
+        {urgent && <Link to="/pay" className="shrink-0 font-bold underline">Pay ₹{PLAN_PRICE}</Link>}
       </div>
     );
   }

@@ -15,7 +15,7 @@ Built for two kinds of users: independent home tutors with a handful of students
 - **Receipts**: send a formatted receipt on WhatsApp after marking a payment, including partial payments and balance due
 - **"Remind all" flow**: step through every pending parent one after another
 - **Value tracking**: shows how much was collected within 7 days of a reminder, so tutors can see what the app earns them
-- **Subscriptions**: 7-day free trial, then ₹299/month paid by UPI with manual verification through an admin panel
+- **Subscriptions**: 7-day free trial, then ₹199/month paid by UPI with manual verification through an admin panel
 
 ## How it works
 

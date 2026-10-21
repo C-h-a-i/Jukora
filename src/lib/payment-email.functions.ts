@@ -1,4 +1,5 @@
 import { createServerFn } from "@tanstack/react-start";
+import { PLAN_PRICE } from "@/lib/config";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import { ADMIN_EMAIL } from "./config";
 
@@ -39,7 +40,7 @@ export const emailPaymentScreenshot = createServerFn({ method: "POST" })
 
     const boundary = `fb_${crypto.randomUUID()}`;
     const body = [
-      `New FeeBook payment of ₹299 submitted.`,
+      `New FeeBook payment of ₹${PLAN_PRICE} submitted.`,
       ``,
       `Name: ${name}`,
       `Email: ${email}`,
