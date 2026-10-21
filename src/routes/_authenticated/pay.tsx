@@ -61,7 +61,7 @@ function PayPage() {
       <div className="space-y-4">
         <Card className="space-y-4 text-center">
           {qr ? (
-            <img src={qr} alt={`UPI QR code for ₹${PLAN_PRICE}`} className="mx-auto w-56 rounded-xl border bg-white p-2" />
+            <img src={qr} alt={`UPI QR code for ₹${PLAN_PRICE}`} width={224} height={224} decoding="async" className="mx-auto w-56 rounded-xl border bg-white p-2" />
           ) : (
             <div className="mx-auto size-56 animate-pulse rounded-xl bg-secondary" />
           )}

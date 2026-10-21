@@ -206,7 +206,7 @@ export function StickyActions({ top, q }: { top: TutorCard | undefined; q: Match
             {r.compare(list.length)}
           </Button>
           {target?.enquiry_phone && (
-            <Button asChild className="h-11 flex-1 bg-[#1f9d55] text-white hover:bg-[#1a8549]">
+            <Button asChild variant="whatsapp" className="h-11 flex-1">
               <a href={waLink(target.enquiry_phone, enquiryText(t, lang, target, q))} target="_blank" rel="noopener noreferrer">
                 <MessageCircle className="size-4" aria-hidden />
                 <span className="truncate">

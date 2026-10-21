@@ -2,7 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { PLAN_PRICE, SITE_URL } from "@/lib/config";
 import { Check, GraduationCap, History, MessageCircle, School, Receipt, BellRing, Smartphone, Wallet } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import hero from "@/assets/hero.jpg";
+import hero from "@/assets/hero.webp";
 import { LegalFooter } from "@/components/LegalPage";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 import { useT } from "@/lib/i18n";
@@ -27,7 +27,7 @@ function Landing() {
   return (
     <div className="min-h-screen">
       <header className="mx-auto flex max-w-5xl items-center justify-between gap-2 px-5 py-4">
-        <Link to="/" className="font-display text-xl font-bold text-primary">FeeBook</Link>
+        <Link to="/" className="inline-flex min-h-11 items-center font-display text-xl font-bold text-primary">FeeBook</Link>
         <div className="flex items-center gap-1">
           <LanguageSwitcher />
           <Button asChild variant="ghost" size="sm"><Link to="/auth">{t.signIn}</Link></Button>
@@ -43,7 +43,7 @@ function Landing() {
             <p className="text-sm text-muted-foreground">{t.trialNote}</p>
           </div>
         </div>
-        <img src={hero} alt={t.heroAlt} width={1024} height={1024} className="w-full rounded-3xl shadow-soft" />
+        <img src={hero} alt={t.heroAlt} width={1024} height={1024} decoding="async" className="w-full rounded-3xl shadow-soft" />
       </section>
 
       <section className="bg-card py-12">

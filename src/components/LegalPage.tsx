@@ -1,3 +1,4 @@
+import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 import { Link } from "@tanstack/react-router";
 import type { ReactNode } from "react";
 import { useT } from "@/lib/i18n";
@@ -7,9 +8,10 @@ export function LegalPage({ title, updated, children }: { title: string; updated
   return (
     <div className="min-h-screen">
       <header className="mx-auto flex max-w-3xl items-center justify-between px-5 py-4">
-        <Link to="/" className="font-display text-xl font-bold text-primary">
+        <Link to="/" className="inline-flex min-h-11 items-center font-display text-xl font-bold text-primary">
           FeeBook
         </Link>
+        <LanguageSwitcher />
       </header>
       <main className="mx-auto max-w-3xl px-5 pb-16">
         <h1 className="text-3xl font-extrabold">{title}</h1>

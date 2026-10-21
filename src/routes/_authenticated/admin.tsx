@@ -68,7 +68,7 @@ function AdminPage() {
               <p className="text-xs text-muted-foreground">{fmtDateTime(p.created_at)} · ₹{p.amount}</p>
               {p.url && (
                 <a href={p.url} target="_blank" rel="noreferrer">
-                  <img src={p.url} alt="Payment screenshot" className="max-h-64 rounded-lg border" />
+                  <img src={p.url} alt="Payment screenshot" loading="lazy" decoding="async" className="max-h-64 rounded-lg border" />
                 </a>
               )}
               <div className="grid grid-cols-2 gap-2 pt-1">

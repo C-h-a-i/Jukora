@@ -309,6 +309,51 @@ Migration: `0020_reviews.sql`.
 
 ---
 
+## Phase 8: Design system, accessibility and speed
+
+The look stays warm and calm (cream background, deep teal, Sora headings, Manrope text, Noto
+Kannada/Devanagari), but it's now one consistent system that passes accessibility checks.
+
+**One set of tokens** in `src/styles.css`: colours, radius, two shadows (`shadow-soft`,
+`shadow-lift`), a 44px tap size (`tap` utility), motion timing, plus Tailwind/shadcn mappings.
+Components use these instead of one-off colours (e.g. the results page's hard-coded green
+WhatsApp button now uses the shared `whatsapp` style).
+
+**Contrast (WCAG AA).** Every main text/background pair was measured. Four failed and were
+darkened slightly:
+| Pair | Before | After |
+|---|---|---|
+| Green "verified" text on its light green background | 3.9 : 1 | 5.3 : 1 |
+| White text on the WhatsApp button | 3.3 : 1 | 5.0 : 1 |
+| Green text on the page background | 4.3 : 1 | 5.8 : 1 |
+| Red (delete/error) text on the page background | 4.5 : 1 | 5.3 : 1 |
+
+**Touch and keyboard.**
+- Every button is at least 44px tall (the small button size went from 36px to 44px). The
+  language switcher, logo link and filter chips were enlarged too. An automated check on the
+  tutor page finds no tappable element under 40px.
+- A clear focus outline appears for keyboard users on every link, button and field.
+- Inputs have labels (the school/society search box gained one); star ratings, tags and level
+  choices announce their selected state to screen readers.
+- `<html lang>` follows the chosen language, and Kannada/Hindi text gets extra line height.
+
+**Motion.** Skeleton placeholders replace spinners on signed-in screens, the tutor editor and the
+pay page. With "reduce motion" switched on in the phone's settings, all animations and smooth
+scrolling are turned off.
+
+**Speed on slow networks.**
+- `useTutorProfile` moved from the editor's route file to `src/lib/tutor-profile.ts`, so Home and
+  Fees no longer pull in the whole editor (each route is its own download).
+- Images have fixed sizes (no layout jumps); result cards and admin screenshots load lazily; the
+  tutor photo on their page loads first.
+- The `/for-tutors` hero image is now WebP (175 KB → 100 KB).
+
+**Language switcher on every parent page**, now including privacy, terms and the parent pay page
+(which starts in the tutor's chosen language and can be switched). Parents never need an account,
+and there are no pre-ticked boxes or hidden costs.
+
+---
+
 ## Notes on migration history (not rewritten)
 
 These are documented rather than "fixed", because rewriting already-applied history would

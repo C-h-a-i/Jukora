@@ -9,7 +9,7 @@ import { InstallCard } from "@/components/InstallApp";
 import { MatchingLeads } from "@/components/MatchingLeads";
 import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
-import { useTutorProfile } from "./profile";
+import { useTutorProfile } from "@/lib/tutor-profile";
 import { useAppData } from "@/lib/app-data";
 import { SITE_URL } from "@/lib/config";
 import { buildMonthRows, monthKey } from "@/lib/fees";

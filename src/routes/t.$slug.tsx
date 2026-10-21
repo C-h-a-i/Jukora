@@ -134,7 +134,7 @@ function TutorPage() {
         <div className="-mt-12 space-y-3 px-5 pb-5">
           <div className="size-24 overflow-hidden rounded-full border-4 border-card bg-secondary">
             {p.photo_url ? (
-              <img src={p.photo_url} alt={p.name} width={96} height={96} className="size-full object-cover" />
+              <img src={p.photo_url} alt={p.name} width={96} height={96} decoding="async" fetchPriority="high" className="size-full object-cover" />
             ) : (
               <div className="flex size-full items-center justify-center font-display text-3xl font-bold text-primary" aria-hidden>
                 {p.name.slice(0, 1).toUpperCase()}
@@ -357,7 +357,7 @@ function Shell({ children }: { children: ReactNode }) {
   return (
     <div className="min-h-screen bg-background">
       <header className="mx-auto flex max-w-xl items-center justify-between gap-2 px-4 py-3">
-        <Link to="/" className="font-display text-xl font-bold text-primary">
+        <Link to="/" className="inline-flex min-h-11 items-center font-display text-xl font-bold text-primary">
           FeeBook
         </Link>
         <LanguageSwitcher />

@@ -39,7 +39,7 @@ function Home() {
   return (
     <div className="min-h-screen bg-background">
       <header className="mx-auto flex max-w-3xl items-center justify-between gap-2 px-4 py-3">
-        <Link to="/" className="font-display text-xl font-bold text-primary">
+        <Link to="/" className="inline-flex min-h-11 items-center font-display text-xl font-bold text-primary">
           FeeBook
         </Link>
         <LanguageSwitcher />

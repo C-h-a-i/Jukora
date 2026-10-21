@@ -90,6 +90,7 @@ export function PlacePicker({
             else if (value) onChange(null);
           }}
           placeholder={placeholder}
+          aria-label={placeholder}
           className={`${compact ? "h-11" : "h-14 text-base"} pl-10 pr-10`}
           role="combobox"
           aria-expanded={showList}

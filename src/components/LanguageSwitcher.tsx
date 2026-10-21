@@ -12,7 +12,7 @@ export function LanguageSwitcher({ className = "" }: { className?: string }) {
           type="button"
           onClick={() => setUILang(l.code)}
           aria-pressed={lang === l.code}
-          className={`rounded-full px-3 py-1.5 font-semibold transition ${
+          className={`min-h-10 min-w-11 rounded-full px-3 font-semibold transition ${
             lang === l.code ? "bg-primary text-primary-foreground" : "text-muted-foreground"
           }`}
         >

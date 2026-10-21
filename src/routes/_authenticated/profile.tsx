@@ -12,7 +12,9 @@ import { Switch } from "@/components/ui/switch";
 import { Textarea } from "@/components/ui/textarea";
 import { Progress } from "@/components/ui/progress";
 import { PlacePicker } from "@/components/PlacePicker";
+import { PageSkeleton } from "@/components/PageSkeleton";
 import { useAppData } from "@/lib/app-data";
+import { PROFILE_KEY, pageUrl, useTutorProfile } from "@/lib/tutor-profile";
 import { cleanPhone, isValidPhone, rupees } from "@/lib/format";
 import { downloadBlob, renderOgImage, renderPoster, type PosterInput } from "@/lib/poster";
 import { useT } from "@/lib/i18n";
@@ -42,27 +44,6 @@ export const Route = createFileRoute("/_authenticated/profile")({
   head: () => ({ meta: [{ title: "My public page — FeeBook" }] }),
   component: ProfilePage,
 });
-
-const PROFILE_KEY = ["tutor-profile"];
-
-/** The signed-in tutor's public page settings (null = not created yet). */
-export function useTutorProfile() {
-  return useQuery({
-    queryKey: PROFILE_KEY,
-    queryFn: async () => {
-      const { data: u } = await supabase.auth.getUser();
-      if (!u.user) return null;
-      const { data, error } = await supabase.from("tutor_profiles").select("*").eq("user_id", u.user.id).maybeSingle();
-      if (error) throw error;
-      return (data as TutorProfile | null) ?? null;
-    },
-  });
-}
-
-export function pageUrl(slug: string) {
-  const origin = typeof window !== "undefined" ? window.location.origin : "https://getfeebook.in";
-  return `${origin}/t/${slug}`;
-}
 
 function ProfilePage() {
   const { data } = useAppData();
@@ -269,9 +250,7 @@ function ProfilePage() {
   return (
     <AppShell title={pf.editorTitle}>
       {q.isLoading || !data ? (
-        <div className="flex justify-center py-20 text-muted-foreground">
-          <Loader2 className="size-6 animate-spin" />
-        </div>
+<PageSkeleton blocks={[140, 90, 260, 200]} />
       ) : (
         <div className="space-y-4 pb-24">
           {/* Status + share */}
@@ -362,7 +341,7 @@ function ProfilePage() {
             <div className="flex items-center gap-4">
               <div className="size-20 shrink-0 overflow-hidden rounded-full border bg-secondary">
                 {p.photo_url ? (
-                  <img src={p.photo_url} alt="" className="size-full object-cover" />
+                  <img src={p.photo_url} alt="" width={80} height={80} decoding="async" className="size-full object-cover" />
                 ) : (
                   <div className="flex size-full items-center justify-center font-display text-2xl font-bold text-primary">
                     {(name || "?").slice(0, 1).toUpperCase()}

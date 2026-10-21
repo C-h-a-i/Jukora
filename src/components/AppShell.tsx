@@ -1,7 +1,8 @@
 import { Link, useNavigate } from "@tanstack/react-router";
 import { PLAN_PRICE } from "@/lib/config";
-import { Home, Inbox, IndianRupee, Users, Settings, Loader2 } from "lucide-react";
+import { Home, Inbox, IndianRupee, Users, Settings } from "lucide-react";
 import { useEffect, type ReactNode } from "react";
+import { PageSkeleton } from "@/components/PageSkeleton";
 import { useAppData } from "@/lib/app-data";
 import { fmtDate } from "@/lib/format";
 import { useT, type Dict } from "@/lib/i18n";
@@ -42,9 +43,7 @@ export function AppShell({ title, children, action }: { title: string; children:
       {data && <PlanBanner />}
       <main className="px-4 pt-4">
         {isLoading ? (
-          <div className="flex justify-center py-20 text-muted-foreground">
-            <Loader2 className="size-6 animate-spin" />
-          </div>
+<PageSkeleton />
         ) : error ? (
           <p className="py-10 text-center text-destructive">{t.couldNotLoad}</p>
         ) : (

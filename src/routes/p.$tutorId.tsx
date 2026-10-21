@@ -5,7 +5,7 @@ import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import { rupees, upiLink } from "@/lib/format";
-import { isLang, PAY_PAGE } from "@/lib/lang";
+import { isLang, LANGS, PAY_PAGE } from "@/lib/lang";
 
 // Public page that parents open from a WhatsApp reminder.
 // The link carries only the amount and a short note; the tutor's name and UPI ID
@@ -51,13 +51,33 @@ function PayFeePage() {
   return (
     <div className="min-h-screen bg-background px-4 py-8" lang={lang}>
       <div className="mx-auto max-w-md space-y-4">
+        {/* Language: starts in the tutor's message language, the parent can switch. */}
+        <div role="group" aria-label="Language / ಭಾಷೆ / भाषा" className="flex justify-end">
+          <div className="inline-flex rounded-full border bg-card p-0.5 text-sm">
+            {LANGS.map((x) => (
+              <Link
+                key={x.code}
+                to="/p/$tutorId"
+                params={{ tutorId }}
+                search={{ a: amount, n: note, l: x.code }}
+                replace
+                aria-current={lang === x.code ? "true" : undefined}
+                className={`inline-flex min-h-10 min-w-11 items-center justify-center rounded-full px-3 font-semibold ${
+                  lang === x.code ? "bg-primary text-primary-foreground" : "text-muted-foreground"
+                }`}
+              >
+                {x.code === "en" ? "EN" : x.native}
+              </Link>
+            ))}
+          </div>
+        </div>
         {!UUID.test(tutorId) || (!q.isLoading && !info) ? (
           <div className="rounded-3xl border bg-card p-6 text-center">
             <p className="font-display text-lg font-bold">{t.invalidTitle}</p>
             <p className="mt-2 text-sm text-muted-foreground">{t.invalidBody}</p>
           </div>
         ) : q.isLoading ? (
-          <p className="text-center text-muted-foreground">{t.loading}</p>
+          <div className="h-72 animate-pulse rounded-3xl bg-muted motion-reduce:animate-none" aria-busy="true" aria-label={t.loading} />
         ) : (
           info && (
             <>
