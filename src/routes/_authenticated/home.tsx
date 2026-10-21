@@ -3,6 +3,7 @@ import { useMemo, useState } from "react";
 import { History, Sparkles, Send } from "lucide-react";
 import { AppShell, Card } from "@/components/AppShell";
 import { InstallCard } from "@/components/InstallApp";
+import { useTutorProfile } from "./profile";
 import { useT } from "@/lib/i18n";
 import { MonthSwitcher, PaymentSheet, ReminderButton, overdueText, StatusPill } from "@/components/fee-actions";
 import { Button } from "@/components/ui/button";
@@ -18,6 +19,7 @@ export const Route = createFileRoute("/_authenticated/home")({
 function HomePage() {
   const { data, usesBatches } = useAppData();
   const { t, locale } = useT();
+  const tp = useTutorProfile();
   const [month, setMonth] = useState(monthKey(new Date()));
   const [paying, setPaying] = useState<MonthRow | null>(null);
   const guard = useWriteGuard();
@@ -105,6 +107,16 @@ function HomePage() {
                 ))}
               </div>
             ))
+          )}
+
+          {!tp.isLoading && !tp.data?.published && (data?.students.length ?? 0) > 0 && (
+            <Card className="space-y-2 bg-primary-soft">
+              <p className="text-sm">
+                <b>{t.pf.homeCard[0]}</b>
+                {t.pf.homeCard[1]}
+              </p>
+              <Button asChild size="sm"><Link to="/profile">{t.pf.createPage}</Link></Button>
+            </Card>
           )}
 
           {view.afterRem > 0 && (

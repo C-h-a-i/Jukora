@@ -13,6 +13,8 @@ export interface Student {
   active: boolean;
   created_at?: string; // when the student was added to FeeBook
   message_language?: string | null; // null = tutor's default
+  school?: string | null;
+  society?: string | null;
   /** "From this month on, the fee is X", sorted by from_month. Empty = monthly_fee applies to every month. */
   fee_history?: FeeChange[];
 }

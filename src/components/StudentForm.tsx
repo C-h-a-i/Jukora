@@ -41,6 +41,8 @@ export function StudentForm({ open, onOpenChange, student }: { open: boolean; on
       due_day: s ? String(s.due_day) : "5",
       joining_date: s?.joining_date ?? todayISO(),
       message_language: s?.message_language ?? "",
+      school: s?.school ?? "",
+      society: s?.society ?? "",
     };
   }
   const set = (k: keyof typeof f) => (e: ChangeEvent<HTMLInputElement | HTMLSelectElement>) => setF({ ...f, [k]: e.target.value });
@@ -63,6 +65,8 @@ export function StudentForm({ open, onOpenChange, student }: { open: boolean; on
       monthly_fee: Math.round(fee),
       due_day: due,
       joining_date: f.joining_date,
+      school: f.school.trim() || null,
+      society: f.society.trim() || null,
       // Only send the language when one is chosen (or cleared on an existing student).
       ...(f.message_language || student?.message_language ? { message_language: f.message_language || null } : {}),
     };
@@ -140,6 +144,21 @@ export function StudentForm({ open, onOpenChange, student }: { open: boolean; on
               </select>
             </Field>
           )}
+          <div className="grid grid-cols-2 gap-3">
+            <Field label={t.pf.school}>
+              <Input value={f.school} onChange={set("school")} placeholder={t.pf.schoolPh} className="h-11" maxLength={100} list="fb-schools" />
+            </Field>
+            <Field label={t.pf.studentSociety}>
+              <Input value={f.society} onChange={set("society")} className="h-11" maxLength={100} list="fb-societies" />
+            </Field>
+          </div>
+          {/* Suggest names already used, so the same school is spelled the same way. */}
+          <datalist id="fb-schools">
+            {[...new Set((data?.students ?? []).map((x) => x.school).filter(Boolean))].map((v) => <option key={v!} value={v!} />)}
+          </datalist>
+          <datalist id="fb-societies">
+            {[...new Set((data?.students ?? []).map((x) => x.society).filter(Boolean))].map((v) => <option key={v!} value={v!} />)}
+          </datalist>
           <Field label={t.messagesIn}>
             <select value={f.message_language} onChange={set("message_language")} className="h-11 w-full rounded-md border bg-card px-3">
               <option value="">

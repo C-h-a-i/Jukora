@@ -2,7 +2,7 @@ import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { PLAN_PRICE } from "@/lib/config";
 import { useQueryClient } from "@tanstack/react-query";
 import { useEffect, useState } from "react";
-import { BarChart3, ShieldCheck, Trash2 } from "lucide-react";
+import { BarChart3, Globe, ShieldCheck, Trash2 } from "lucide-react";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 import { AppShell, Card } from "@/components/AppShell";
@@ -99,6 +99,7 @@ function SettingsPage() {
             )}
           </Card>
 
+          <Button asChild className="w-full justify-start"><Link to="/profile"><Globe /> {t.pf.navTitle}</Link></Button>
           <InstallSetting />
           <Button asChild variant="outline" className="w-full justify-start"><Link to="/summary"><BarChart3 /> {t.monthlySummary}</Link></Button>
           {data.isAdmin && (
