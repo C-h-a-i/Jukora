@@ -9,6 +9,8 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { useAppData, useRefresh } from "@/lib/app-data";
 import { PLAN_PRICE, UPI_ID, UPI_PAYEE_NAME, UPI_QR_URL } from "@/lib/config";
+import { useServerFn } from "@tanstack/react-start";
+import { emailPaymentScreenshot } from "@/lib/payment-email.functions";
 
 export const Route = createFileRoute("/_authenticated/pay")({
   head: () => ({ meta: [{ title: "Pay ₹199 — FeeBook" }] }),
@@ -19,27 +21,26 @@ function PayPage() {
   const { data } = useAppData();
   const refresh = useRefresh();
   const navigate = useNavigate();
-  const [utr, setUtr] = useState("");
+  const sendEmail = useServerFn(emailPaymentScreenshot);
   const [file, setFile] = useState<File | null>(null);
   const [busy, setBusy] = useState(false);
   const upiLink = `upi://pay?pa=${encodeURIComponent(UPI_ID)}&pn=${encodeURIComponent(UPI_PAYEE_NAME)}&am=${PLAN_PRICE}&cu=INR&tn=FeeBook`;
 
   async function submit() {
-    if (utr.trim().length < 6) { toast.error("Enter the UTR / transaction ID"); return; }
+    if (!file) { toast.error("Please add your payment screenshot"); return; }
     if (!data) return;
     setBusy(true);
-    let path: string | null = null;
-    if (file) {
-      path = `${data.userId}/${Date.now()}-${file.name.replace(/[^\w.]/g, "_")}`;
-      const up = await supabase.storage.from("payment-proofs").upload(path, file);
-      if (up.error) {
-        setBusy(false);
-        { toast.error("Screenshot upload failed. Try a smaller image or skip it."); return; }
-      }
+    const path = `${data.userId}/${Date.now()}-${file.name.replace(/[^\w.]/g, "_")}`;
+    const up = await supabase.storage.from("payment-proofs").upload(path, file);
+    if (up.error) {
+      setBusy(false);
+      toast.error("Screenshot upload failed. Try a smaller image.");
+      return;
     }
-    const { error } = await supabase.rpc("submit_subscription_payment", { _utr: utr.trim(), _screenshot_path: path ?? "" });
+    const { error } = await supabase.rpc("submit_subscription_payment", { _utr: "", _screenshot_path: path });
+    if (error) { setBusy(false); toast.error(error.message); return; }
+    try { await sendEmail({ data: { path } }); } catch (e) { console.error(e); }
     setBusy(false);
-    if (error) { toast.error(error.message); return; }
     toast.success("Thank you! You have full access while we verify.");
     await refresh();
     navigate({ to: "/settings" });
@@ -70,16 +71,12 @@ function PayPage() {
           <Button asChild variant="outline" className="w-full sm:hidden"><a href={upiLink}>Open UPI app</a></Button>
         </Card>
         <Card className="space-y-4">
-          <p className="text-sm">Pay ₹199 using any UPI app, then enter the UTR / transaction ID below.</p>
+          <p className="text-sm">Pay ₹199 using any UPI app, then upload the payment screenshot below.</p>
           <div className="space-y-1.5">
-            <Label htmlFor="utr">UTR / transaction ID</Label>
-            <Input id="utr" value={utr} onChange={(e) => setUtr(e.target.value)} className="h-12" placeholder="e.g. 429812345678" />
-          </div>
-          <div className="space-y-1.5">
-            <Label htmlFor="shot">Payment screenshot (optional)</Label>
+            <Label htmlFor="shot">Payment screenshot</Label>
             <Input id="shot" type="file" accept="image/*" onChange={(e) => setFile(e.target.files?.[0] ?? null)} />
           </div>
-          <Button size="lg" className="w-full" disabled={busy} onClick={submit}>{busy ? "Submitting…" : "Submit payment"}</Button>
+          <Button size="lg" className="w-full" disabled={busy || !file} onClick={submit}>{busy ? "Submitting…" : "Submit payment"}</Button>
         </Card>
       </div>
     </AppShell>
