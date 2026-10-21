@@ -1,79 +1,89 @@
-# FeeBook Tutor
+# FeeBook
 
-Build a mobile-first web app called "FeeBook" that helps tuition teachers in India collect fees on time. It serves two kinds of users: independent home tutors (teaching a handful of students, often with different fees per student) and small tuition centres (with batches). Most users are non-technical and use their phones, so design for small screens first, keep it clean, friendly, and fast, and use simple English.
+**Fee tracking and WhatsApp reminders for tuition teachers in India.**
 
-1. Landing page (public)
-- Headline: "Stop chasing fees. Get paid on time."
-- Short explanation of what FeeBook does, with sections for independent tutors and tuition centres.
-- Pricing: ₹199/month, first 7 days free, no card needed to start, cancel anytime.
-- Value line: "Recover just one late fee and FeeBook pays for itself for months."
-- Clear "Start free trial" button.
+Tuition teachers in India collect fees in cash and UPI, track them in notebooks, and chase parents one WhatsApp message at a time. FeeBook replaces that with a mobile-first web app: see who hasn't paid at a glance, send a polite reminder in one tap, and let parents pay instantly through a UPI link with the exact amount filled in.
 
-2. Sign up and onboarding
-- Email and password login.
-- During onboarding, ask: "I'm an independent tutor" or "I run a tuition centre".
-- Independent tutors: batches are optional and hidden by default; students can be added directly.
-- Tuition centres: batches are shown and used for grouping.
-- Each user sees only their own data. Enforce row-level security on every table.
+Built for two kinds of users: independent home tutors with a handful of students, and small tuition centres that run batches.
 
-3. Students
-- Fields: student name, parent name, parent WhatsApp number (10-digit Indian), subject(s), batch (optional), monthly fee in rupees (can differ per student), fee due day of month (default 5th), joining date, active/inactive.
-- Add, edit, search, filter, and deactivate students.
+## Features
 
-4. Fee tracking
-- For each student and month, mark as paid with amount, date, and payment mode (Cash / UPI / Other). Support partial payments.
-- Home dashboard for the current month: expected, collected, pending, and a list of unpaid students sorted by how overdue they are (grouped by batch if batches are used).
-- Month switcher to view history.
+- **Fee dashboard**: expected, collected and pending for any month, with unpaid students sorted by who owes the most months and who is most overdue
+- **One-tap WhatsApp reminders**: polite, prefilled messages to parents using `wa.me` links (no paid WhatsApp API)
+- **UPI pay links**: each reminder links to a public page that opens the parent's UPI app with the tutor's UPI ID and the amount filled in
+- **Older dues carry-forward**: unpaid earlier months are added to reminders automatically, counted only from when a student was added (so untracked history never shows up as fake dues)
+- **Receipts**: send a formatted receipt on WhatsApp after marking a payment, including partial payments and balance due
+- **"Remind all" flow**: step through every pending parent one after another
+- **Value tracking**: shows how much was collected within 7 days of a reminder, so tutors can see what the app earns them
+- **Subscriptions**: 7-day free trial, then ₹199/month paid by UPI with manual verification through an admin panel
 
-5. WhatsApp reminders and receipts (no paid API; use wa.me links with +91)
-- "Send reminder" button next to each unpaid student opens WhatsApp with a polite prefilled message: "Namaste [parent name], this is a gentle reminder that [student name]'s tuition fee of ₹[amount] for [month] is pending. Kindly pay at your convenience. Thank you! – [tutor name]"
-- A "Remind all pending" screen that lists unpaid students one after another, so the user can tap through and send each reminder quickly.
-- When a payment is marked, offer "Send receipt" which opens WhatsApp with a neat receipt message: student name, month, amount, date, payment mode, and tutor name.
-- Track which reminders were sent and when.
+## How it works
 
-6. Value tracking (important: this justifies the price)
-- On the dashboard, show "Collected after reminders this month: ₹X", counting payments marked within 7 days after a reminder was sent.
-- A simple monthly summary: total collected, number of reminders sent, and amount collected after reminders, plus a lifetime "FeeBook has helped you collect ₹X" figure.
+```mermaid
+flowchart LR
+    T[Tutor's phone] -->|React app| A[FeeBook web app]
+    A -->|Supabase client, signed in| DB[(Postgres + Row Level Security)]
+    A -->|wa.me link with message| W[WhatsApp]
+    W -->|parent taps pay link| P[Public pay page /p/:tutorId]
+    P -->|get_pay_info: name + UPI ID only| DB
+    P -->|upi:// deep link| U[Parent's UPI app]
+```
 
-7. Trial and subscription (manual UPI payments)
+## Security design
 
-- New accounts get a 7-day free trial with full access, starting from signup.
+The app holds parents' phone numbers and payment records, so access rules are enforced in the database rather than only in the UI:
 
-- Show a small banner with days left in the trial, and a reminder 2 days before it ends.
+- **Row Level Security on every table**: each tutor can only read and write their own students, batches, payments and reminders, and rows can only reference that tutor's own students and batches.
+- **Read-only after the plan ends**: a `can_write()` check inside the insert/update/delete policies means an expired account truly can't edit data, even by calling the API directly.
+- **Subscriptions can't be self-upgraded**: users have no direct write access to subscription rows. Payments go through `security definer` functions, admin approval is checked with `has_role()`, only one payment can be pending at a time, and there's no free grace period right after a rejected payment.
+- **Minimal public surface**: the parent pay page reads only a tutor's display name and UPI ID through a single function. The link carries just the amount and a note, so it can't be edited to send money to someone else.
+- **Private storage**: payment screenshots live in a private bucket, readable only by the uploader and the admin.
 
-- After the trial or a paid month ends, the user can still view their data but cannot add or edit anything until they pay. Show a friendly paywall: "Continue for ₹199/month," with their personal value stats from section 6.
+## Tech stack
 
-- Payment page: show my UPI QR code image and UPI ID (I will upload the QR image), the amount ₹199, and the steps: "Pay ₹199 using any UPI app, then enter the UTR / transaction ID below." Include an optional screenshot upload.
+| Layer | Tools |
+| --- | --- |
+| Frontend | React 19, TypeScript, TanStack Router + Start, TanStack Query |
+| UI | Tailwind CSS, shadcn/ui (Radix), lucide icons |
+| Backend | Supabase (Postgres, Auth, Storage, RLS, SQL functions) |
+| Testing | Vitest |
+| Tooling | Vite, ESLint, Prettier; built with Lovable and Claude |
 
-- After submitting, the account status becomes "payment pending" and the user gets full access for 48 hours while I verify.
+## Project structure
 
-- Admin page, visible only to my admin account: a list of pending payments with user name, email, UTR, screenshot, and date. One button to "Approve" (activates the account for 30 days from approval) and one to "Reject" (returns the user to the paywall with a message to contact support).
+```
+src/
+  lib/fees.ts          fee status, overdue days, older dues, reminder value math
+  lib/subscription.ts  trial / pending / active / expired access rules
+  lib/format.ts        rupee formatting, WhatsApp and UPI link builders
+  routes/              pages (landing, auth, dashboard, students, remind, pay page, admin)
+  components/          shared UI and fee actions
+  test/rules.test.ts   tests for the business rules above
+drizzle/migrations/    database schema, RLS policies and SQL functions
+```
 
-- Store subscription status (trial / pending / active / expired), dates, and payment history per user.
+Business rules live in `src/lib` and are kept out of the UI so they can be unit tested.
 
-- Settings page shows plan status and the date the current paid month ends, with a "Renew" button that leads to the payment page.
-
-- Show a renewal reminder banner 3 days before a paid month ends.
-
-Use rupee formatting everywhere. Do not add attendance, analytics, or features beyond those listed.
-
-This project was built with [Lovable](https://lovable.dev).
-
-## Build with Lovable
-
-Continue developing this project in the [Lovable editor](https://lovable.dev/projects/7d1004f8-0e29-4a91-bed0-b5ae14ea4867).
-
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: every change made in Lovable is committed straight to this repository.
-- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
-
-## Development
-
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
+## Running locally
 
 ```sh
-git clone <this-repository-url>
-cd <repository-name>
-npm i
-npm run dev
+git clone https://github.com/C-h-a-i/feebook-tutor.git
+cd feebook-tutor
+npm install
+npm run dev     # start the dev server
+npm test        # run the tests
 ```
+
+You'll need a Supabase project with the migrations in `drizzle/migrations/` applied, and its URL and publishable key in `.env`.
+
+## Roadmap
+
+Next features will be decided by feedback from tutors using it. Current ideas:
+
+- Messages in Kannada and Hindi
+- Monthly report export (PDF / Excel)
+- Automatic UPI Autopay subscriptions once there are enough paying users
+
+## About
+
+Built by Chaitanya Assudani, first-year B.Tech CSE student at PES University, Bengaluru, as a real product for local tuition teachers.
