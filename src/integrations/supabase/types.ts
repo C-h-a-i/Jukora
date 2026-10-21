@@ -286,7 +286,10 @@ export type Database = {
       can_write: { Args: { _uid: string }; Returns: boolean }
       get_pay_info: {
         Args: { _tutor: string }
-        Returns: { name: string; upi_id: string }[]
+        Returns: {
+          name: string
+          upi_id: string
+        }[]
       }
       has_role: {
         Args: {
