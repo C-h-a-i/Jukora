@@ -113,35 +113,35 @@ export type Database = {
       }
       profiles: {
         Row: {
-          photo_key: string
           batches_enabled: boolean
           created_at: string
           email: string | null
           full_name: string
           id: string
           message_language: string
+          photo_key: string
           upi_id: string | null
           user_type: string | null
         }
         Insert: {
-          photo_key?: string
           batches_enabled?: boolean
           created_at?: string
           email?: string | null
           full_name?: string
           id: string
           message_language?: string
+          photo_key?: string
           upi_id?: string | null
           user_type?: string | null
         }
         Update: {
-          photo_key?: string
           batches_enabled?: boolean
           created_at?: string
           email?: string | null
           full_name?: string
           id?: string
           message_language?: string
+          photo_key?: string
           upi_id?: string | null
           user_type?: string | null
         }
@@ -179,39 +179,66 @@ export type Database = {
           },
         ]
       }
+      retention_archive: {
+        Row: {
+          archived_at: string
+          completed: boolean
+          id: number
+          listed: boolean
+          paid_months: string[]
+          user_id: string
+        }
+        Insert: {
+          archived_at?: string
+          completed?: boolean
+          id?: never
+          listed?: boolean
+          paid_months: string[]
+          user_id: string
+        }
+        Update: {
+          archived_at?: string
+          completed?: boolean
+          id?: never
+          listed?: boolean
+          paid_months?: string[]
+          user_id?: string
+        }
+        Relationships: []
+      }
       schools: {
         Row: {
           aliases: string[]
           area: string
+          board: string | null
           city: string
           created_at: string
           id: string
           is_placeholder: boolean
           name: string
           slug: string
-          board: string | null
         }
         Insert: {
           aliases?: string[]
           area?: string
+          board?: string | null
           city?: string
           created_at?: string
           id?: string
           is_placeholder?: boolean
           name: string
           slug: string
-          board?: string | null
         }
         Update: {
           aliases?: string[]
           area?: string
+          board?: string | null
           city?: string
           created_at?: string
           id?: string
           is_placeholder?: boolean
           name?: string
           slug?: string
-          board?: string | null
         }
         Relationships: []
       }
@@ -250,77 +277,77 @@ export type Database = {
       }
       students: {
         Row: {
-          school_id: string | null
-          society_id: string | null
-          grade: number | null
+          active: boolean
+          batch_id: string | null
           board: string | null
           consent_at: string | null
           consent_method: string | null
-          listing_consent: boolean
-          active: boolean
-          batch_id: string | null
           created_at: string
           due_day: number
+          grade: number | null
           id: string
           joining_date: string
           left_reason: string | null
+          listing_consent: boolean
           message_language: string | null
           monthly_fee: number
           name: string
           parent_name: string
           parent_phone: string
           school: string | null
+          school_id: string | null
           society: string | null
+          society_id: string | null
           subjects: string[]
           user_id: string
         }
         Insert: {
-          school_id?: string | null
-          society_id?: string | null
-          grade?: number | null
+          active?: boolean
+          batch_id?: string | null
           board?: string | null
           consent_at?: string | null
           consent_method?: string | null
-          listing_consent?: boolean
-          active?: boolean
-          batch_id?: string | null
           created_at?: string
           due_day?: number
+          grade?: number | null
           id?: string
           joining_date?: string
           left_reason?: string | null
+          listing_consent?: boolean
           message_language?: string | null
           monthly_fee: number
           name: string
           parent_name?: string
           parent_phone: string
           school?: string | null
+          school_id?: string | null
           society?: string | null
+          society_id?: string | null
           subjects?: string[]
           user_id?: string
         }
         Update: {
-          school_id?: string | null
-          society_id?: string | null
-          grade?: number | null
+          active?: boolean
+          batch_id?: string | null
           board?: string | null
           consent_at?: string | null
           consent_method?: string | null
-          listing_consent?: boolean
-          active?: boolean
-          batch_id?: string | null
           created_at?: string
           due_day?: number
+          grade?: number | null
           id?: string
           joining_date?: string
           left_reason?: string | null
+          listing_consent?: boolean
           message_language?: string | null
           monthly_fee?: number
           name?: string
           parent_name?: string
           parent_phone?: string
           school?: string | null
+          school_id?: string | null
           society?: string | null
+          society_id?: string | null
           subjects?: string[]
           user_id?: string
         }
@@ -332,13 +359,27 @@ export type Database = {
             referencedRelation: "batches"
             referencedColumns: ["id"]
           },
+          {
+            foreignKeyName: "students_school_id_fkey"
+            columns: ["school_id"]
+            isOneToOne: false
+            referencedRelation: "schools"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "students_society_id_fkey"
+            columns: ["society_id"]
+            isOneToOne: false
+            referencedRelation: "societies"
+            referencedColumns: ["id"]
+          },
         ]
       }
       subscription_payments: {
         Row: {
-          emailed_at: string | null
           amount: number
           created_at: string
+          emailed_at: string | null
           id: string
           reviewed_at: string | null
           screenshot_path: string | null
@@ -349,9 +390,9 @@ export type Database = {
           utr: string
         }
         Insert: {
-          emailed_at?: string | null
           amount?: number
           created_at?: string
+          emailed_at?: string | null
           id?: string
           reviewed_at?: string | null
           screenshot_path?: string | null
@@ -362,9 +403,9 @@ export type Database = {
           utr: string
         }
         Update: {
-          emailed_at?: string | null
           amount?: number
           created_at?: string
+          emailed_at?: string | null
           id?: string
           reviewed_at?: string | null
           screenshot_path?: string | null
@@ -408,7 +449,6 @@ export type Database = {
       }
       tutor_profiles: {
         Row: {
-          society_id: string | null
           achievements: string
           area: string
           batch_size: string
@@ -433,6 +473,7 @@ export type Database = {
           show_societies: boolean
           slug: string | null
           society: string
+          society_id: string | null
           strengths: string[]
           strengths_note: string
           subjects: string[]
@@ -441,7 +482,6 @@ export type Database = {
           user_id: string
         }
         Insert: {
-          society_id?: string | null
           achievements?: string
           area?: string
           batch_size?: string
@@ -466,6 +506,7 @@ export type Database = {
           show_societies?: boolean
           slug?: string | null
           society?: string
+          society_id?: string | null
           strengths?: string[]
           strengths_note?: string
           subjects?: string[]
@@ -474,7 +515,6 @@ export type Database = {
           user_id?: string
         }
         Update: {
-          society_id?: string | null
           achievements?: string
           area?: string
           batch_size?: string
@@ -499,6 +539,7 @@ export type Database = {
           show_societies?: boolean
           slug?: string | null
           society?: string
+          society_id?: string | null
           strengths?: string[]
           strengths_note?: string
           subjects?: string[]
@@ -507,6 +548,13 @@ export type Database = {
           user_id?: string
         }
         Relationships: [
+          {
+            foreignKeyName: "tutor_profiles_society_id_fkey"
+            columns: ["society_id"]
+            isOneToOne: false
+            referencedRelation: "societies"
+            referencedColumns: ["id"]
+          },
           {
             foreignKeyName: "tutor_profiles_user_id_fkey"
             columns: ["user_id"]
@@ -540,16 +588,31 @@ export type Database = {
     }
     Functions: {
       can_write: { Args: { _uid: string }; Returns: boolean }
-      get_my_retention: { Args: never; Returns: Json }
+      claim_payment_email: { Args: { _path: string }; Returns: string }
       find_schools: {
-        Args: { _q: string; _limit?: number }
-        Returns: { id: string; name: string; slug: string; area: string; city: string; board: string | null; is_placeholder: boolean }[]
+        Args: { _limit?: number; _q: string }
+        Returns: {
+          area: string
+          board: string
+          city: string
+          id: string
+          is_placeholder: boolean
+          name: string
+          slug: string
+        }[]
       }
       find_societies: {
-        Args: { _q: string; _limit?: number }
-        Returns: { id: string; name: string; slug: string; area: string; city: string; is_placeholder: boolean }[]
+        Args: { _limit?: number; _q: string }
+        Returns: {
+          area: string
+          city: string
+          id: string
+          is_placeholder: boolean
+          name: string
+          slug: string
+        }[]
       }
-      claim_payment_email: { Args: { _path: string }; Returns: string | null }
+      get_my_retention: { Args: never; Returns: Json }
       get_pay_info: {
         Args: { _tutor: string }
         Returns: {
@@ -566,6 +629,8 @@ export type Database = {
         Returns: boolean
       }
       is_slug_available: { Args: { _slug: string }; Returns: boolean }
+      normalize_place_name: { Args: { _s: string }; Returns: string }
+      normalize_subject: { Args: { _s: string }; Returns: string }
       retention_stats: {
         Args: { _today?: string; _uid: string }
         Returns: Json
