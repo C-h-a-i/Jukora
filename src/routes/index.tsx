@@ -84,7 +84,7 @@ function Home() {
           </ol>
         </section>
 
-        <ul className="mt-12 grid gap-5 rounded-3xl bg-asagi-soft p-6 sm:grid-cols-3">
+        <ul className="mt-12 grid gap-5 rounded-3xl border-2 border-ink bg-asagi-soft bg-grid p-6 shadow-sticker sm:grid-cols-3">
           {f.trust.map(([title, desc], i) => {
             const Icon = [ShieldCheck, Heart, Languages][i] ?? ShieldCheck;
             return (
@@ -99,7 +99,7 @@ function Home() {
           })}
         </ul>
 
-        <div className="mt-14 flex flex-col items-start gap-4 rounded-3xl bg-primary bg-seigaiha px-6 py-7 text-primary-foreground sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-14 flex flex-col items-start gap-4 rounded-3xl border-2 border-ink shadow-sticker-lg bg-primary bg-seigaiha px-6 py-7 text-primary-foreground sm:flex-row sm:items-center sm:justify-between">
           <p className="text-lg">{f.tutorCta}</p>
           <Button asChild variant="accent" className="h-11 px-5 font-bold">
             <Link to="/for-tutors">
@@ -155,7 +155,7 @@ function MatchFlow() {
   const grades = [0, ...Array.from({ length: 12 }, (_, i) => i + 1), 13];
 
   return (
-    <section aria-label={f.heroTitle} className="rounded-3xl border bg-card p-5 shadow-soft sm:p-7">
+    <section aria-label={f.heroTitle} className="relative washi-tape rounded-3xl border-2 border-ink bg-card p-5 shadow-sticker-lg sm:p-7">
       <div className="mb-5 flex items-center justify-between gap-3">
         {step > 1 ? (
           <button type="button" onClick={() => go(step - 1)} className="inline-flex min-h-11 items-center gap-1 text-sm font-semibold text-primary">
