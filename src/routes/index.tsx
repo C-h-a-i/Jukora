@@ -40,8 +40,6 @@ function Home() {
   const f = t.find;
   return (
     <div className="relative min-h-screen bg-washi">
-      {/* Notebook-ruled top of the page: header, promise and the finder, like a sheet on a study desk. */}
-      <div className="pointer-events-none absolute inset-x-0 top-0 h-[34rem] bg-ruled" aria-hidden />
       <header className="relative mx-auto flex max-w-3xl items-center justify-between gap-2 px-4 py-3">
         <Link to="/" className="inline-flex min-h-11 items-center">
           <Logo />
@@ -49,31 +47,47 @@ function Home() {
         <LanguageSwitcher />
       </header>
       <main className="relative pb-16">
-        <section className="relative mx-auto max-w-3xl px-4 pb-8 pt-6 text-center sm:pt-12">
-          <h1 className="text-balance text-[2.15rem] font-black leading-[1.12] sm:text-5xl [&:lang(hi)]:leading-[1.3] [&:lang(kn)]:leading-[1.4]">
-            {f.heroTitle}
-          </h1>
-          <p className="mx-auto mt-4 max-w-xl text-pretty text-lg text-muted-foreground">{f.heroSub}</p>
-        </section>
-        <div className="relative mx-auto max-w-3xl px-4">
-          {/* The teacher's seal, pressed onto the sheet once (no motion if the visitor turned it off). */}
-          <span
-            className="absolute -top-9 right-6 z-10 grid size-12 place-items-center rounded-[0.65rem] bg-seal font-display text-2xl font-black text-seal-foreground shadow-[inset_0_0_0_2px_oklch(1_0_0/0.35),0_6px_14px_-6px_oklch(0.56_0.2_33/0.6)] animate-stamp sm:-top-11 sm:right-10 sm:size-14 sm:text-[1.7rem]"
-            aria-hidden
-          >
-            塾
-          </span>
-          <MatchFlow />
+        {/* Notebook cover: a bold indigo block with a label sticker and the teacher's seal. */}
+        <div className="mx-auto max-w-3xl px-3 sm:px-4">
+          <section className="relative overflow-hidden rounded-[1.75rem] border-2 border-ink bg-primary px-4 pb-8 pt-6 text-primary-foreground shadow-sticker-lg sm:px-8 sm:pt-10">
+            {/* Cover binding stripes and a giant decorative kanji. */}
+            <div className="pointer-events-none absolute inset-y-0 left-0 w-3 bg-accent" aria-hidden />
+            <div className="pointer-events-none absolute inset-y-0 left-3 w-1 bg-ink" aria-hidden />
+            <span
+              className="pointer-events-none absolute -right-6 -top-8 select-none font-display text-[11rem] font-black leading-none text-primary-foreground/10 sm:text-[15rem]"
+              aria-hidden
+            >
+              塾
+            </span>
+            <div className="relative ml-3 rounded-2xl border-2 border-ink bg-card p-4 text-center text-foreground shadow-sticker sm:p-6">
+              <div className="pointer-events-none absolute inset-0 rounded-2xl bg-ruled opacity-60" aria-hidden />
+              <h1 className="relative text-balance text-[2.1rem] font-black leading-[1.08] sm:text-5xl [&:lang(hi)]:leading-[1.3] [&:lang(kn)]:leading-[1.4]">
+                {f.heroTitle}
+              </h1>
+              <p className="relative mx-auto mt-3 max-w-xl text-pretty text-base text-muted-foreground sm:text-lg">{f.heroSub}</p>
+              <span
+                className="absolute -bottom-5 -right-3 grid size-14 place-items-center rounded-[0.7rem] border-2 border-ink bg-seal font-display text-[1.7rem] font-black text-seal-foreground animate-stamp"
+                aria-hidden
+              >
+                塾
+              </span>
+            </div>
+            <div className="relative ml-3 mt-8 text-foreground">
+              <MatchFlow />
+            </div>
+          </section>
         </div>
         <div className="mx-auto max-w-3xl px-4">
-        {/* How it works: a real sequence, so it's numbered. No cards, just a ruled row. */}
         <section className="mt-16">
-          <h2 className="text-2xl font-bold">{f.howTitle}</h2>
-          <ol className="mt-6 grid gap-6 sm:grid-cols-3 sm:gap-0 sm:divide-x">
+          <h2 className="text-3xl font-black">{f.howTitle}</h2>
+          <ol className="mt-6 grid gap-4 sm:grid-cols-3">
             {f.howSteps.map(([title, desc], i) => (
-              <li key={i} className="flex gap-4 sm:block sm:px-6 sm:first:pl-0 sm:last:pr-0">
-                <span className="font-display text-4xl font-black leading-none text-primary" aria-hidden>
-                  {i + 1}
+              <li
+                key={i}
+                className={`flex gap-4 rounded-2xl border-2 border-ink p-4 shadow-sticker sm:block ${["bg-yuzu-soft", "bg-matcha-soft", "bg-sakura-soft"][i] ?? "bg-card"}`}
+              >
+                <span className="numeral-outline text-6xl" aria-hidden>
+                  {["１", "２", "３"][i] ?? i + 1}
                 </span>
                 <div className="sm:mt-3">
                   <h3 className="font-bold">{title}</h3>
@@ -84,11 +98,15 @@ function Home() {
           </ol>
         </section>
 
-        <ul className="mt-12 grid gap-5 rounded-3xl border-2 border-ink bg-asagi-soft bg-grid p-6 shadow-sticker sm:grid-cols-3">
+        {/* Trust points as stickers stuck slightly askew. */}
+        <ul className="mt-12 grid gap-5 sm:grid-cols-3">
           {f.trust.map(([title, desc], i) => {
             const Icon = [ShieldCheck, Heart, Languages][i] ?? ShieldCheck;
             return (
-              <li key={i} className="flex gap-3">
+              <li
+                key={i}
+                className={`relative washi-tape flex gap-3 rounded-2xl border-2 border-ink bg-card p-4 pt-5 shadow-sticker ${["-rotate-1", "rotate-1", "-rotate-[0.5deg]"][i] ?? ""} motion-reduce:rotate-0`}
+              >
                 {i === 0 ? <Seal className="mt-0.5" /> : <Icon className="mt-0.5 size-5 shrink-0 text-primary" aria-hidden />}
                 <div>
                   <p className="font-bold">{title}</p>
@@ -187,7 +205,7 @@ function MatchFlow() {
                   setKind(k);
                   if (place?.kind !== k) setPlace(null);
                 }}
-                className={`flex min-h-11 items-center justify-center gap-2 rounded-xl border-2 font-semibold transition ${kind === k ? "border-primary bg-primary-soft text-primary" : "border-border"}`}
+                className={`flex min-h-11 items-center justify-center gap-2 press rounded-xl border-2 border-ink font-bold shadow-sticker ${kind === k ? "bg-accent text-accent-foreground" : "bg-card"}`}
               >
                 {k === "school" ? <School className="size-4" /> : <MapPin className="size-4" />}
                 {k === "school" ? f.tabSchool : f.tabSociety}
