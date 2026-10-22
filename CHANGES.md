@@ -702,3 +702,4 @@ break Lovable's sync.
 - Reviewed Lovable's 25 commits: visual layer only (tokens, patterns, subject line colours, buttons/inputs/badges, homepage, For Tutors, results, tutor page, students list, poster, icons). No logic, route, database or translation changes.
 - Checks: typecheck, 78 tests, production build, axe (wcag2a/aa/21aa + best-practice) on 5 public pages x 3 languages x phone/desktop and 6 signed-in screens x 2 languages: 0 issues, no sideways scroll, one h1 per page.
 - Fixes: language switcher tap targets raised to 44px and restyled with the ink outline; onboarding screen now has a main landmark.
+- Dark mode (added by Lovable): axe clean in all pages and languages. Toggle label is now translated (en/kn/hi), toggle is 44px, and the sign-in/sign-up switch link is 44px tall.

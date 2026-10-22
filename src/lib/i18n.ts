@@ -94,6 +94,8 @@ const en = {
 
   // landing
   signIn: "Sign in",
+  themeDark: "Switch to dark mode",
+  themeLight: "Switch to light mode",
   heroTitle: "Stop chasing fees. Get paid on time.",
   heroSub:
     "Jukora keeps track of who has paid and who hasn't. Send a polite WhatsApp reminder with a UPI pay link, and parents pay in one tap.",
@@ -955,6 +957,8 @@ const kn: Dict = {
   language: "ಭಾಷೆ",
 
   signIn: "ಸೈನ್ ಇನ್",
+  themeDark: "ಡಾರ್ಕ್ ಮೋಡ್‌ಗೆ ಬದಲಿಸಿ",
+  themeLight: "ಲೈಟ್ ಮೋಡ್‌ಗೆ ಬದಲಿಸಿ",
   heroTitle: "ಫೀಸ್‌ಗಾಗಿ ಓಡಾಟ ಬೇಡ. ಸಮಯಕ್ಕೆ ಸರಿಯಾಗಿ ಹಣ ಪಡೆಯಿರಿ.",
   heroSub:
     "ಯಾರು ಫೀಸ್ ಕಟ್ಟಿದ್ದಾರೆ, ಯಾರು ಕಟ್ಟಿಲ್ಲ ಎಂದು Jukora ನೆನಪಿಟ್ಟುಕೊಳ್ಳುತ್ತದೆ. UPI ಪಾವತಿ ಲಿಂಕ್ ಇರುವ ವಿನಯಪೂರ್ವಕ WhatsApp ರಿಮೈಂಡರ್ ಕಳುಹಿಸಿ, ಪೋಷಕರು ಒಂದೇ ಟ್ಯಾಪ್‌ನಲ್ಲಿ ಪಾವತಿಸುತ್ತಾರೆ.",
@@ -1774,6 +1778,8 @@ const hi: Dict = {
   language: "भाषा",
 
   signIn: "साइन इन",
+  themeDark: "डार्क मोड चालू करें",
+  themeLight: "लाइट मोड चालू करें",
   heroTitle: "फीस के पीछे भागना बंद करें। समय पर पैसे पाएं।",
   heroSub:
     "Jukora याद रखता है कि किसने फीस दी और किसने नहीं। UPI पेमेंट लिंक के साथ विनम्र WhatsApp रिमाइंडर भेजें, और माता-पिता एक टैप में भुगतान करते हैं।",

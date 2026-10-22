@@ -147,7 +147,7 @@ export function AuthPage() {
               {t.agree[2]}
             </p>
           )}
-          <button type="button" className="w-full text-sm text-primary" onClick={() => setMode(mode === "signup" ? "signin" : "signup")}>
+          <button type="button" className="min-h-11 w-full text-sm font-semibold text-primary underline-offset-4 hover:underline" onClick={() => setMode(mode === "signup" ? "signin" : "signup")}>
             {mode === "signup" ? t.haveAccount : t.newHere}
           </button>
         </form>
