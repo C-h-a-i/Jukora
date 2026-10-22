@@ -84,13 +84,13 @@ export function AuthPage() {
         <LanguageSwitcher />
       </div>
       {sent ? (
-        <div className="space-y-3 rounded-2xl border border-border/80 bg-card p-6 shadow-lift">
+        <div className="space-y-3 rounded-2xl border-2 border-ink bg-card p-6 shadow-sticker-lg">
           <h1 className="text-xl font-bold">Check your email</h1>
           <p className="text-muted-foreground">We sent a link to <b>{email}</b>. Tap it to confirm your account, then come back and sign in.</p>
           <Button variant="outline" className="w-full" onClick={() => { setSent(false); setMode("signin"); }}>Go to sign in</Button>
         </div>
       ) : (
-        <form onSubmit={submit} className="space-y-4 rounded-2xl border border-border/80 bg-card p-6 shadow-lift">
+        <form onSubmit={submit} className="space-y-4 rounded-2xl border-2 border-ink bg-card p-6 shadow-sticker-lg">
           <div>
             <h1 className="text-xl font-bold">{mode === "signup" ? (billing ? t.startTrialTitle : t.freeSignupTitle) : t.welcomeBack}</h1>
             <p className="text-sm text-muted-foreground">{mode === "signup" ? (billing ? t.startTrialSub : t.freeSignupSub) : t.signInSub}</p>

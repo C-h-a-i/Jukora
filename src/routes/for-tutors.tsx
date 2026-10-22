@@ -53,19 +53,20 @@ function ForTutors() {
 
       <main>
         {/* Hero: the promise on the left, the product (a tutor page getting an enquiry) on the right. */}
-        <section className="mx-auto grid max-w-6xl items-center gap-10 px-4 pb-16 pt-6 sm:px-6 md:grid-cols-[1.1fr_1fr] md:pb-24 md:pt-12">
+        <section className="relative mx-3 mb-10 grid max-w-6xl items-center gap-10 overflow-hidden rounded-[1.75rem] border-2 border-ink bg-accent bg-grid px-4 pb-16 pt-8 text-accent-foreground shadow-sticker-lg sm:mx-6 sm:px-8 md:grid-cols-[1.1fr_1fr] md:pb-20 md:pt-12 xl:mx-auto">
+          <span className="pointer-events-none absolute -bottom-10 -left-4 select-none font-display text-[12rem] font-black leading-none text-ink/[0.07]" aria-hidden>塾</span>
           <div className="space-y-6">
-            <h1 className="text-balance font-display text-[2.6rem] font-extrabold leading-[1.02] tracking-tight sm:text-6xl lg:text-7xl [&:lang(hi)]:leading-[1.25] [&:lang(kn)]:leading-[1.35] [&:lang(kn)]:tracking-normal">
+            <h1 className="text-balance font-display text-[2.6rem] font-black leading-[1.02] tracking-tight sm:text-6xl lg:text-7xl [&:lang(hi)]:leading-[1.25] [&:lang(kn)]:leading-[1.35] [&:lang(kn)]:tracking-normal">
               {billing ? F.heroTitlePaid : F.heroTitle}
             </h1>
-            <p className="max-w-xl text-pretty text-lg leading-relaxed text-muted-foreground">{F.heroSub}</p>
+            <p className="max-w-xl text-pretty text-lg font-medium leading-relaxed text-ink">{F.heroSub}</p>
             <div className="space-y-2.5">
               <Button asChild size="lg" className="h-13 w-full px-7 text-base sm:w-auto">
                 <Link to="/auth">{cta}</Link>
               </Button>
-              <p className="text-sm text-muted-foreground">{note}</p>
+              <p className="text-sm font-medium text-ink">{note}</p>
             </div>
-            <p className="flex items-center gap-2.5 border-t pt-5 text-sm text-muted-foreground">
+            <p className="flex items-center gap-2.5 border-t-2 border-ink/20 pt-5 text-sm font-medium text-ink">
               <span className="grid size-8 shrink-0 -rotate-6 place-items-center rounded-[0.5rem] bg-seal font-display text-base font-black text-seal-foreground" aria-hidden>
                 塾
               </span>
@@ -76,13 +77,13 @@ function ForTutors() {
         </section>
 
         {/* How it works: a real sequence, so it's numbered. */}
-        <section className="border-y bg-card">
+        <section className="border-y-2 border-ink bg-matcha-soft">
           <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6 md:py-20">
             <h2 className="max-w-2xl text-balance text-3xl font-extrabold sm:text-4xl">{F.stepsTitle}</h2>
             <ol className="mt-10 grid gap-8 md:grid-cols-3 md:gap-10">
               {F.steps.map(([title, desc], i) => (
-                <li key={title} className="flex gap-4 md:block md:space-y-3">
-                  <span className="grid size-10 shrink-0 place-items-center rounded-full bg-primary font-display text-lg font-bold text-primary-foreground" aria-hidden>
+                <li key={title} className="flex gap-4 rounded-2xl border-2 border-ink bg-card p-5 shadow-sticker md:block md:space-y-3">
+                  <span className="numeral-outline w-12 shrink-0 text-6xl" aria-hidden>
                     {i + 1}
                   </span>
                   <div className="space-y-1.5">
@@ -103,7 +104,7 @@ function ForTutors() {
               <p className="max-w-lg text-lg leading-relaxed text-muted-foreground">{F.proofSub}</p>
             </div>
             <div className="grid gap-4 sm:grid-cols-2">
-              <figure className="rounded-2xl border border-dashed bg-kuri-soft p-5 text-muted-foreground">
+              <figure className="rounded-2xl border-2 border-dashed border-ink/40 bg-kuri-soft p-5 text-muted-foreground">
                 <figcaption className="mb-3 text-sm font-semibold">{F.listingLabel}</figcaption>
                 <ul className="space-y-2 text-[0.95rem]">
                   {F.listingLines.map((l) => (
@@ -111,7 +112,7 @@ function ForTutors() {
                   ))}
                 </ul>
               </figure>
-              <figure className="card-index rounded-2xl border-2 border-primary bg-card p-5 pl-8 shadow-lift">
+              <figure className="relative washi-tape card-index rounded-2xl border-2 border-ink bg-card p-5 pl-8 shadow-sticker-lg">
                 <figcaption className="mb-3 text-sm font-semibold text-primary">{F.pageLabel}</figcaption>
                 <ul className="space-y-3">
                   {F.mock.badges.map((b) => (
@@ -128,7 +129,7 @@ function ForTutors() {
         </section>
 
         {/* Fee tracking: included, and it feeds the proof above. */}
-        <section className="border-t bg-card">
+        <section className="border-y-2 border-ink bg-asagi-soft bg-grid">
           <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6 md:py-20">
             <div className="max-w-2xl space-y-3">
               <h2 className="text-balance text-2xl font-extrabold sm:text-3xl">{F.runTitle}</h2>
@@ -154,9 +155,9 @@ function ForTutors() {
         {/* FAQ */}
         <section className="mx-auto max-w-3xl px-4 py-14 sm:px-6 md:py-20">
           <h2 className="text-balance text-2xl font-extrabold sm:text-3xl">{F.faqTitle}</h2>
-          <div className="mt-6 divide-y border-y">
+          <div className="mt-6">
             {[[F.faqFreeQ, billing ? F.faqPaidA(PLAN_PRICE) : F.faqFreeA] as [string, string], ...F.faq].map(([q, a]) => (
-              <details key={q} className="group py-1">
+              <details key={q} className="group mb-3 rounded-2xl border-2 border-ink bg-card px-4 shadow-sticker">
                 <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-4 py-3 font-semibold [&::-webkit-details-marker]:hidden">
                   {q}
                   <span className="text-xl leading-none text-muted-foreground transition-transform group-open:rotate-45 motion-reduce:transition-none" aria-hidden>
@@ -171,7 +172,7 @@ function ForTutors() {
 
         {/* Final call */}
         <section className="px-4 pb-16 sm:px-6">
-          <div className="mx-auto max-w-6xl rounded-3xl bg-primary px-6 py-12 text-primary-foreground sm:px-12 md:flex md:items-center md:justify-between md:gap-10">
+          <div className="mx-auto max-w-6xl rounded-3xl border-2 border-ink bg-primary bg-seigaiha px-6 py-12 text-primary-foreground shadow-sticker-lg sm:px-12 md:flex md:items-center md:justify-between md:gap-10">
             <div className="space-y-2">
               <h2 className="text-balance text-3xl font-extrabold sm:text-4xl">{F.finalTitle}</h2>
               <p className="text-lg opacity-90">{F.finalSub}</p>
@@ -193,7 +194,7 @@ function PhoneMock({ F }: { F: Dict["ft"] }) {
   const m = F.mock;
   return (
     <figure className="relative mx-auto w-full max-w-[21rem] md:mr-0">
-      <div className="rounded-[2.4rem] border-[10px] border-foreground bg-background p-4 pt-6 shadow-lift">
+      <div className="rounded-[2.4rem] border-[10px] border-ink bg-background p-4 pt-6 text-foreground shadow-sticker-lg">
         <div className="mx-auto mb-4 h-1.5 w-16 rounded-full bg-foreground/15" aria-hidden />
         <div className="flex items-center gap-3">
           <div className="grid size-14 shrink-0 place-items-center rounded-full bg-primary-soft font-display text-xl font-bold text-primary" aria-hidden>
@@ -224,7 +225,7 @@ function PhoneMock({ F }: { F: Dict["ft"] }) {
       </div>
       {/* The one moment of motion: the enquiry arrives (shown straight away with reduced motion). */}
       <div
-        className="absolute -bottom-8 -left-3 max-w-[16rem] rounded-2xl rounded-bl-sm border bg-card p-3 text-sm shadow-lift animate-in fade-in slide-in-from-bottom-3 fill-mode-both delay-700 duration-500 motion-reduce:animate-none sm:-left-10"
+        className="absolute -bottom-8 -left-3 max-w-[16rem] rounded-2xl rounded-bl-sm border-2 border-ink bg-card p-3 text-sm text-foreground shadow-sticker animate-in fade-in slide-in-from-bottom-3 fill-mode-both delay-700 duration-500 motion-reduce:animate-none sm:-left-10"
         role="note"
       >
         <p className="mb-1 flex items-center gap-1.5 text-xs font-semibold text-success">
