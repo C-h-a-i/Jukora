@@ -2,13 +2,13 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 import { toast } from "sonner";
-import { supabase } from "@/integrations/supabase/client";
+import { supabase } from "@/lib/pending-database";
 import { AppShell, Card } from "@/components/AppShell";
 import { Stars } from "@/components/ReviewsSection";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { useT } from "@/lib/i18n";
-import type { Database } from "@/integrations/supabase/types";
+import type { Database } from "@/lib/pending-database";
 
 type Review = Database["public"]["Tables"]["reviews"]["Row"];
 

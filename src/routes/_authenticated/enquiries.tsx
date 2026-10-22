@@ -3,14 +3,14 @@ import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 import { Check, MessageCircle, Trash2, UserPlus } from "lucide-react";
 import { toast } from "sonner";
-import { supabase } from "@/integrations/supabase/client";
+import { supabase } from "@/lib/pending-database";
 import { AppShell, Card } from "@/components/AppShell";
 import { StudentForm } from "@/components/StudentForm";
 import { Button } from "@/components/ui/button";
 import { useAppData } from "@/lib/app-data";
 import { waLink } from "@/lib/format";
 import { useT } from "@/lib/i18n";
-import type { Database } from "@/integrations/supabase/types";
+import type { Database } from "@/lib/pending-database";
 
 type Enquiry = Database["public"]["Tables"]["enquiries"]["Row"];
 const STATUSES = ["new", "contacted", "demo", "joined", "lost"] as const;

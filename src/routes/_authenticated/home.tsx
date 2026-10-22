@@ -3,7 +3,7 @@ import { useQuery } from "@tanstack/react-query";
 import { useMemo } from "react";
 import { ArrowRight, BadgeCheck, Copy, Eye, Inbox, IndianRupee, MessageCircle, QrCode, Star } from "lucide-react";
 import { toast } from "sonner";
-import { supabase } from "@/integrations/supabase/client";
+import { supabase } from "@/lib/pending-database";
 import { AppShell, Card } from "@/components/AppShell";
 import { InstallCard } from "@/components/InstallApp";
 import { MatchingLeads } from "@/components/MatchingLeads";

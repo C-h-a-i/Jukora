@@ -1,4 +1,4 @@
-import { supabase } from "@/integrations/supabase/client";
+import { supabase } from "@/lib/pending-database";
 import { budgetRange, type MatchQuery } from "./match";
 import type { Retention } from "./profile";
 

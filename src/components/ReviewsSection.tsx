@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { BadgeCheck, Flag, Star } from "lucide-react";
 import { toast } from "sonner";
-import { supabase } from "@/integrations/supabase/client";
+import { supabase } from "@/lib/pending-database";
 import { useT } from "@/lib/i18n";
 import type { PublicReviews } from "@/lib/reviews";
 import { visitorId } from "@/lib/visitor";
