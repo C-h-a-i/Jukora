@@ -38,7 +38,7 @@ function Home() {
   const { t } = useT();
   const f = t.find;
   return (
-    <div className="relative min-h-screen bg-background">
+    <div className="relative min-h-screen bg-washi">
       {/* Notebook-ruled top of the page: header, promise and the finder, like a sheet on a study desk. */}
       <div className="pointer-events-none absolute inset-x-0 top-0 h-[34rem] bg-ruled" aria-hidden />
       <header className="relative mx-auto flex max-w-3xl items-center justify-between gap-2 px-4 py-3">
@@ -83,7 +83,7 @@ function Home() {
           </ol>
         </section>
 
-        <ul className="mt-12 grid gap-5 border-t pt-8 sm:grid-cols-3">
+        <ul className="mt-12 grid gap-5 rounded-3xl bg-asagi-soft p-6 sm:grid-cols-3">
           {f.trust.map(([title, desc], i) => {
             const Icon = [ShieldCheck, Heart, Languages][i] ?? ShieldCheck;
             return (
@@ -98,7 +98,7 @@ function Home() {
           })}
         </ul>
 
-        <div className="mt-14 flex flex-col items-start gap-4 rounded-3xl bg-primary px-6 py-7 text-primary-foreground sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-14 flex flex-col items-start gap-4 rounded-3xl bg-primary bg-seigaiha px-6 py-7 text-primary-foreground sm:flex-row sm:items-center sm:justify-between">
           <p className="text-lg">{f.tutorCta}</p>
           <Button asChild variant="accent" className="h-11 px-5 font-bold">
             <Link to="/for-tutors">

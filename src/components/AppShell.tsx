@@ -112,5 +112,5 @@ function PlanBanner() {
 }
 
 export function Card({ children, className = "" }: { children: ReactNode; className?: string }) {
-  return <div className={`rounded-2xl border bg-card p-4 shadow-soft ${className}`}>{children}</div>;
+  return <div className={`rounded-2xl border border-border/80 bg-card p-4 shadow-soft ${className}`}>{children}</div>;
 }
