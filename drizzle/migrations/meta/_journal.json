@@ -176,6 +176,13 @@
       "when": 1792634330743,
       "tag": "0024_profile_page",
       "breakpoints": true
+    },
+    {
+      "idx": 25,
+      "version": "7",
+      "when": 1792634386836,
+      "tag": "0025_enquiries_and_views",
+      "breakpoints": true
     }
   ]
 }
