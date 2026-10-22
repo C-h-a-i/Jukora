@@ -54,19 +54,19 @@ function ForTutors() {
       <main>
         {/* Hero: the promise on the left, the product (a tutor page getting an enquiry) on the right. */}
         <section className="relative mx-3 mb-10 grid max-w-6xl items-center gap-10 overflow-hidden rounded-[1.75rem] border-2 border-ink bg-accent bg-grid px-4 pb-16 pt-8 text-accent-foreground shadow-sticker-lg sm:mx-6 sm:px-8 md:grid-cols-[1.1fr_1fr] md:pb-20 md:pt-12 xl:mx-auto">
-          <span className="pointer-events-none absolute -bottom-10 -left-4 select-none font-display text-[12rem] font-black leading-none text-ink/[0.07]" aria-hidden>塾</span>
+          <span className="pointer-events-none absolute -bottom-10 -left-4 select-none font-display text-[12rem] font-black leading-none text-on-light/[0.07]" aria-hidden>塾</span>
           <div className="space-y-6">
             <h1 className="text-balance font-display text-[2.6rem] font-black leading-[1.02] tracking-tight sm:text-6xl lg:text-7xl [&:lang(hi)]:leading-[1.25] [&:lang(kn)]:leading-[1.35] [&:lang(kn)]:tracking-normal">
               {billing ? F.heroTitlePaid : F.heroTitle}
             </h1>
-            <p className="max-w-xl text-pretty text-lg font-medium leading-relaxed text-ink">{F.heroSub}</p>
+            <p className="max-w-xl text-pretty text-lg font-medium leading-relaxed text-on-light">{F.heroSub}</p>
             <div className="space-y-2.5">
               <Button asChild size="lg" className="h-13 w-full px-7 text-base sm:w-auto">
                 <Link to="/auth">{cta}</Link>
               </Button>
-              <p className="text-sm font-medium text-ink">{note}</p>
+              <p className="text-sm font-medium text-on-light">{note}</p>
             </div>
-            <p className="flex items-center gap-2.5 border-t-2 border-ink/20 pt-5 text-sm font-medium text-ink">
+            <p className="flex items-center gap-2.5 border-t-2 border-ink/20 pt-5 text-sm font-medium text-on-light">
               <span className="grid size-8 shrink-0 -rotate-6 place-items-center rounded-[0.5rem] bg-seal font-display text-base font-black text-seal-foreground" aria-hidden>
                 塾
               </span>

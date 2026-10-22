@@ -57,7 +57,7 @@ export function AppShell({ title, children, action }: { title: string; children:
               key={tab.to}
               to={tab.to}
               className="flex flex-col items-center gap-1 py-2.5 text-xs font-medium text-muted-foreground"
-              activeProps={{ className: "text-primary font-bold [&>svg]:box-content [&>svg]:rounded-full [&>svg]:bg-accent [&>svg]:px-3 [&>svg]:py-0.5 [&>svg]:text-ink" }}
+              activeProps={{ className: "text-primary font-bold [&>svg]:box-content [&>svg]:rounded-full [&>svg]:bg-accent [&>svg]:px-3 [&>svg]:py-0.5 [&>svg]:text-on-light" }}
             >
               <tab.icon className="size-5" />
               {t[tab.label]}
