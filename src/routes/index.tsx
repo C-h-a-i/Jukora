@@ -205,7 +205,7 @@ function MatchFlow() {
                   setKind(k);
                   if (place?.kind !== k) setPlace(null);
                 }}
-                className={`flex min-h-11 items-center justify-center gap-2 rounded-xl border-2 font-semibold transition ${kind === k ? "border-primary bg-primary-soft text-primary" : "border-border"}`}
+                className={`flex min-h-11 items-center justify-center gap-2 press rounded-xl border-2 border-ink font-bold shadow-sticker ${kind === k ? "bg-accent text-accent-foreground" : "bg-card"}`}
               >
                 {k === "school" ? <School className="size-4" /> : <MapPin className="size-4" />}
                 {k === "school" ? f.tabSchool : f.tabSociety}
