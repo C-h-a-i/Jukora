@@ -32,6 +32,8 @@ changes only take effect when they're run against the live database, so ask Lova
 each one **in this order**, exactly as written, **before publishing** the new app version:
 
 1. `0014_places_and_subjects.sql` (Phase 1)
+   - then run the data file `drizzle/seed/0014_placeholder_places.sql` (the 10 sample schools and
+     societies). It's kept separate because Lovable's migration tool doesn't allow data inserts.
 2. `0016_search.sql` (Phase 2)
 3. `0017_demand_leads.sql` (Phase 3)
 4. `0018_profile_page.sql` (Phase 4)
@@ -42,6 +44,10 @@ Phase 0 (`0013_phase0_fixes.sql`) is already live: Lovable applied it as
 `0015_phase0_fixes.sql`. Phases 6 and 8 have no database changes. Every migration in this round is
 **safe to run more than once**, so if you're unsure whether one was applied, running it again is
 harmless.
+
+Until they're applied, `src/lib/pending-database.ts` (added by Lovable) lets the app compile
+against the not-yet-installed tables and functions. Once the migrations are live and Lovable
+regenerates the database types, screens can switch back to the normal client.
 
 If the app is published before a migration is applied, the new screens show a friendly error or
 empty state (and the tutor page still loads without reviews), but nothing breaks permanently.

@@ -118,20 +118,8 @@ revoke execute on function public.find_societies(text, int) from public;
 grant execute on function public.find_schools(text, int) to anon, authenticated;
 grant execute on function public.find_societies(text, int) to anon, authenticated;
 
--- 10 obviously fake placeholders each, so the flow works before real data is added.
--- Replace them with real schools/societies from the admin side; they're never indexed by search engines.
-insert into public.schools (name, slug, area, board, is_placeholder)
-select 'Example School ' || n || ' (placeholder)', 'example-school-' || n,
-       (array['Jayanagar','Koramangala','Indiranagar','HSR Layout','Whitefield','Malleshwaram','JP Nagar','BTM Layout','Banashankari','Hebbal'])[n],
-       (array['cbse','icse','state','cbse','icse','state','cbse','state','icse','cbse'])[n], true
-from generate_series(1, 10) n
-on conflict do nothing;
-
-insert into public.societies (name, slug, area, is_placeholder)
-select 'Example Apartments ' || n || ' (placeholder)', 'example-apartments-' || n,
-       (array['Jayanagar','Koramangala','Indiranagar','HSR Layout','Whitefield','Malleshwaram','JP Nagar','BTM Layout','Banashankari','Hebbal'])[n], true
-from generate_series(1, 10) n
-on conflict do nothing;
+-- The 10 placeholder schools/societies are data, not schema, so they live in
+-- drizzle/seed/0014_placeholder_places.sql (Lovable's migration tool doesn't allow inserts).
 
 -------------------------------------------------------------------------------
 -- Students: link to the shared lists (free-text columns stay as a fallback), grade, board.
