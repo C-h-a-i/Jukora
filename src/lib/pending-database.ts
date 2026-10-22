@@ -75,13 +75,18 @@ type PendingFunctions = {
   get_public_reviews: Fn<{ _slug: string }>;
 };
 type PendingTables = {
+  tutor_profiles: Omit<LiveDatabase["public"]["Tables"]["tutor_profiles"], "Row" | "Insert" | "Update"> & {
+    Row: LiveDatabase["public"]["Tables"]["tutor_profiles"]["Row"] & { og_image_url: string | null };
+    Insert: LiveDatabase["public"]["Tables"]["tutor_profiles"]["Insert"] & { og_image_url?: string | null };
+    Update: LiveDatabase["public"]["Tables"]["tutor_profiles"]["Update"] & { og_image_url?: string | null };
+  };
   enquiries: Table<Enquiry, "tutor_id" | "parent_name" | "phone">;
   reviews: Table<Review, "tutor_id" | "invite_id" | "rating">;
   review_invites: Table<Invite, "tutor_id" | "token_hash">;
 };
 export type Database = Omit<LiveDatabase, "public"> & {
   public: Omit<LiveDatabase["public"], "Tables" | "Functions"> & {
-    Tables: LiveDatabase["public"]["Tables"] & PendingTables;
+    Tables: Omit<LiveDatabase["public"]["Tables"], keyof PendingTables> & PendingTables;
     Functions: LiveDatabase["public"]["Functions"] & PendingFunctions;
   };
 };
