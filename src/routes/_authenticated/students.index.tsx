@@ -43,7 +43,7 @@ function StudentsPage() {
     );
   }, [data, q, status, batch, subject]);
 
-  const sel = "h-10 rounded-xl border bg-card px-3 text-sm";
+  const sel = "h-11 rounded-xl border-2 border-ink bg-card px-3 text-sm font-semibold";
   // This month's paid / partial / unpaid status for each student.
   const statusById = useMemo(() => {
     if (!data) return new Map<string, "paid" | "partial" | "unpaid">();
