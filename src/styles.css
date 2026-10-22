@@ -80,6 +80,7 @@
   --color-kuri-block: var(--kuri-block);
   --color-ai-block: var(--ai-block);
   --color-fuji-block: var(--fuji-block);
+  --color-on-light: var(--on-light);
 }
 
 :root {
@@ -167,7 +168,73 @@
   --kuri-soft: oklch(0.945 0.025 60);
   --washi: oklch(0.975 0.01 85);
   --ink-line: oklch(0.4 0.125 268 / 0.08);
+  --on-light: oklch(0.2 0.03 270);
 }
+
+/* Night study room: sumi-ink desk, paper-white outlines, the same dyes glowing a little brighter. */
+.dark {
+  color-scheme: dark;
+  --background: oklch(0.17 0.025 270);
+  --foreground: oklch(0.95 0.01 90);
+  --ink: oklch(0.88 0.015 90);
+  --paper: oklch(0.17 0.025 270);
+  --card: oklch(0.22 0.03 270);
+  --card-foreground: oklch(0.95 0.01 90);
+  --popover: oklch(0.22 0.03 270);
+  --popover-foreground: oklch(0.95 0.01 90);
+  --primary: oklch(0.74 0.12 270);
+  --primary-foreground: oklch(0.17 0.03 270);
+  --primary-soft: oklch(0.3 0.06 270);
+  --secondary: oklch(0.27 0.03 270);
+  --secondary-foreground: oklch(0.93 0.01 90);
+  --muted: oklch(0.26 0.025 270);
+  --muted-foreground: oklch(0.75 0.02 270);
+  --accent: oklch(0.84 0.15 85);
+  --accent-foreground: oklch(0.2 0.03 270);
+  --seal: oklch(0.62 0.2 33);
+  --yuzu-block: oklch(0.82 0.14 85);
+  --matcha-block: oklch(0.7 0.13 150);
+  --asagi-block: oklch(0.72 0.1 225);
+  --sakura-block: oklch(0.78 0.11 0);
+  --kuri-block: oklch(0.45 0.07 50);
+  --ai-block: oklch(0.32 0.11 270);
+  --fuji-block: oklch(0.45 0.16 290);
+  --shadow-sticker: 3px 3px 0 oklch(0 0 0 / 0.55);
+  --shadow-sticker-lg: 5px 5px 0 oklch(0 0 0 / 0.55);
+  --warning: oklch(0.78 0.14 70);
+  --warning-foreground: oklch(0.9 0.08 80);
+  --warning-soft: oklch(0.3 0.06 70);
+  --success: oklch(0.72 0.13 145);
+  --success-soft: oklch(0.28 0.05 145);
+  --destructive: oklch(0.65 0.2 25);
+  --border: oklch(0.36 0.03 270);
+  --input: oklch(0.4 0.03 270);
+  --ring: oklch(0.74 0.12 270);
+  --gradient-hero: linear-gradient(160deg, oklch(0.32 0.11 268), oklch(0.22 0.08 274));
+  --shadow-soft: 0 8px 24px -14px oklch(0 0 0 / 0.6);
+  --shadow-lift: 0 16px 36px -18px oklch(0 0 0 / 0.7);
+  --ai: oklch(0.76 0.11 268);
+  --ai-soft: oklch(0.27 0.05 268);
+  --asagi: oklch(0.78 0.08 205);
+  --asagi-soft: oklch(0.27 0.04 205);
+  --matcha: oklch(0.78 0.1 140);
+  --matcha-soft: oklch(0.27 0.04 140);
+  --yuzu: oklch(0.85 0.11 85);
+  --yuzu-soft: oklch(0.29 0.05 85);
+  --sakura: oklch(0.8 0.09 0);
+  --sakura-soft: oklch(0.28 0.04 0);
+  --kuri: oklch(0.78 0.06 50);
+  --kuri-soft: oklch(0.27 0.03 50);
+  --washi: oklch(0.17 0.025 270);
+  --ink-line: oklch(0.85 0.05 268 / 0.08);
+  --sidebar: oklch(0.2 0.03 270);
+  --sidebar-foreground: oklch(0.93 0.01 90);
+  --sidebar-border: oklch(0.36 0.03 270);
+}
+.dark .press:hover { box-shadow: 4px 4px 0 oklch(0 0 0 / 0.55); }
+html { transition: background-color 250ms var(--ease-out), color 250ms var(--ease-out); }
+
+
 
 
 @utility bg-hero {

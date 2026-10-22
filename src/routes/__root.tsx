@@ -15,6 +15,7 @@ import appCss from "../styles.css?url";
 // Starts listening for the "can install" event as early as possible.
 import "@/components/InstallApp";
 import { RouteError } from "@/components/RouteError";
+import { THEME_SCRIPT } from "@/components/ThemeToggle";
 
 function NotFoundComponent() {
   return (
@@ -74,8 +75,9 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 
 function RootShell({ children }: { children: ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
         <HeadContent />
       </head>
       <body>
