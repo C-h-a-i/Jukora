@@ -7,15 +7,15 @@ export function LanguageSwitcher({ className = "" }: { className?: string }) {
   const lang = useUILang();
   return (
     <div className={`inline-flex items-center gap-2 ${className}`}>
-      <div role="group" aria-label="Language / ಭಾಷೆ / भाषा" className="inline-flex rounded-full border bg-card p-0.5 text-sm">
+      <div role="group" aria-label="Language / ಭಾಷೆ / भाषा" className="inline-flex rounded-full border-2 border-ink bg-card p-0.5 text-sm">
         {LANGS.map((l) => (
           <button
             key={l.code}
             type="button"
             onClick={() => setUILang(l.code)}
             aria-pressed={lang === l.code}
-            className={`min-h-10 min-w-11 rounded-full px-3 font-semibold transition ${
-              lang === l.code ? "bg-primary text-primary-foreground" : "text-muted-foreground"
+            className={`min-h-11 min-w-11 rounded-full px-3 font-bold transition ${
+              lang === l.code ? "bg-primary text-primary-foreground" : "text-foreground"
             }`}
           >
             {l.code === "en" ? "EN" : l.native}

@@ -697,3 +697,8 @@ break Lovable's sync.
 - **Formatting:** `npx eslint src --fix` would reformat ~1,700 lines to the Prettier style. It was
   left alone to keep these commits readable and avoid clashing with Lovable's edits.
 - Per-tutor **"report a problem"** for parents (beyond reporting reviews).
+
+## Bold redesign check (Lovable "Tokyo study notebook")
+- Reviewed Lovable's 25 commits: visual layer only (tokens, patterns, subject line colours, buttons/inputs/badges, homepage, For Tutors, results, tutor page, students list, poster, icons). No logic, route, database or translation changes.
+- Checks: typecheck, 78 tests, production build, axe (wcag2a/aa/21aa + best-practice) on 5 public pages x 3 languages x phone/desktop and 6 signed-in screens x 2 languages: 0 issues, no sideways scroll, one h1 per page.
+- Fixes: language switcher tap targets raised to 44px and restyled with the ink outline; onboarding screen now has a main landmark.

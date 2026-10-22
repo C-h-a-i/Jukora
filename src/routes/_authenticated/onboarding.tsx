@@ -53,7 +53,7 @@ function Onboarding() {
   );
 
   return (
-    <div className="mx-auto flex min-h-screen max-w-md flex-col justify-center gap-6 px-5 py-10">
+    <main className="mx-auto flex min-h-screen max-w-md flex-col justify-center gap-6 px-5 py-10">
       <LanguageSwitcher className="self-start" />
       <div>
         <h1 className="text-2xl font-bold">{t.welcome}</h1>
@@ -77,6 +77,6 @@ function Onboarding() {
         ))}
       </ol>
       <Button size="lg" disabled={busy || !data} onClick={go}>{t.continue}</Button>
-    </div>
+    </main>
   );
 }
