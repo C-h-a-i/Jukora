@@ -1,4 +1,4 @@
-import { createFileRoute, useNavigate } from "@tanstack/react-router";
+import { Navigate, createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import QRCode from "qrcode";
 import { Copy, ImagePlus } from "lucide-react";
@@ -55,6 +55,9 @@ function PayPage() {
     await refresh();
     navigate({ to: "/settings" });
   }
+
+  // Nothing to pay while FeeBook is free.
+  if (data && !data.billingEnabled) return <Navigate to="/home" replace />;
 
   return (
     <AppShell title={t.payPrice(PLAN_PRICE)}>

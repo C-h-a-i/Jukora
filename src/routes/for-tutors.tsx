@@ -6,14 +6,26 @@ import hero from "@/assets/hero.webp";
 import { LegalFooter } from "@/components/LegalPage";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 import { useT } from "@/lib/i18n";
+import { fetchBillingEnabled, useBillingEnabled } from "@/lib/billing";
 
 export const Route = createFileRoute("/for-tutors")({
-  head: () => ({
+  loader: async () => ({ billing: await fetchBillingEnabled() }),
+  head: ({ loaderData }) => ({
     meta: [
       { title: "FeeBook — Get tuition fees paid on time" },
-      { name: "description", content: `FeeBook helps tuition teachers in India track fees and send polite WhatsApp reminders. ₹${PLAN_PRICE}/month, 7 days free.` },
+      {
+        name: "description",
+        content: loaderData?.billing
+          ? `FeeBook helps tuition teachers in India track fees and send polite WhatsApp reminders. ₹${PLAN_PRICE}/month, 7 days free.`
+          : "FeeBook helps tuition teachers in India track fees, send polite WhatsApp reminders and get found by parents. Free for now.",
+      },
       { property: "og:title", content: "FeeBook — Stop chasing fees. Get paid on time." },
-      { property: "og:description", content: "Track tuition fees and send WhatsApp reminders and receipts in one tap. 7 days free." },
+      {
+        property: "og:description",
+        content: loaderData?.billing
+          ? "Track tuition fees and send WhatsApp reminders and receipts in one tap. 7 days free."
+          : "Track tuition fees and send WhatsApp reminders and receipts in one tap. Free for now.",
+      },
     ],
     links: [{ rel: "canonical", href: `${SITE_URL}/for-tutors` }],
   }),
@@ -24,6 +36,8 @@ const FEATURE_ICONS = [Receipt, BellRing, MessageCircle, Smartphone, History, Wa
 
 function Landing() {
   const { t } = useT();
+  const billing = useBillingEnabled(Route.useLoaderData().billing);
+  const cta = billing ? t.startTrial : t.startFree;
   return (
     <div className="min-h-screen">
       <header className="mx-auto flex max-w-5xl items-center justify-between gap-2 px-5 py-4">
@@ -39,8 +53,8 @@ function Landing() {
           <h1 className="text-4xl font-extrabold leading-tight md:text-5xl">{t.heroTitle}</h1>
           <p className="text-lg text-muted-foreground">{t.heroSub}</p>
           <div className="space-y-2">
-            <Button asChild size="lg" className="w-full sm:w-auto"><Link to="/auth">{t.startTrial}</Link></Button>
-            <p className="text-sm text-muted-foreground">{t.trialNote}</p>
+            <Button asChild size="lg" className="w-full sm:w-auto"><Link to="/auth">{cta}</Link></Button>
+            <p className="text-sm text-muted-foreground">{billing ? t.trialNote : t.freeNote}</p>
           </div>
         </div>
         <img src={hero} alt={t.heroAlt} width={1024} height={1024} decoding="async" className="w-full rounded-3xl shadow-soft" />
@@ -76,15 +90,19 @@ function Landing() {
 
       <section className="px-5 pb-16">
         <div className="mx-auto max-w-md space-y-5 rounded-3xl bg-hero p-8 text-center text-primary-foreground shadow-soft">
-          <p className="text-sm uppercase tracking-widest opacity-80">{t.simplePricing}</p>
-          <p className="font-display text-5xl font-extrabold">₹{PLAN_PRICE}<span className="text-lg font-semibold opacity-80">{t.perMonth}</span></p>
+          <p className="text-sm uppercase tracking-widest opacity-80">{billing ? t.simplePricing : t.freePricingLabel}</p>
+          {billing ? (
+            <p className="font-display text-5xl font-extrabold">₹{PLAN_PRICE}<span className="text-lg font-semibold opacity-80">{t.perMonth}</span></p>
+          ) : (
+            <p className="font-display text-5xl font-extrabold">{t.freePriceWord}</p>
+          )}
           <ul className="space-y-2 text-left">
-            {t.pricingPoints.map((x) => (
+            {(billing ? t.pricingPoints : t.freePoints).map((x) => (
               <li key={x} className="flex items-center gap-2"><Check className="size-5 text-accent" /> {x}</li>
             ))}
           </ul>
-          <p className="rounded-xl bg-primary-foreground/10 p-3 text-sm">{t.valueLine}</p>
-          <Button asChild variant="accent" size="lg" className="w-full"><Link to="/auth">{t.startTrial}</Link></Button>
+          <p className="rounded-xl bg-primary-foreground/10 p-3 text-sm">{billing ? t.valueLine : t.freeValueLine}</p>
+          <Button asChild variant="accent" size="lg" className="w-full"><Link to="/auth">{cta}</Link></Button>
         </div>
       </section>
 

@@ -73,6 +73,8 @@ type PendingFunctions = {
   moderate_review: Fn<{ _review_id: string; _action: string }>;
   review_queue: Fn<Record<string, never>, ReviewQueue[]>;
   get_public_reviews: Fn<{ _slug: string }>;
+  billing_status: Fn<Record<string, never>, { enabled: boolean; changed_at: string | null }>;
+  set_billing: Fn<{ _enabled: boolean; _trial_days?: number }, { enabled: boolean; trials_started: number }>;
 };
 type PendingTables = {
   tutor_profiles: Omit<LiveDatabase["public"]["Tables"]["tutor_profiles"], "Row" | "Insert" | "Update"> & {

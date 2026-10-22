@@ -9,14 +9,15 @@ import { Eye, EyeOff } from "lucide-react";
 import { SUPPORT_WA_LINK } from "@/lib/config";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 import { getT, useT } from "@/lib/i18n";
+import { useBillingEnabled } from "@/lib/billing";
 
 export const Route = createFileRoute("/auth")({
   head: () => ({
     meta: [
       { title: "Sign in to FeeBook" },
-      { name: "description", content: "Sign in or start your 7-day free FeeBook trial." },
+      { name: "description", content: "Sign in to FeeBook or create your account." },
       { property: "og:title", content: "Sign in to FeeBook" },
-      { property: "og:description", content: "Sign in or start your 7-day free FeeBook trial." },
+      { property: "og:description", content: "Sign in to FeeBook or create your account." },
     ],
   }),
   component: AuthPage,
@@ -25,6 +26,7 @@ export const Route = createFileRoute("/auth")({
 function AuthPage() {
   const navigate = useNavigate();
   const { t } = useT();
+  const billing = useBillingEnabled();
   const [mode, setMode] = useState<"signup" | "signin">("signup");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -71,8 +73,8 @@ function AuthPage() {
       ) : (
         <form onSubmit={submit} className="space-y-4 rounded-2xl border bg-card p-6 shadow-soft">
           <div>
-            <h1 className="text-xl font-bold">{mode === "signup" ? t.startTrialTitle : t.welcomeBack}</h1>
-            <p className="text-sm text-muted-foreground">{mode === "signup" ? t.startTrialSub : t.signInSub}</p>
+            <h1 className="text-xl font-bold">{mode === "signup" ? (billing ? t.startTrialTitle : t.freeSignupTitle) : t.welcomeBack}</h1>
+            <p className="text-sm text-muted-foreground">{mode === "signup" ? (billing ? t.startTrialSub : t.freeSignupSub) : t.signInSub}</p>
           </div>
           <div className="space-y-1.5">
             <Label htmlFor="email">{t.email}</Label>

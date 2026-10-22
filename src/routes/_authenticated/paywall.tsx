@@ -1,4 +1,4 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { Navigate, createFileRoute, Link } from "@tanstack/react-router";
 import { AppShell, Card } from "@/components/AppShell";
 import { valueStats } from "@/components/ValueStats";
 import { Button } from "@/components/ui/button";
@@ -16,6 +16,9 @@ function Paywall() {
   const { data, access } = useAppData();
   const { t } = useT();
   const v = data ? valueStats(data) : null;
+  // Nothing to pay while FeeBook is free.
+  if (data && !data.billingEnabled) return <Navigate to="/home" replace />;
+
   return (
     <AppShell title={t.yourPlan}>
       {data && v && (

@@ -4,6 +4,7 @@ import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 import type { FeeChange, Payment, Reminder, Student } from "./fees";
 import { getAccess, type Subscription } from "./subscription";
+import { fetchBillingEnabled } from "./billing";
 import { getT } from "./i18n";
 import { fetchAllPages } from "./paging";
 
@@ -27,11 +28,12 @@ async function fetchAll() {
   const uid = u.user?.id;
   if (!uid) throw new Error("Not signed in");
   // Everything that can grow past 1,000 rows is loaded page by page (see paging.ts).
-  const [p, s, b, role, students0, payments, reminders, feeChanges] = await Promise.all([
+  const [p, s, b, role, billingEnabled, students0, payments, reminders, feeChanges] = await Promise.all([
     supabase.from("profiles").select("*").eq("id", uid).maybeSingle(),
     supabase.from("subscriptions").select("*").eq("user_id", uid).maybeSingle(),
     supabase.from("batches").select("id,name").order("name"),
     supabase.rpc("has_role", { _user_id: uid, _role: "admin" }),
+    fetchBillingEnabled(),
     fetchAllPages((from, to) => supabase.from("students").select("*").order("name").order("id").range(from, to)),
     fetchAllPages((from, to) => supabase.from("payments").select("*").order("created_at", { ascending: false }).order("id").range(from, to)),
     fetchAllPages((from, to) => supabase.from("reminders").select("*").order("sent_at", { ascending: false }).order("id").range(from, to)),
@@ -54,6 +56,7 @@ async function fetchAll() {
     payments: payments as Payment[],
     reminders: reminders as Reminder[],
     isAdmin: !!role.data,
+    billingEnabled,
   };
 }
 
@@ -61,7 +64,8 @@ export type AppData = Awaited<ReturnType<typeof fetchAll>>;
 
 export function useAppData() {
   const q = useQuery({ queryKey: ["app"], queryFn: fetchAll });
-  const access = getAccess(q.data?.subscription ?? null);
+  // Until the data loads, treat it as free so nobody is bounced to a paywall by mistake.
+  const access = getAccess(q.data?.subscription ?? null, new Date(), q.data?.billingEnabled ?? false);
   const usesBatches = !!q.data?.profile && (q.data.profile.user_type === "centre" || q.data.profile.batches_enabled);
   return { ...q, access, usesBatches };
 }

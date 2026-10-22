@@ -91,10 +91,11 @@ function SettingsPage() {
               <span className="text-muted-foreground">{t.statusLabel}</span>
               <b>{t.planStatus[access.mode]}</b>
             </div>
+            {access.mode === "free" && <p className="text-sm text-muted-foreground">{t.freePlanNote}</p>}
             {access.mode === "trial" && access.endsAt && <Line label={t.trialEnds} value={fmtDate(access.endsAt, locale)} />}
             {sub?.paid_until && <Line label={t.paidMonthEnds} value={fmtDate(sub.paid_until, locale)} />}
             {access.mode === "pending" && access.endsAt && <Line label={t.verifyingUntil} value={fmtDate(access.endsAt, locale)} />}
-            {access.mode !== "pending" && (
+            {access.mode !== "pending" && access.mode !== "free" && (
               <Button asChild className="w-full"><Link to="/pay">{t.renewPrice(PLAN_PRICE)}</Link></Button>
             )}
           </Card>
@@ -103,7 +104,7 @@ function SettingsPage() {
           <InstallSetting />
           <Button asChild variant="outline" className="w-full justify-start"><Link to="/summary"><BarChart3 /> {t.monthlySummary}</Link></Button>
           {data.isAdmin && (
-            <Button asChild variant="outline" className="w-full justify-start"><Link to="/admin"><ShieldCheck /> Admin: pending payments</Link></Button>
+            <Button asChild variant="outline" className="w-full justify-start"><Link to="/admin"><ShieldCheck /> Admin</Link></Button>
           )}
 
           <Card className="space-y-3">

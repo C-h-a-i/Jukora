@@ -1,8 +1,10 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { LegalPage } from "@/components/LegalPage";
+import { fetchBillingEnabled, useBillingEnabled } from "@/lib/billing";
 import { OPERATOR_NAME, PLAN_PRICE, SUPPORT_CONTACT, SUPPORT_EMAIL, SUPPORT_WA_LINK } from "@/lib/config";
 
 export const Route = createFileRoute("/terms")({
+  loader: async () => ({ billing: await fetchBillingEnabled() }),
   head: () => ({
     meta: [
       { title: "Terms of Service — FeeBook" },
@@ -13,8 +15,9 @@ export const Route = createFileRoute("/terms")({
 });
 
 function Terms() {
+  const billing = useBillingEnabled(Route.useLoaderData().billing);
   return (
-    <LegalPage title="Terms of Service" updated="21 October 2026">
+    <LegalPage title="Terms of Service" updated="22 October 2026">
       <p>
         These terms are an agreement between you and {OPERATOR_NAME}, who runs FeeBook from Bengaluru, Karnataka
         ("we", "us"). By creating an account you agree to them. Please also read our{" "}
@@ -38,30 +41,49 @@ function Terms() {
         <li>If you forget your password, contact us and we will help you regain access after confirming it is you.</li>
       </ul>
 
-      <h2>Free trial and subscription</h2>
-      <ul>
-        <li>New accounts get a 7-day free trial with full access. No payment details are needed to start.</li>
-        <li>
-          After the trial, FeeBook costs ₹{PLAN_PRICE} per month, paid by UPI. Your paid month starts when we verify
-          your payment.
-        </li>
-        <li>Subscriptions do not renew automatically. You pay again each month only if you want to continue.</li>
-        <li>
-          If you don't renew, your account becomes read-only: you can still see all your data, but can't add or change
-          anything until you pay again.
-        </li>
-        <li>We may change the price in future. Any change applies from your next payment, and we will tell you first.</li>
-      </ul>
+      {billing ? (
+        <>
+        <h2>Free trial and subscription</h2>
+        <ul>
+          <li>New accounts get a 7-day free trial with full access. No payment details are needed to start.</li>
+          <li>
+            After the trial, FeeBook costs ₹{PLAN_PRICE} per month, paid by UPI. Your paid month starts when we verify
+            your payment.
+          </li>
+          <li>Subscriptions do not renew automatically. You pay again each month only if you want to continue.</li>
+          <li>
+            If you don't renew, your account becomes read-only: you can still see all your data, but can't add or change
+            anything until you pay again.
+          </li>
+          <li>We may change the price in future. Any change applies from your next payment, and we will tell you first.</li>
+        </ul>
 
-      <h2>Refunds</h2>
-      <ul>
-        <li>You can try FeeBook free for 7 days before paying, so payments are generally non-refundable.</li>
-        <li>
-          If you were charged by mistake, paid twice, or paid but couldn't use FeeBook because of a problem on our side,
-          contact us within 7 days and we will refund you to the same UPI account.
-        </li>
-        <li>If we reject a payment we couldn't verify, and you did pay, contact us with proof and we will sort it out.</li>
-      </ul>
+        <h2>Refunds</h2>
+        <ul>
+          <li>You can try FeeBook free for 7 days before paying, so payments are generally non-refundable.</li>
+          <li>
+            If you were charged by mistake, paid twice, or paid but couldn't use FeeBook because of a problem on our side,
+            contact us within 7 days and we will refund you to the same UPI account.
+          </li>
+          <li>If we reject a payment we couldn't verify, and you did pay, contact us with proof and we will sort it out.</li>
+        </ul>
+        </>
+      ) : (
+        <>
+        <h2>Price</h2>
+        <ul>
+          <li>FeeBook is free to use right now. No payment details are needed.</li>
+          <li>
+            If we start charging, every existing account gets at least 30 more days of free use from that day, and the app
+            will show how many days are left before you need to pay.
+          </li>
+          <li>
+            If you then choose not to pay, your account becomes read-only: you can still see all your data, but can't add
+            or change anything until you pay.
+          </li>
+        </ul>
+        </>
+      )}
 
       <h2>Fair use</h2>
       <p>You agree not to:</p>

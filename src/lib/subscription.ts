@@ -6,7 +6,7 @@ export interface Subscription {
   notice: string | null;
 }
 
-export type AccessMode = "trial" | "pending" | "active" | "expired";
+export type AccessMode = "free" | "trial" | "pending" | "active" | "expired";
 export interface Access {
   mode: AccessMode;
   canWrite: boolean;
@@ -17,7 +17,9 @@ export interface Access {
 
 const DAY = 86400000;
 
-export function getAccess(sub: Subscription | null, now = new Date()): Access {
+/** `billing` false means FeeBook is free right now: everyone can edit and no plan banners show. */
+export function getAccess(sub: Subscription | null, now = new Date(), billing = true): Access {
+  if (!billing) return { mode: "free", canWrite: true, endsAt: null, daysLeft: 0, banner: null };
   if (!sub) return { mode: "expired", canWrite: false, endsAt: null, daysLeft: 0, banner: null };
   const t = now.getTime();
   const paid = sub.paid_until ? new Date(sub.paid_until) : null;

@@ -128,6 +128,14 @@ describe("upi", () => {
 
 describe("subscription access", () => {
   const now = new Date("2026-10-21T00:00:00Z");
+  it("free mode: anyone can edit, no banners, even with an expired trial or no row", () => {
+    const expired = { status: "expired" as const, trial_ends_at: "2026-09-01T00:00:00Z", paid_until: null, pending_until: null, notice: null };
+    for (const sub of [expired, null]) {
+      const a = getAccess(sub, now, false);
+      expect(a).toMatchObject({ mode: "free", canWrite: true, banner: null });
+    }
+    expect(getAccess(expired, now, true).canWrite).toBe(false);
+  });
   it("trial ending warns at 2 days", () => {
     const a = getAccess({ status: "trial", trial_ends_at: "2026-10-23T00:00:00Z", paid_until: null, pending_until: null, notice: null }, now);
     expect(a.canWrite).toBe(true);

@@ -39,6 +39,7 @@ each one **in this order**, exactly as written, **before publishing** the new ap
 4. `0018_profile_page.sql` (Phase 4)
 5. `0019_enquiries_and_views.sql` (Phase 5)
 6. `0020_reviews.sql` (Phase 7)
+7. `0027_free_mode.sql` (free mode and the billing switch, see below)
 
 Phase 0 (`0013_phase0_fixes.sql`) is already live: Lovable applied it as
 `0015_phase0_fixes.sql`. Phases 6 and 8 have no database changes. Every migration in this round is
@@ -396,6 +397,38 @@ and there are no pre-ticked boxes or hidden costs.
 
 ---
 
+## Free mode and the billing switch
+
+FeeBook is **free for now**, so we can onboard the first 50+ tutors. The ₹199/month plan is still
+built in and can be switched back on in one tap, with no new release.
+
+**How it works**
+
+- One setting in the database, `app_settings.billing_enabled`, controls billing. It's **off** by default:
+  with no settings row at all, FeeBook is free.
+- While it's off:
+  - every tutor can add and edit, whatever their old trial says;
+  - every published tutor appears in search, on their page, in parent requests and in reviews;
+  - the app hides all prices, trial banners, the paywall and the pay page. Settings shows "Plan: Free",
+    and `/pay` and `/paywall` send tutors to Home;
+  - the For Tutors page, sign-up page and Terms say "free for now" in all three languages.
+- **To start charging:** Admin → Billing → "Turn on the paid plan…". Choose the trial length
+  (default 30 days) and confirm. Every tutor without a paid month gets a fresh trial from that moment,
+  so nobody is locked out on day one. When their trial ends, the old ₹199 rules apply.
+- **To go back to free:** Admin → Billing → "Turn billing off". This takes effect immediately and
+  doesn't change anyone's trial or paid month.
+- Changing the **price** is still the `PLAN_PRICE` setting in `src/lib/config.ts`.
+
+**Promise on the site:** the free-mode Terms and For Tutors page say existing tutors get at least 30
+days of free use once charging starts. The Admin switch defaults to 30 days and warns if you go lower.
+
+**Database:** `0027_free_mode.sql` (schema only, safe to run more than once). It adds
+`app_settings`, `billing_enabled()`, `billing_status()` (public), `set_billing()` (admin only), and
+updates `can_write()` to "billing off, or the old trial/paid rules". Apply it with Lovable before
+publishing. Until then, the app treats billing as off, but the database still uses the old trial rules.
+
+---
+
 ## Notes on migration history (not rewritten)
 
 These are documented rather than "fixed", because rewriting already-applied history would
@@ -421,12 +454,13 @@ break Lovable's sync.
 
 ## Testing
 
-- **App logic:** `npm test` (Vitest, 61 tests) covers fees, reminders, imports, paging, profile
+- **App logic:** `npm test` (Vitest, 62 tests) covers fees, reminders, imports, paging, profile
   rules, translations, subject names (including a check that the app and database lists match),
   the parent's answers in the URL, filter chips, shortlist limits, sitemap XML, "Best for",
   next profile steps and the review hold rule.
-- **Database:** all 21 migrations are run in order on a fresh Postgres 16 database with a small
-  stand-in for Supabase's `auth` and `storage` schemas, then 45 scenario checks run, including:
+- **Database:** all migrations (28 files, including Lovable's copies) are run in order on a fresh Postgres 16 database with a small
+  stand-in for Supabase's `auth` and `storage` schemas, then 55 scenario checks run (the paid-plan ones with billing switched on), including: free mode
+  and the billing switch (who can change it, trials on switch-on, paid tutors untouched),
   consent and listing consent, count and badge privacy (2+/3+ thresholds), publish rules,
   expired plans hidden everywhere, photo rules, retention maths, admin-only school lists, search
   ranking and filters, sitemap contents, request/enquiry consent, dedupe and rate limits, purges,
