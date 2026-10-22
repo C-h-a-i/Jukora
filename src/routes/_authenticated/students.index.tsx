@@ -9,6 +9,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { useAppData, useWriteGuard } from "@/lib/app-data";
 import { ordinal, rupees } from "@/lib/format";
+import { LINE_BLOCK, LINE_EDGE, subjectColor } from "@/lib/subject-colors";
 import { StatusPill } from "@/components/fee-actions";
 import { buildMonthRows, monthKey } from "@/lib/fees";
 
@@ -102,10 +103,13 @@ function StudentsPage() {
         ) : (
           list.map((s) => (
             <Link key={s.id} to="/students/$id" params={{ id: s.id }} className="block">
-              <Card className="flex items-center justify-between gap-3 p-3.5">
+              <Card className={`flex items-center justify-between gap-3 border-l-[8px] p-3.5 ${LINE_EDGE[subjectColor(s.subjects[0])]}`}>
                 <div className="min-w-0">
                   <p className="truncate font-semibold">{s.name}{!s.active && <span className="ml-2 text-sm text-muted-foreground">{t.inactiveTag}</span>}</p>
-                  <p className="truncate text-sm text-muted-foreground">
+                  <p className="flex items-center gap-1.5 truncate text-sm text-muted-foreground">
+                    {s.subjects.slice(0, 3).map((sub) => (
+                      <span key={sub} className={`size-2.5 shrink-0 rounded-full border border-ink ${LINE_BLOCK[subjectColor(sub)]}`} aria-hidden />
+                    ))}
                     {[s.subjects.join(", "), usesBatches && data?.batches.find((b) => b.id === s.batch_id)?.name].filter(Boolean).join(" · ") || s.parent_name}
                   </p>
                 </div>
