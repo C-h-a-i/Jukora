@@ -204,6 +204,13 @@
       "when": 1792635732798,
       "tag": "0028_free_mode",
       "breakpoints": true
+    },
+    {
+      "idx": 29,
+      "version": "7",
+      "when": 1792666604161,
+      "tag": "0029_tighten_places_and_photo_policies",
+      "breakpoints": true
     }
   ]
 }
