@@ -1,5 +1,6 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { Seal } from "@/components/Brand";
+import { LINE_BLOCK, subjectColor } from "@/lib/subject-colors";
 import { Logo } from "@/components/Brand";
 import {
   BookOpen,
@@ -131,10 +132,13 @@ function TutorPage() {
   return (
     <Shell>
       {/* Hero */}
-      <section className="overflow-hidden rounded-3xl border border-border/80 bg-card shadow-lift" aria-labelledby="tutor-name">
-        <div className="h-20 bg-hero" />
+      <section className="overflow-hidden rounded-3xl border-2 border-ink bg-card shadow-sticker-lg" aria-labelledby="tutor-name">
+        <div className={`relative h-24 overflow-hidden border-b-2 border-ink ${LINE_BLOCK[subjectColor(p.subjects[0])]}`}>
+          <div className="absolute inset-0 bg-grid opacity-60" aria-hidden />
+          <span className="absolute -top-4 right-3 font-display text-8xl font-black leading-none opacity-20" aria-hidden>塾</span>
+        </div>
         <div className="-mt-12 space-y-3 px-5 pb-5">
-          <div className="size-24 overflow-hidden rounded-full border-4 border-card bg-secondary">
+          <div className="relative size-24 overflow-hidden rounded-full border-[3px] border-ink bg-secondary shadow-sticker">
             {p.photo_url ? (
               <img src={p.photo_url} alt={p.name} width={96} height={96} decoding="async" fetchPriority="high" className="size-full object-cover" />
             ) : (
@@ -144,14 +148,14 @@ function TutorPage() {
             )}
           </div>
           <div>
-            <h1 id="tutor-name" className="text-2xl font-extrabold leading-tight">
+            <h1 id="tutor-name" className="text-3xl font-black leading-tight">
               {p.name}
             </h1>
             {p.headline && <p className="mt-1 text-muted-foreground">{p.headline}</p>}
           </div>
           <ul className="flex flex-wrap gap-2 text-sm">
             {p.subjects.slice(0, 6).map((s) => (
-              <li key={s} className="rounded-full bg-primary-soft px-3 py-1 font-semibold text-primary">
+              <li key={s} className={`rounded-full border-2 border-ink px-3 py-1 font-bold ${LINE_BLOCK[subjectColor(s)]}`}>
                 {s}
               </li>
             ))}
