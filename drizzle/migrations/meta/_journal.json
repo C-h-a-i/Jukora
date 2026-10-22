@@ -169,6 +169,13 @@
       "when": 1792634306041,
       "tag": "0023_demand_leads",
       "breakpoints": true
+    },
+    {
+      "idx": 24,
+      "version": "7",
+      "when": 1792634330743,
+      "tag": "0024_profile_page",
+      "breakpoints": true
     }
   ]
 }
