@@ -59,6 +59,19 @@
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-ring: var(--sidebar-ring);
+  --color-ai: var(--ai);
+  --color-ai-soft: var(--ai-soft);
+  --color-asagi: var(--asagi);
+  --color-asagi-soft: var(--asagi-soft);
+  --color-matcha: var(--matcha);
+  --color-matcha-soft: var(--matcha-soft);
+  --color-yuzu: var(--yuzu);
+  --color-yuzu-soft: var(--yuzu-soft);
+  --color-sakura: var(--sakura);
+  --color-sakura-soft: var(--sakura-soft);
+  --color-kuri: var(--kuri);
+  --color-kuri-soft: var(--kuri-soft);
+  --color-washi: var(--washi);
 }
 
 :root {
@@ -118,7 +131,25 @@
   --sidebar-accent-foreground: oklch(0.3 0.045 270);
   --sidebar-border: oklch(0.895 0.014 272);
   --sidebar-ring: oklch(0.4 0.125 268);
+
+  /* Japanese traditional accents. Each has a strong tone (text/icons, AA on its -soft tint and on paper)
+     and a -soft tint for section and card backgrounds. */
+  --ai: oklch(0.4 0.125 268);
+  --ai-soft: oklch(0.93 0.03 268);
+  --asagi: oklch(0.45 0.08 205);
+  --asagi-soft: oklch(0.94 0.03 200);
+  --matcha: oklch(0.45 0.1 140);
+  --matcha-soft: oklch(0.945 0.035 135);
+  --yuzu: oklch(0.46 0.09 85);
+  --yuzu-soft: oklch(0.96 0.06 95);
+  --sakura: oklch(0.47 0.11 0);
+  --sakura-soft: oklch(0.955 0.025 0);
+  --kuri: oklch(0.42 0.07 50);
+  --kuri-soft: oklch(0.945 0.025 60);
+  --washi: oklch(0.975 0.01 85);
+  --ink-line: oklch(0.4 0.125 268 / 0.08);
 }
+
 
 @utility bg-hero {
   background-image: var(--gradient-hero);
@@ -155,6 +186,34 @@
 }
 @utility animate-stamp {
   animation: stamp-press 520ms var(--ease-out) 350ms both;
+}
+/* Faint washi-paper fibre texture (tiny inline SVG noise). */
+@utility bg-washi {
+  background-color: var(--washi);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .3 0 0 0 0 .3 0 0 0 0 .45 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+/* Seigaiha (waves) as a faint section background. */
+@utility bg-seigaiha {
+  background-image: radial-gradient(circle at 50% 100%, transparent 9px, var(--ink-line) 9px, var(--ink-line) 10px, transparent 10px, transparent 14px, var(--ink-line) 14px, var(--ink-line) 15px, transparent 15px, transparent 19px, var(--ink-line) 19px, var(--ink-line) 20px, transparent 20px);
+  background-size: 40px 20px;
+}
+/* Asanoha-like diamond lattice, very faint. */
+@utility bg-asanoha {
+  background-image:
+    linear-gradient(60deg, transparent 49.3%, var(--ink-line) 49.3%, var(--ink-line) 50.7%, transparent 50.7%),
+    linear-gradient(-60deg, transparent 49.3%, var(--ink-line) 49.3%, var(--ink-line) 50.7%, transparent 50.7%);
+  background-size: 28px 48px;
+}
+/* Index card: notebook margin rule on the left edge. */
+@utility card-index {
+  background-image: linear-gradient(to right, transparent 1.1rem, oklch(0.47 0.11 0 / 0.18) 1.1rem, oklch(0.47 0.11 0 / 0.18) calc(1.1rem + 1px), transparent calc(1.1rem + 1px));
+}
+/* Ink-brush divider: a tapered stroke. */
+@utility divider-brush {
+  height: 6px;
+  border: 0;
+  background: radial-gradient(ellipse at 30% 50%, oklch(0.24 0.035 270 / 0.35), transparent 70%);
+  mask-image: linear-gradient(to right, transparent, black 15%, black 70%, transparent);
 }
 
 @layer base {
