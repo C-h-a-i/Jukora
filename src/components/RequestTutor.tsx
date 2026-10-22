@@ -60,7 +60,7 @@ export function RequestTutor({ q }: { q: MatchQuery }) {
   }
 
   return (
-    <form onSubmit={submit} className="space-y-4 rounded-2xl border bg-card p-5" aria-labelledby="req-title" noValidate>
+    <form onSubmit={submit} className="space-y-4 rounded-2xl border-2 border-ink bg-card p-5 shadow-sticker" aria-labelledby="req-title" noValidate>
       <div>
         <h2 id="req-title" className="text-xl font-bold">
           {L.title}

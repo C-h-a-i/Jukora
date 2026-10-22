@@ -12,7 +12,8 @@ import type { MatchQuery } from "@/lib/match";
 import { feeRange } from "@/lib/profile";
 import type { TutorCard } from "@/lib/search";
 import { useShortlist } from "@/lib/shortlist";
-import { subjectLabel } from "@/lib/subjects";
+import { normalizeSubject, subjectLabel } from "@/lib/subjects";
+import { LINE_BLOCK, LINE_EDGE, subjectColor } from "@/lib/subject-colors";
 import { waLink } from "@/lib/format";
 import { gradeLabel } from "@/lib/filters";
 
@@ -71,7 +72,7 @@ export function TutorResultCard({ c, q, rank }: { c: TutorCard; q: MatchQuery; r
   const saved = has(c.slug);
 
   return (
-    <article className="card-index rounded-2xl border border-border/80 bg-card p-4 pl-7 shadow-soft transition-shadow hover:shadow-lift sm:p-5 sm:pl-8" aria-label={c.name}>
+    <article className={`press rounded-2xl border-2 border-l-[10px] border-ink bg-card p-4 shadow-sticker sm:p-5 ${LINE_EDGE[subjectColor(c.subjects[0])]}`} aria-label={c.name}>
       <div className="flex gap-4">
         <Avatar c={c} />
         <div className="min-w-0 flex-1">
@@ -82,6 +83,15 @@ export function TutorResultCard({ c, q, rank }: { c: TutorCard; q: MatchQuery; r
             </Link>
           </h2>
           {c.headline && <p className="mt-0.5 line-clamp-2 text-sm text-muted-foreground">{c.headline}</p>}
+          {c.subjects.length > 0 && (
+            <ul className="mt-2 flex flex-wrap gap-1.5 text-xs">
+              {c.subjects.slice(0, 4).map((sub) => (
+                <li key={sub} className={`rounded-full border-2 border-ink px-2 py-0.5 font-bold ${LINE_BLOCK[subjectColor(sub)]}`}>
+                  {subjectLabel(normalizeSubject(sub) ?? sub, lang)}
+                </li>
+              ))}
+            </ul>
+          )}
           <div className="mt-2 flex flex-wrap gap-x-3 gap-y-1 text-sm">
             {fees && (
               <span className="inline-flex items-center gap-1">
@@ -109,7 +119,7 @@ export function TutorResultCard({ c, q, rank }: { c: TutorCard; q: MatchQuery; r
       </p>
 
       <ul className="mt-3 flex flex-wrap gap-1.5 text-xs">
-        {best && <li className="rounded-full bg-primary/10 px-2.5 py-1 font-semibold text-primary">{best}</li>}
+        {best && <li className="rounded-full border-2 border-ink bg-yuzu-soft px-2.5 py-1 font-semibold text-foreground">{best}</li>}
         {c.society_count && c.match_reason.type !== "society" && (
           <li className="inline-flex items-center gap-1.5 rounded-full border border-seal/25 bg-seal/[0.06] px-2.5 py-1 font-semibold">
             <Seal size="sm" />
