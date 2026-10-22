@@ -27,7 +27,7 @@ describe("launch areas", () => {
   it("matches the areas data file exactly, with unique names, aliases and slugs", async () => {
     const fs = await import("node:fs");
     const sql = fs.readFileSync("drizzle/seed/0031_areas.sql", "utf8");
-    const rows = [...sql.matchAll(/^  \('([^']+)', '([a-z0-9-]+)',/gm)].map((m) => [m[1], m[2]]);
+    const rows = [...sql.matchAll(/^ {2}\('([^']+)', '([a-z0-9-]+)',/gm)].map((m) => [m[1], m[2]]);
     expect(rows.map((r) => r[0])).toEqual(AREAS);
     expect(rows.map((r) => r[1])).toEqual(AREA_LIST.map((a) => areaSlug(a.name)));
     expect(AREAS.length).toBeGreaterThanOrEqual(50);

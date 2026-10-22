@@ -433,6 +433,20 @@ publishing. Until then, the app treats billing as off, but the database still us
 
 ---
 
+## Third check (after the visibility revamp)
+
+- **Payment email headers:** a tutor's name went into the subject of the payment-proof email unchanged. A name
+  containing a line break could have added hidden headers (such as Bcc) to the email sent from the admin's Gmail.
+  Line breaks and control characters are now stripped from header values. This only applied while billing is on.
+- **Homepage wording:** "Four quick questions", but the finder has five steps (the fifth is optional). It now says
+  "A few quick questions" in all three languages, and "school and area" to match the new Area choice.
+- Checked on live data: school and area suggestions ("NPS", "BSK", "kora"), the full parent finder through to
+  results and the request form, area and school landing pages with correct addresses, the profile Area box
+  (picked area links to the list), a student's typed area ("Indira Nagar" → Indiranagar, linked), Google
+  button, and no hydration errors on any public page in English or Kannada.
+
+---
+
 ## Visibility first: new For Tutors page and Home screen
 
 FeeBook now sells itself to tutors as a way to **get more students**. Fee tracking is still there, but as a

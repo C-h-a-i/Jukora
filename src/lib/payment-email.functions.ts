@@ -11,7 +11,13 @@ function b64Bytes(bytes: Uint8Array) {
   return btoa(s);
 }
 const b64 = (s: string) => b64Bytes(new TextEncoder().encode(s));
-const header = (v: string) => (/^[\x00-\x7F]*$/.test(v) ? v : `=?UTF-8?B?${b64(v)}?=`);
+/** A safe email header value: line breaks and control characters removed (a name like "x\r\nBcc: y" can't add
+ *  headers), then plain ASCII as-is, anything else UTF-8 encoded. */
+const header = (raw: string) => {
+  // eslint-disable-next-line no-control-regex
+  const v = raw.replace(/[\u0000-\u001F\u007F]+/g, " ").trim();
+  return /^[ -~]*$/.test(v) ? v : `=?UTF-8?B?${b64(v)}?=`;
+};
 
 /** Emails the user's latest payment screenshot to the FeeBook owner's Gmail. */
 export const emailPaymentScreenshot = createServerFn({ method: "POST" })

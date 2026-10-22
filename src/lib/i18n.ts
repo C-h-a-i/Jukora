@@ -464,7 +464,7 @@ const en = {
   find: {
     heroTitle: "Find the perfect tutor for your child",
     heroSub:
-      "Tutors already trusted by families from your child's school and neighbourhood. Four quick questions, no sign-up.",
+      "Tutors already trusted by families from your child's school and area. A few quick questions, no sign-up.",
     step: (i: number, n: number) => `Step ${i} of ${n}`,
     back: "Back",
     next: "Next",
@@ -1295,7 +1295,7 @@ const kn: Dict = {
   logOut: "ಲಾಗ್ ಔಟ್",
   find: {
     heroTitle: "ನಿಮ್ಮ ಮಗುವಿಗೆ ಸರಿಯಾದ ಟ್ಯೂಟರ್ ಹುಡುಕಿ",
-    heroSub: "ನಿಮ್ಮ ಮಗುವಿನ ಶಾಲೆ ಮತ್ತು ಏರಿಯಾದ ಕುಟುಂಬಗಳು ಈಗಾಗಲೇ ನಂಬಿರುವ ಟ್ಯೂಟರ್‌ಗಳು. ನಾಲ್ಕು ಸಣ್ಣ ಪ್ರಶ್ನೆಗಳು, ಸೈನ್ ಅಪ್ ಬೇಕಿಲ್ಲ.",
+    heroSub: "ನಿಮ್ಮ ಮಗುವಿನ ಶಾಲೆ ಮತ್ತು ಏರಿಯಾದ ಕುಟುಂಬಗಳು ಈಗಾಗಲೇ ನಂಬಿರುವ ಟ್ಯೂಟರ್‌ಗಳು. ಕೆಲವು ಸಣ್ಣ ಪ್ರಶ್ನೆಗಳು, ಸೈನ್ ಅಪ್ ಬೇಕಿಲ್ಲ.",
     step: (i, n) => `${n} ರಲ್ಲಿ ${i}ನೇ ಹಂತ`,
     back: "ಹಿಂದೆ",
     next: "ಮುಂದೆ",
@@ -2107,7 +2107,7 @@ const hi: Dict = {
   logOut: "लॉग आउट",
   find: {
     heroTitle: "अपने बच्चे के लिए सही ट्यूटर ढूंढें",
-    heroSub: "ऐसे ट्यूटर जिन पर आपके बच्चे के स्कूल और इलाके के परिवार पहले से भरोसा करते हैं। चार छोटे सवाल, साइन-अप नहीं।",
+    heroSub: "ऐसे ट्यूटर जिन पर आपके बच्चे के स्कूल और एरिया के परिवार पहले से भरोसा करते हैं। कुछ छोटे सवाल, साइन-अप नहीं।",
     step: (i, n) => `${n} में से चरण ${i}`,
     back: "वापस",
     next: "आगे",
