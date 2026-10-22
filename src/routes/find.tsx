@@ -52,7 +52,7 @@ function FindPage() {
                   <Link
                     to="/find"
                     search={withoutChip(q, c.key)}
-                    className="inline-flex min-h-11 items-center gap-1.5 rounded-full border bg-card px-3.5 text-sm font-medium hover:bg-secondary"
+                    className="inline-flex min-h-11 items-center gap-1.5 press rounded-full border-2 border-ink bg-card px-3.5 text-sm font-bold shadow-sticker"
                     aria-label={r.removeFilter(c.label)}
                   >
                     {c.label}
