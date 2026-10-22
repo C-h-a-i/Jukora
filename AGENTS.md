@@ -10,6 +10,7 @@
 <!-- LOVABLE:END -->
 
 ## Architecture rules
+- Managed Google sign-in uses the generated Lovable helper and returns to public `/auth`; verified sessions enter `/home`, where existing profile completion sends new teachers to onboarding. This keeps OAuth outside the protected gate and reuses teacher profiles.
 - Fee/overdue/after-reminder math lives in `src/lib/fees.ts`; plan access math in `src/lib/subscription.ts` — both covered by `src/test/rules.test.ts`, keep UI free of these rules.
 - Read-only after plan end is enforced in the database via `can_write()` in RLS insert/update/delete policies, so the UI guard is only a convenience.
 - Subscription changes go only through the `submit_subscription_payment` / `review_subscription_payment` security-definer functions (admin checked via `has_role`); users have no direct write access to subscriptions.
