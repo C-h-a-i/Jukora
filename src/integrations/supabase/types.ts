@@ -14,6 +14,27 @@ export type Database = {
   }
   public: {
     Tables: {
+      app_settings: {
+        Row: {
+          billing_enabled: boolean
+          id: boolean
+          updated_at: string
+          updated_by: string | null
+        }
+        Insert: {
+          billing_enabled?: boolean
+          id?: boolean
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Update: {
+          billing_enabled?: boolean
+          id?: boolean
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Relationships: []
+      }
       batches: {
         Row: {
           created_at: string
@@ -906,6 +927,8 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      billing_enabled: { Args: never; Returns: boolean }
+      billing_status: { Args: never; Returns: Json }
       can_write: { Args: { _uid: string }; Returns: boolean }
       claim_payment_email: { Args: { _path: string }; Returns: string }
       create_enquiry: {
@@ -1083,6 +1106,10 @@ export type Database = {
           _society?: string
           _subject?: string
         }
+        Returns: Json
+      }
+      set_billing: {
+        Args: { _enabled: boolean; _trial_days?: number }
         Returns: Json
       }
       sitemap_entries: {
