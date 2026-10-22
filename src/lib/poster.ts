@@ -1,3 +1,4 @@
+import { subjectColor, type LineColor } from "./subject-colors";
 import QRCode from "qrcode";
 
 /**
@@ -19,7 +20,25 @@ export interface PosterInput {
 }
 
 // Jukora palette: paper, sumi ink, ai indigo, and the vermilion seal for verified proof.
-const C = { primary: "#2c3c8c", soft: "#e0e5f6", bg: "#f3f4f8", ink: "#1d2236", muted: "#4d5474", success: "#c63a22", sealSoft: "#fbe8e3", seal: "#d6452b", white: "#ffffff" };
+const C = { primary: "#2c3c8c", soft: "#e0e5f6", bg: "#f7f5ef", ink: "#141826", muted: "#4a4f63", success: "#b8361f", sealSoft: "#fbe8e3", seal: "#e0452b", white: "#ffffff", yuzu: "#ffc93c" };
+// Subject line colours (match src/lib/subject-colors.ts).
+const LINE_HEX: Record<LineColor, string> = { yuzu: "#ffc93c", matcha: "#4caf6a", asagi: "#2fa4c7", sakura: "#ff8fb1", kuri: "#8a5a3b", ai: "#2c3c8c", fuji: "#7b5cd6", ink: "#141826" };
+const lineHex = (subjects: string) => LINE_HEX[subjectColor(subjects.split(/[,·]/)[0]?.trim())];
+
+/** Printed-sticker box: solid offset ink shadow, then fill with an ink outline. */
+function sticker(ctx: CanvasRenderingContext2D, x: number, y: number, w: number, h: number, r: number, fill: string, line: number) {
+  ctx.fillStyle = C.ink;
+  ctx.beginPath();
+  ctx.roundRect(x + line * 2, y + line * 2, w, h, r);
+  ctx.fill();
+  ctx.fillStyle = fill;
+  ctx.strokeStyle = C.ink;
+  ctx.lineWidth = line;
+  ctx.beginPath();
+  ctx.roundRect(x, y, w, h, r);
+  ctx.fill();
+  ctx.stroke();
+}
 const DISPLAY = `"Zen Maru Gothic", "Noto Sans Kannada", "Noto Sans Devanagari", system-ui, sans-serif`;
 const SANS = `"Zen Kaku Gothic New", "Noto Sans Kannada", "Noto Sans Devanagari", system-ui, sans-serif`;
 
@@ -157,8 +176,12 @@ export async function renderOgImage(input: PosterInput): Promise<Blob> {
   const ctx = c.getContext("2d")!;
   ctx.fillStyle = C.bg;
   ctx.fillRect(0, 0, 1200, 630);
+  ctx.fillStyle = lineHex(input.subjects);
+  ctx.fillRect(0, 0, 28, 530);
   ctx.fillStyle = C.primary;
   ctx.fillRect(0, 530, 1200, 100);
+  ctx.fillStyle = C.ink;
+  ctx.fillRect(0, 524, 1200, 6);
   await avatar(ctx, input, 210, 270, 150);
   let y = 150;
   y = text(ctx, input.name, 420, y, `800 64px ${DISPLAY}`, C.ink, 720, 2, 1.1);
@@ -186,6 +209,11 @@ export async function renderPoster(input: PosterInput, format: "a4" | "square"):
   const ctx = c.getContext("2d")!;
   ctx.fillStyle = C.bg;
   ctx.fillRect(0, 0, W, H);
+  // Notebook-cover binding in the tutor's main subject colour.
+  ctx.fillStyle = lineHex(input.subjects);
+  ctx.fillRect(0, 0, 26 * u, H);
+  ctx.fillStyle = C.ink;
+  ctx.fillRect(26 * u, 0, 5 * u, H);
   const pad = 70 * u;
   const inner = W - pad * 2;
 
@@ -218,10 +246,7 @@ export async function renderPoster(input: PosterInput, format: "a4" | "square"):
   const qr = document.createElement("canvas");
   await QRCode.toCanvas(qr, input.url, { width: qrSize, margin: 1, errorCorrectionLevel: "M", color: { dark: C.ink, light: C.white } });
   const cardPad = 30 * u;
-  ctx.fillStyle = C.white;
-  ctx.beginPath();
-  ctx.roundRect(mid - qrSize / 2 - cardPad, y, qrSize + cardPad * 2, qrSize + cardPad * 2, 40 * u);
-  ctx.fill();
+  sticker(ctx, mid - qrSize / 2 - cardPad, y, qrSize + cardPad * 2, qrSize + cardPad * 2, 40 * u, C.white, 5 * u);
   ctx.drawImage(qr, mid - qrSize / 2, y + cardPad, qrSize, qrSize);
   y += qrSize + cardPad * 2 + 60 * u;
 
