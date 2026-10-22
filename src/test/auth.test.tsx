@@ -41,7 +41,7 @@ describe("Google sign-in alongside password sign-in", () => {
     fireEvent.click(screen.getByRole("button", { name: /already have an account/i }));
     fireEvent.change(screen.getByLabelText("Email"), { target: { value: "teacher@example.com" } });
     fireEvent.change(screen.getByLabelText("Password"), { target: { value: "test-password" } });
-    fireEvent.click(screen.getByRole("button", { name: "Sign in", exact: true }));
+    fireEvent.click(screen.getByRole("button", { name: /^Sign in$/ }));
     await waitFor(() => expect(mocks.signIn).toHaveBeenCalledWith({ email: "teacher@example.com", password: "test-password" }));
     expect(mocks.navigate).toHaveBeenCalledWith({ to: "/home" });
   });
