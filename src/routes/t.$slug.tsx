@@ -188,7 +188,7 @@ function TutorPage() {
 
       {/* Verified stats strip */}
       {stats.length > 0 && (
-        <section className="relative space-y-3 rounded-3xl border border-seal/25 bg-card p-5 shadow-soft" aria-label={pf.srcRecords}>
+        <section className="relative space-y-3 rounded-3xl border-2 border-ink bg-card p-5 shadow-sticker" aria-label={pf.srcRecords}>
           <dl className={`grid gap-3 ${stats.length === 1 ? "" : stats.length === 2 ? "grid-cols-2" : "grid-cols-3"}`}>
             {stats.map((s) => (
               <div key={s.label}>
@@ -347,7 +347,7 @@ function NotFoundPage() {
   const { t } = useT();
   return (
     <Shell>
-      <div className="rounded-3xl border bg-card p-8 text-center">
+      <div className="rounded-3xl border-2 border-ink bg-card shadow-sticker p-8 text-center">
         <p className="font-display text-xl font-bold">{t.pf.notFoundTitle}</p>
         <p className="mt-2 text-muted-foreground">{t.pf.notFoundBody}</p>
         <Link to="/" className="mt-4 inline-flex min-h-11 items-center font-semibold text-primary underline">
@@ -380,7 +380,7 @@ function Shell({ children }: { children: ReactNode }) {
 
 function Block({ icon, title, source, children }: { icon: ReactNode; title: string; source?: ReactNode; children: ReactNode }) {
   return (
-    <section className="space-y-3 rounded-3xl border border-border/80 bg-card p-5 shadow-soft">
+    <section className="space-y-3 rounded-3xl border-2 border-ink bg-card p-5 shadow-sticker">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <h2 className="flex items-center gap-2 text-lg font-bold">
           {icon}
