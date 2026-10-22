@@ -38,7 +38,7 @@ function ForTutors() {
   const note = billing ? F.ctaNotePaid(PLAN_PRICE) : F.ctaNote;
 
   return (
-    <div className="min-h-screen overflow-x-hidden bg-background">
+    <div className="min-h-screen overflow-x-hidden bg-washi">
       <header className="mx-auto flex max-w-6xl items-center justify-between gap-2 px-4 py-3 sm:px-6">
         <Link to="/" className="inline-flex min-h-11 items-center">
           <Logo />
@@ -103,7 +103,7 @@ function ForTutors() {
               <p className="max-w-lg text-lg leading-relaxed text-muted-foreground">{F.proofSub}</p>
             </div>
             <div className="grid gap-4 sm:grid-cols-2">
-              <figure className="rounded-2xl border border-dashed bg-muted/60 p-5 text-muted-foreground">
+              <figure className="rounded-2xl border border-dashed bg-kuri-soft p-5 text-muted-foreground">
                 <figcaption className="mb-3 text-sm font-semibold">{F.listingLabel}</figcaption>
                 <ul className="space-y-2 text-[0.95rem]">
                   {F.listingLines.map((l) => (
@@ -111,7 +111,7 @@ function ForTutors() {
                   ))}
                 </ul>
               </figure>
-              <figure className="rounded-2xl border-2 border-primary bg-card p-5 shadow-lift">
+              <figure className="card-index rounded-2xl border-2 border-primary bg-card p-5 pl-8 shadow-lift">
                 <figcaption className="mb-3 text-sm font-semibold text-primary">{F.pageLabel}</figcaption>
                 <ul className="space-y-3">
                   {F.mock.badges.map((b) => (

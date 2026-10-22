@@ -76,7 +76,7 @@ export function AuthPage() {
   }
 
   return (
-    <main className="mx-auto flex min-h-screen max-w-md flex-col justify-center gap-6 px-5 py-10">
+    <main className="mx-auto flex min-h-screen max-w-md bg-washi flex-col justify-center gap-6 px-5 py-10">
       <div className="flex items-center justify-between gap-2">
         <Link to="/for-tutors" className="inline-flex min-h-11 items-center">
           <Logo size="lg" />
@@ -84,13 +84,13 @@ export function AuthPage() {
         <LanguageSwitcher />
       </div>
       {sent ? (
-        <div className="space-y-3 rounded-2xl border bg-card p-6 shadow-soft">
+        <div className="space-y-3 rounded-2xl border border-border/80 bg-card p-6 shadow-lift">
           <h1 className="text-xl font-bold">Check your email</h1>
           <p className="text-muted-foreground">We sent a link to <b>{email}</b>. Tap it to confirm your account, then come back and sign in.</p>
           <Button variant="outline" className="w-full" onClick={() => { setSent(false); setMode("signin"); }}>Go to sign in</Button>
         </div>
       ) : (
-        <form onSubmit={submit} className="space-y-4 rounded-2xl border bg-card p-6 shadow-soft">
+        <form onSubmit={submit} className="space-y-4 rounded-2xl border border-border/80 bg-card p-6 shadow-lift">
           <div>
             <h1 className="text-xl font-bold">{mode === "signup" ? (billing ? t.startTrialTitle : t.freeSignupTitle) : t.welcomeBack}</h1>
             <p className="text-sm text-muted-foreground">{mode === "signup" ? (billing ? t.startTrialSub : t.freeSignupSub) : t.signInSub}</p>
