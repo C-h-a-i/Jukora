@@ -11,7 +11,7 @@ import { fmtDateTime, rupees } from "@/lib/format";
 import { useT } from "@/lib/i18n";
 
 export const Route = createFileRoute("/_authenticated/remind")({
-  head: () => ({ meta: [{ title: "Remind all pending — FeeBook" }] }),
+  head: () => ({ meta: [{ title: "Remind all pending — Jukora" }] }),
   component: RemindPage,
 });
 

@@ -11,7 +11,7 @@ export interface Student {
   due_day: number;
   joining_date: string; // YYYY-MM-DD
   active: boolean;
-  created_at?: string; // when the student was added to FeeBook
+  created_at?: string; // when the student was added to Jukora
   message_language?: string | null; // null = tutor's default
   school?: string | null;
   society?: string | null;
@@ -162,7 +162,7 @@ export function buildMonthRows(
 /**
  * Unpaid fees from months before `month`.
  * Counting starts from the later of the joining month and the month the student
- * was added to FeeBook, so old months the tutor never tracked here don't show up as dues.
+ * was added to Jukora, so old months the tutor never tracked here don't show up as dues.
  */
 export function arrearsBefore(
   s: Student,

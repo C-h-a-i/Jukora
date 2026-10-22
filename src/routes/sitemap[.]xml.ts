@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { supabase } from "@/lib/pending-database";
 import { sitemapXml, STATIC_PATHS } from "@/lib/sitemap";
 
-// getfeebook.in/sitemap.xml: static pages, published tutor pages and local SEO pages (from sitemap_entries()).
+// jukora.in/sitemap.xml: static pages, published tutor pages and local SEO pages (from sitemap_entries()).
 export const Route = createFileRoute("/sitemap.xml")({
   server: {
     handlers: {

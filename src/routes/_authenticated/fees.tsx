@@ -10,7 +10,7 @@ import { buildMonthRows, monthKey, paymentsMarkedIn, sumAfterReminders, totalArr
 import { fmtDateTime, rupees } from "@/lib/format";
 
 export const Route = createFileRoute("/_authenticated/fees")({
-  head: () => ({ meta: [{ title: "Fees — FeeBook" }] }),
+  head: () => ({ meta: [{ title: "Fees — Jukora" }] }),
   component: FeesPage,
 });
 

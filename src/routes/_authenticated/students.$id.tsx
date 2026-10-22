@@ -15,7 +15,7 @@ import { fmtDate, fmtDateTime, modeLabel, ordinal, receiptText, rupees, waLink }
 import { SITE_URL } from "@/lib/config";
 
 export const Route = createFileRoute("/_authenticated/students/$id")({
-  head: () => ({ meta: [{ title: "Student — FeeBook" }] }),
+  head: () => ({ meta: [{ title: "Student — Jukora" }] }),
   component: StudentPage,
 });
 

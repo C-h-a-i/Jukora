@@ -19,7 +19,7 @@ const header = (raw: string) => {
   return /^[ -~]*$/.test(v) ? v : `=?UTF-8?B?${b64(v)}?=`;
 };
 
-/** Emails the user's latest payment screenshot to the FeeBook owner's Gmail. */
+/** Emails the user's latest payment screenshot to the Jukora owner's Gmail. */
 export const emailPaymentScreenshot = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .inputValidator((input: { path: string }) => {
@@ -52,17 +52,17 @@ export const emailPaymentScreenshot = createServerFn({ method: "POST" })
 
     const boundary = `fb_${crypto.randomUUID()}`;
     const body = [
-      `New FeeBook payment of ₹${PLAN_PRICE} submitted.`,
+      `New Jukora payment of ₹${PLAN_PRICE} submitted.`,
       ``,
       `Name: ${name}`,
       `Email: ${email}`,
       `Time: ${new Date().toLocaleString("en-IN", { timeZone: "Asia/Kolkata" })}`,
       ``,
-      `Approve or reject it from Settings → Admin in FeeBook.`,
+      `Approve or reject it from Settings → Admin in Jukora.`,
     ].join("\r\n");
     const raw = [
       `To: ${ADMIN_EMAIL}`,
-      `Subject: ${header(`FeeBook payment: ${name}`)}`,
+      `Subject: ${header(`Jukora payment: ${name}`)}`,
       "MIME-Version: 1.0",
       `Content-Type: multipart/mixed; boundary="${boundary}"`,
       "",

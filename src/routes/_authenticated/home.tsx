@@ -19,7 +19,7 @@ import { nextProfileSteps, profileCompleteness } from "@/lib/profile";
 
 // Home after login: the tutor's growth (page, views, enquiries, sharing). Fee tracking is the Fees tab.
 export const Route = createFileRoute("/_authenticated/home")({
-  head: () => ({ meta: [{ title: "Home — FeeBook" }] }),
+  head: () => ({ meta: [{ title: "Home — Jukora" }] }),
   component: HomePage,
 });
 
@@ -66,7 +66,7 @@ function HomePage() {
   return (
     <AppShell title={t.hi(data?.profile?.full_name?.split(" ")[0] ?? "")}>
       <div className="space-y-4">
-        {/* Your page comes first: visibility is the point of FeeBook. */}
+        {/* Your page comes first: visibility is the point of Jukora. */}
         {!page ? (
           <Card className="space-y-3 border-2 border-primary">
             <h2 className="font-display text-xl font-bold">{G.getFound}</h2>

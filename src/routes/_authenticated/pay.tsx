@@ -15,7 +15,7 @@ import { useServerFn } from "@tanstack/react-start";
 import { emailPaymentScreenshot } from "@/lib/payment-email.functions";
 
 export const Route = createFileRoute("/_authenticated/pay")({
-  head: () => ({ meta: [{ title: `Pay ₹${PLAN_PRICE} — FeeBook` }] }),
+  head: () => ({ meta: [{ title: `Pay ₹${PLAN_PRICE} — Jukora` }] }),
   component: PayPage,
 });
 
@@ -28,7 +28,7 @@ function PayPage() {
   const [file, setFile] = useState<File | null>(null);
   const [busy, setBusy] = useState(false);
   // One link for both the QR code and the button, with the price already filled in.
-  const upiLink = buildUpiLink({ upiId: UPI_ID, name: UPI_PAYEE_NAME, amount: PLAN_PRICE, note: "FeeBook subscription" });
+  const upiLink = buildUpiLink({ upiId: UPI_ID, name: UPI_PAYEE_NAME, amount: PLAN_PRICE, note: "Jukora subscription" });
   const [qr, setQr] = useState<string | null>(null);
   useEffect(() => {
     QRCode.toDataURL(upiLink, { width: 480, margin: 1, errorCorrectionLevel: "M" })
@@ -56,7 +56,7 @@ function PayPage() {
     navigate({ to: "/settings" });
   }
 
-  // Nothing to pay while FeeBook is free.
+  // Nothing to pay while Jukora is free.
   if (data && !data.billingEnabled) return <Navigate to="/home" replace />;
 
   return (

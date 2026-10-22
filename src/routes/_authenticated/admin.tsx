@@ -13,7 +13,7 @@ import { subjectLabel } from "@/lib/subjects";
 import { useState } from "react";
 
 export const Route = createFileRoute("/_authenticated/admin")({
-  head: () => ({ meta: [{ title: "Admin — FeeBook" }] }),
+  head: () => ({ meta: [{ title: "Admin — Jukora" }] }),
   component: AdminPage,
 });
 
@@ -57,7 +57,7 @@ function AdminPage() {
       {data?.isAdmin && <ReviewQueue />}
       <h2 className="pb-2 pt-6 text-lg font-bold">Pending payments</h2>
       {!data?.isAdmin ? (
-        <Card className="text-center text-muted-foreground">This page is only for the FeeBook admin.</Card>
+        <Card className="text-center text-muted-foreground">This page is only for the Jukora admin.</Card>
       ) : q.isLoading ? (
         <p className="text-center text-muted-foreground">Loading…</p>
       ) : !q.data?.length ? (
@@ -204,7 +204,7 @@ function ReviewQueue() {
   );
 }
 
-/** The one switch for the paid plan. Off = FeeBook is free for everyone. */
+/** The one switch for the paid plan. Off = Jukora is free for everyone. */
 function BillingSwitch({ enabled }: { enabled: boolean }) {
   const qc = useQueryClient();
   const [confirming, setConfirming] = useState(false);
@@ -221,7 +221,7 @@ function BillingSwitch({ enabled }: { enabled: boolean }) {
     const { data: r, error } = await supabase.rpc("set_billing", { _enabled: on, _trial_days: on ? n : 30 });
     setBusy(false);
     if (error) { toast.error(error.message); return; }
-    toast.success(on ? `Billing is on. ${r?.trials_started ?? 0} tutors got a ${n}-day trial.` : "Billing is off. FeeBook is free for everyone.");
+    toast.success(on ? `Billing is on. ${r?.trials_started ?? 0} tutors got a ${n}-day trial.` : "Billing is off. Jukora is free for everyone.");
     setConfirming(false);
     qc.invalidateQueries({ queryKey: ["app"] });
     qc.invalidateQueries({ queryKey: ["billing"] });
@@ -239,16 +239,16 @@ function BillingSwitch({ enabled }: { enabled: boolean }) {
         <>
           <p className="text-sm text-muted-foreground">
             Tutors need a trial or a paid month to add or edit, and to show up in search. Turning billing off makes
-            FeeBook free for everyone again straight away. Nobody's trial or paid month is changed.
+            Jukora free for everyone again straight away. Nobody's trial or paid month is changed.
           </p>
           <Button variant="outline" className="h-11 w-full" disabled={busy} onClick={() => set(false)}>
-            Turn billing off (make FeeBook free)
+            Turn billing off (make Jukora free)
           </Button>
         </>
       ) : !confirming ? (
         <>
           <p className="text-sm text-muted-foreground">
-            FeeBook is free: no prices, trials or payment screens, and every published tutor shows in search.
+            Jukora is free: no prices, trials or payment screens, and every published tutor shows in search.
           </p>
           <Button variant="outline" className="h-11 w-full" onClick={() => setConfirming(true)}>
             Turn on the paid plan…

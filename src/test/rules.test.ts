@@ -49,7 +49,7 @@ describe("older dues", () => {
     expect(r.arrears).toBe(600 + 1000);
     expect(r.arrearsMonths).toEqual(["2026-08-01", "2026-09-01"]);
   });
-  it("ignores months before the student was added to FeeBook", () => {
+  it("ignores months before the student was added to Jukora", () => {
     const s = { ...st("a", 1000, 5, "2024-01-01"), created_at: "2026-10-02T00:00:00Z" };
     expect(arrearsBefore(s, [], "2026-10-01").arrears).toBe(0);
     expect(arrearsBefore(s, [], "2026-11-01").arrears).toBe(1000);
@@ -170,11 +170,11 @@ describe("messages in Kannada and Hindi", () => {
   const base = { parent: "Mrs Sharma", student: "Riya", amount: 1500, month: "2026-10-01", tutor: "Anita" };
   it("reminders in each language keep amount, link and tutor name", () => {
     for (const lang of ["en", "kn", "hi"] as const) {
-      const t = reminderText({ ...base, arrears: 3000, payLink: "https://getfeebook.in/p/x", lang });
+      const t = reminderText({ ...base, arrears: 3000, payLink: "https://jukora.in/p/x", lang });
       expect(t).toContain("₹1,500");
       expect(t).toContain("₹3,000");
       expect(t).toContain("₹4,500");
-      expect(t).toContain("https://getfeebook.in/p/x");
+      expect(t).toContain("https://jukora.in/p/x");
       expect(t).toContain("Anita");
     }
     expect(reminderText({ ...base, lang: "kn" })).toContain("ನಮಸ್ಕಾರ");
@@ -193,7 +193,7 @@ describe("messages in Kannada and Hindi", () => {
     expect(langFor("kn", "hi")).toBe("kn");
     expect(langFor(null, "hi")).toBe("hi");
     expect(langFor(undefined, undefined)).toBe("en");
-    expect(feePayLink("https://getfeebook.in", "t", 100, "x", "kn")).toContain("l=kn");
-    expect(feePayLink("https://getfeebook.in", "t", 100, "x")).not.toContain("l=");
+    expect(feePayLink("https://jukora.in", "t", 100, "x", "kn")).toContain("l=kn");
+    expect(feePayLink("https://jukora.in", "t", 100, "x")).not.toContain("l=");
   });
 });

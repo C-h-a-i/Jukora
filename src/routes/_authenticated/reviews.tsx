@@ -14,7 +14,7 @@ type Review = Database["public"]["Tables"]["reviews"]["Row"];
 
 // The tutor's reviews: read them and reply. Tutors can't edit or delete reviews.
 export const Route = createFileRoute("/_authenticated/reviews")({
-  head: () => ({ meta: [{ title: "Reviews — FeeBook" }] }),
+  head: () => ({ meta: [{ title: "Reviews — Jukora" }] }),
   component: ReviewsPage,
 });
 

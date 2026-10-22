@@ -1,4 +1,5 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
+import { Logo, Seal } from "@/components/Brand";
 import { useState, type ReactNode } from "react";
 import { ArrowLeft, ArrowRight, Heart, Languages, MapPin, School, ShieldCheck } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -37,57 +38,74 @@ function Home() {
   const { t } = useT();
   const f = t.find;
   return (
-    <div className="min-h-screen bg-background">
-      <header className="mx-auto flex max-w-3xl items-center justify-between gap-2 px-4 py-3">
-        <Link to="/" className="inline-flex min-h-11 items-center font-display text-xl font-bold text-primary">
-          FeeBook
+    <div className="relative min-h-screen bg-background">
+      {/* Notebook-ruled top of the page: header, promise and the finder, like a sheet on a study desk. */}
+      <div className="pointer-events-none absolute inset-x-0 top-0 h-[34rem] bg-ruled" aria-hidden />
+      <header className="relative mx-auto flex max-w-3xl items-center justify-between gap-2 px-4 py-3">
+        <Link to="/" className="inline-flex min-h-11 items-center">
+          <Logo />
         </Link>
         <LanguageSwitcher />
       </header>
-
-      <main className="mx-auto max-w-3xl px-4 pb-16">
-        <section className="pb-6 pt-4 text-center sm:pt-10">
-          <h1 className="text-balance text-3xl font-extrabold leading-tight sm:text-5xl">{f.heroTitle}</h1>
-          <p className="mx-auto mt-3 max-w-xl text-pretty text-lg text-muted-foreground">{f.heroSub}</p>
+      <main className="relative pb-16">
+        <section className="relative mx-auto max-w-3xl px-4 pb-8 pt-6 text-center sm:pt-12">
+          <h1 className="text-balance text-[2.15rem] font-black leading-[1.12] sm:text-5xl [&:lang(hi)]:leading-[1.3] [&:lang(kn)]:leading-[1.4]">
+            {f.heroTitle}
+          </h1>
+          <p className="mx-auto mt-4 max-w-xl text-pretty text-lg text-muted-foreground">{f.heroSub}</p>
         </section>
-
-        <MatchFlow />
-
-        <section className="mt-14 space-y-4">
-          <h2 className="text-center text-2xl font-bold">{f.howTitle}</h2>
-          <ol className="grid gap-3 sm:grid-cols-3">
+        <div className="relative mx-auto max-w-3xl px-4">
+          {/* The teacher's seal, pressed onto the sheet once (no motion if the visitor turned it off). */}
+          <span
+            className="absolute -top-9 right-6 z-10 grid size-12 place-items-center rounded-[0.65rem] bg-seal font-display text-2xl font-black text-seal-foreground shadow-[inset_0_0_0_2px_oklch(1_0_0/0.35),0_6px_14px_-6px_oklch(0.56_0.2_33/0.6)] animate-stamp sm:-top-11 sm:right-10 sm:size-14 sm:text-[1.7rem]"
+            aria-hidden
+          >
+            塾
+          </span>
+          <MatchFlow />
+        </div>
+        <div className="mx-auto max-w-3xl px-4">
+        {/* How it works: a real sequence, so it's numbered. No cards, just a ruled row. */}
+        <section className="mt-16">
+          <h2 className="text-2xl font-bold">{f.howTitle}</h2>
+          <ol className="mt-6 grid gap-6 sm:grid-cols-3 sm:gap-0 sm:divide-x">
             {f.howSteps.map(([title, desc], i) => (
-              <li key={i} className="rounded-2xl border bg-card p-5">
-                <span className="flex size-8 items-center justify-center rounded-full bg-primary font-display font-bold text-primary-foreground">
+              <li key={i} className="flex gap-4 sm:block sm:px-6 sm:first:pl-0 sm:last:pr-0">
+                <span className="font-display text-4xl font-black leading-none text-primary" aria-hidden>
                   {i + 1}
                 </span>
-                <p className="mt-3 font-bold">{title}</p>
-                <p className="text-sm text-muted-foreground">{desc}</p>
+                <div className="sm:mt-3">
+                  <h3 className="font-bold">{title}</h3>
+                  <p className="text-sm text-muted-foreground">{desc}</p>
+                </div>
               </li>
             ))}
           </ol>
         </section>
 
-        <section className="mt-6 grid gap-3 sm:grid-cols-3">
+        <ul className="mt-12 grid gap-5 border-t pt-8 sm:grid-cols-3">
           {f.trust.map(([title, desc], i) => {
             const Icon = [ShieldCheck, Heart, Languages][i] ?? ShieldCheck;
             return (
-              <div key={i} className="flex gap-3 rounded-2xl bg-primary-soft p-4">
-                <Icon className="mt-0.5 size-5 shrink-0 text-primary" />
+              <li key={i} className="flex gap-3">
+                {i === 0 ? <Seal className="mt-0.5" /> : <Icon className="mt-0.5 size-5 shrink-0 text-primary" aria-hidden />}
                 <div>
-                  <p className="font-semibold">{title}</p>
+                  <p className="font-bold">{title}</p>
                   <p className="text-sm text-muted-foreground">{desc}</p>
                 </div>
-              </div>
+              </li>
             );
           })}
-        </section>
+        </ul>
 
-        <div className="mt-10 rounded-2xl border bg-card p-5 text-center">
-          <p className="text-muted-foreground">{f.tutorCta}</p>
-          <Link to="/for-tutors" className="mt-1 inline-flex items-center gap-1 font-display text-lg font-bold text-primary">
-            {f.tutorCtaLink} <ArrowRight className="size-5" />
-          </Link>
+        <div className="mt-14 flex flex-col items-start gap-4 rounded-3xl bg-primary px-6 py-7 text-primary-foreground sm:flex-row sm:items-center sm:justify-between">
+          <p className="text-lg">{f.tutorCta}</p>
+          <Button asChild variant="accent" className="h-11 px-5 font-bold">
+            <Link to="/for-tutors">
+              {f.tutorCtaLink} <ArrowRight className="size-5" />
+            </Link>
+          </Button>
+        </div>
         </div>
       </main>
       <LegalFooter />

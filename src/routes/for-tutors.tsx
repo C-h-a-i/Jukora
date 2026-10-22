@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { BadgeCheck, BellRing, MapPin, MessageCircle, Receipt, Smartphone, Star, Wallet } from "lucide-react";
+import { Logo, Seal } from "@/components/Brand";
+import { BellRing, MapPin, MessageCircle, Receipt, Smartphone, Star, Wallet } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { LegalFooter } from "@/components/LegalPage";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
@@ -7,7 +8,7 @@ import { PLAN_PRICE, SITE_URL } from "@/lib/config";
 import { DICT, useT, type Dict } from "@/lib/i18n";
 import { fetchBillingEnabled, useBillingEnabled } from "@/lib/billing";
 
-// getfeebook.in/for-tutors: why a tutor should sign up. The pitch is visibility (a page parents trust,
+// jukora.in/for-tutors: why a tutor should sign up. The pitch is visibility (a page parents trust,
 // found in search, enquiries on WhatsApp). Fee tracking is a supporting feature that also earns the proof.
 export const Route = createFileRoute("/for-tutors")({
   loader: async () => ({ billing: await fetchBillingEnabled() }),
@@ -39,8 +40,8 @@ function ForTutors() {
   return (
     <div className="min-h-screen overflow-x-hidden bg-background">
       <header className="mx-auto flex max-w-6xl items-center justify-between gap-2 px-4 py-3 sm:px-6">
-        <Link to="/" className="inline-flex min-h-11 items-center font-display text-xl font-bold text-primary">
-          FeeBook
+        <Link to="/" className="inline-flex min-h-11 items-center">
+          <Logo />
         </Link>
         <div className="flex items-center gap-1">
           <LanguageSwitcher />
@@ -64,6 +65,12 @@ function ForTutors() {
               </Button>
               <p className="text-sm text-muted-foreground">{note}</p>
             </div>
+            <p className="flex items-center gap-2.5 border-t pt-5 text-sm text-muted-foreground">
+              <span className="grid size-8 shrink-0 -rotate-6 place-items-center rounded-[0.5rem] bg-seal font-display text-base font-black text-seal-foreground" aria-hidden>
+                塾
+              </span>
+              {F.nameStory}
+            </p>
           </div>
           <PhoneMock F={F} />
         </section>
@@ -109,12 +116,12 @@ function ForTutors() {
                 <ul className="space-y-3">
                   {F.mock.badges.map((b) => (
                     <li key={b} className="flex gap-2.5 text-[0.95rem] font-semibold leading-snug">
-                      <BadgeCheck className="mt-0.5 size-5 shrink-0 text-success" aria-hidden />
+                      <Seal className="mt-0.5" />
                       {b}
                     </li>
                   ))}
                 </ul>
-                <p className="mt-4 text-sm text-muted-foreground">{F.verified}</p>
+                <p className="mt-4 border-t border-dashed pt-3 text-sm text-muted-foreground">{F.verified}</p>
               </figure>
             </div>
           </div>
@@ -205,8 +212,8 @@ function PhoneMock({ F }: { F: Dict["ft"] }) {
         </p>
         <ul className="mt-4 space-y-2">
           {m.badges.map((b, i) => (
-            <li key={b} className="flex gap-2 rounded-xl bg-success-soft px-3 py-2 text-sm font-semibold leading-snug text-foreground">
-              {i === 2 ? <Star className="mt-0.5 size-4 shrink-0 fill-accent text-accent-foreground" aria-hidden /> : <BadgeCheck className="mt-0.5 size-4 shrink-0 text-success" aria-hidden />}
+            <li key={b} className="flex gap-2 rounded-xl border border-seal/20 bg-seal/[0.05] px-3 py-2 text-sm font-semibold leading-snug text-foreground">
+              {i === 2 ? <Star className="mt-0.5 size-4 shrink-0 fill-accent text-accent-foreground" aria-hidden /> : <Seal size="sm" className="mt-1" />}
               {b}
             </li>
           ))}

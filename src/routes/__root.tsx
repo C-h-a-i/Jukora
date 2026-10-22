@@ -43,12 +43,12 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "FeeBook — Tuition fee tracker" },
-      { name: "description", content: "Track tuition fees and send WhatsApp reminders." },
-      { name: "theme-color", content: "#006460" },
+      { title: "Jukora: find trusted tutors near you" },
+      { name: "description", content: "Tutors trusted by families from your child's school and area in Bengaluru. Free for parents." },
+      { name: "theme-color", content: "#2c3c8c" },
       { name: "apple-mobile-web-app-capable", content: "yes" },
       { name: "mobile-web-app-capable", content: "yes" },
-      { name: "apple-mobile-web-app-title", content: "FeeBook" },
+      { name: "apple-mobile-web-app-title", content: "Jukora" },
       { name: "apple-mobile-web-app-status-bar-style", content: "default" },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -63,7 +63,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "apple-touch-icon", href: "/apple-touch-icon.png" },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
-      { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Sora:wght@600;700;800&family=Noto+Sans+Kannada:wght@400;600;700&family=Noto+Sans+Devanagari:wght@400;600;700&display=swap" },
+      { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Zen+Maru+Gothic:wght@500;700;900&family=Noto+Sans+Kannada:wght@400;600;700&family=Noto+Sans+Devanagari:wght@400;600;700&display=swap" },
     ],
   }),
   shellComponent: RootShell,
@@ -98,7 +98,7 @@ function RootComponent() {
     return () => data.subscription.unsubscribe();
   }, [router, queryClient]);
 
-  // Register the service worker that makes FeeBook installable (published site only).
+  // Register the service worker that makes Jukora installable (published site only).
   useEffect(() => {
     if (!("serviceWorker" in navigator) || import.meta.env.DEV) return;
     navigator.serviceWorker.register("/sw.js").catch(() => {});

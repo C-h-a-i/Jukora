@@ -95,7 +95,7 @@ export function bestForLevels(strengths: string[]): ("struggling" | "average" | 
   return out;
 }
 
-/** Computed by the database from FeeBook payment records (retention_stats). Nulls = not enough data yet. */
+/** Computed by the database from Jukora payment records (retention_stats). Nulls = not enough data yet. */
 export interface Retention {
   tracked_since: string | null;
   students_counted: number;

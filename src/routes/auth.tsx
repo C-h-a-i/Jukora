@@ -4,10 +4,10 @@ import { AuthPage } from "@/components/AuthPage";
 export const Route = createFileRoute("/auth")({
   head: () => ({
     meta: [
-      { title: "Sign in to FeeBook" },
-      { name: "description", content: "Sign in to FeeBook or create your account." },
-      { property: "og:title", content: "Sign in to FeeBook" },
-      { property: "og:description", content: "Sign in to FeeBook or create your account." },
+      { title: "Sign in to Jukora" },
+      { name: "description", content: "Sign in to Jukora or create your account." },
+      { property: "og:title", content: "Sign in to Jukora" },
+      { property: "og:description", content: "Sign in to Jukora or create your account." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],

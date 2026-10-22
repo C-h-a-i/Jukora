@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { Logo } from "@/components/Brand";
 import { useQuery } from "@tanstack/react-query";
 import { useEffect, useState } from "react";
 import { CheckCircle2, Star } from "lucide-react";
@@ -10,10 +11,10 @@ import { Textarea } from "@/components/ui/textarea";
 import { useT } from "@/lib/i18n";
 import { REVIEW_TAGS, reviewHoldReason } from "@/lib/reviews";
 
-// The parent's private review link: getfeebook.in/r/<token>. No sign-in. Never indexed.
+// The parent's private review link: jukora.in/r/<token>. No sign-in. Never indexed.
 export const Route = createFileRoute("/r/$token")({
   ssr: false,
-  head: () => ({ meta: [{ title: "Review — FeeBook" }, { name: "robots", content: "noindex, nofollow" }, { name: "referrer", content: "no-referrer" }] }),
+  head: () => ({ meta: [{ title: "Review — Jukora" }, { name: "robots", content: "noindex, nofollow" }, { name: "referrer", content: "no-referrer" }] }),
   component: ReviewPage,
 });
 
@@ -178,8 +179,8 @@ function ReviewPage() {
   return (
     <div className="min-h-screen bg-background">
       <header className="mx-auto flex max-w-xl items-center justify-between gap-2 px-4 py-3">
-        <Link to="/" className="inline-flex min-h-11 items-center font-display text-xl font-bold text-primary">
-          FeeBook
+        <Link to="/" className="inline-flex min-h-11 items-center">
+          <Logo />
         </Link>
         <LanguageSwitcher />
       </header>

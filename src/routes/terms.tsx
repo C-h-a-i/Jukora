@@ -7,8 +7,8 @@ export const Route = createFileRoute("/terms")({
   loader: async () => ({ billing: await fetchBillingEnabled() }),
   head: () => ({
     meta: [
-      { title: "Terms of Service — FeeBook" },
-      { name: "description", content: "The terms for using FeeBook." },
+      { title: "Terms of Service — Jukora" },
+      { name: "description", content: "The terms for using Jukora." },
     ],
   }),
   component: Terms,
@@ -19,7 +19,7 @@ function Terms() {
   return (
     <LegalPage title="Terms of Service" updated="22 October 2026">
       <p>
-        These terms are an agreement between you and {OPERATOR_NAME}, who runs FeeBook from Bengaluru, Karnataka
+        These terms are an agreement between you and {OPERATOR_NAME}, who runs Jukora from Bengaluru, Karnataka
         ("we", "us"). By creating an account you agree to them. Please also read our{" "}
         <Link to="/privacy" className="font-semibold text-primary underline">
           Privacy Policy
@@ -27,10 +27,10 @@ function Terms() {
         .
       </p>
 
-      <h2>What FeeBook is</h2>
+      <h2>What Jukora is</h2>
       <p>
-        FeeBook helps tuition teachers keep track of fees, prepare WhatsApp reminders and receipts, and share a UPI
-        payment link with parents. FeeBook is a record-keeping tool. It does not collect, hold or transfer fee money
+        Jukora helps tuition teachers keep track of fees, prepare WhatsApp reminders and receipts, and share a UPI
+        payment link with parents. Jukora is a record-keeping tool. It does not collect, hold or transfer fee money
         between parents and tutors: parents pay you directly through their own UPI app.
       </p>
 
@@ -47,7 +47,7 @@ function Terms() {
         <ul>
           <li>New accounts get a 7-day free trial with full access. No payment details are needed to start.</li>
           <li>
-            After the trial, FeeBook costs ₹{PLAN_PRICE} per month, paid by UPI. Your paid month starts when we verify
+            After the trial, Jukora costs ₹{PLAN_PRICE} per month, paid by UPI. Your paid month starts when we verify
             your payment.
           </li>
           <li>Subscriptions do not renew automatically. You pay again each month only if you want to continue.</li>
@@ -60,9 +60,9 @@ function Terms() {
 
         <h2>Refunds</h2>
         <ul>
-          <li>You can try FeeBook free for 7 days before paying, so payments are generally non-refundable.</li>
+          <li>You can try Jukora free for 7 days before paying, so payments are generally non-refundable.</li>
           <li>
-            If you were charged by mistake, paid twice, or paid but couldn't use FeeBook because of a problem on our side,
+            If you were charged by mistake, paid twice, or paid but couldn't use Jukora because of a problem on our side,
             contact us within 7 days and we will refund you to the same UPI account.
           </li>
           <li>If we reject a payment we couldn't verify, and you did pay, contact us with proof and we will sort it out.</li>
@@ -72,7 +72,7 @@ function Terms() {
         <>
         <h2>Price</h2>
         <ul>
-          <li>FeeBook is free to use. No payment details are needed.</li>
+          <li>Jukora is free to use. No payment details are needed.</li>
           <li>
             If we ever introduce a paid plan, every existing account gets at least 30 days of free use from that day, and
             the app will show how many days are left before you need to pay.
@@ -103,7 +103,7 @@ function Terms() {
 
       <h2>No guarantees</h2>
       <p>
-        We work hard to keep FeeBook accurate and available, but it is provided "as is". We can't promise it will
+        We work hard to keep Jukora accurate and available, but it is provided "as is". We can't promise it will
         always be error-free or uninterrupted, and fee amounts, reminders and receipts are only as accurate as the
         information you enter. Please check important figures before relying on them.
       </p>
@@ -116,14 +116,14 @@ function Terms() {
 
       <h2>Closing your account</h2>
       <p>
-        You can stop using FeeBook at any time and ask us to delete your account. We may close FeeBook or an account
+        You can stop using Jukora at any time and ask us to delete your account. We may close Jukora or an account
         with reasonable notice, and if we close the service we will give you a way to download your data first.
       </p>
 
       <h2>Changes to these terms</h2>
       <p>
         We may update these terms. We will change the date above and tell you in the app about significant changes.
-        Continuing to use FeeBook after that means you accept the updated terms.
+        Continuing to use Jukora after that means you accept the updated terms.
       </p>
 
       <h2>Law and disputes</h2>

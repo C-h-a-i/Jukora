@@ -14,7 +14,7 @@ import { buildMonthRows, monthKey } from "@/lib/fees";
 
 export const Route = createFileRoute("/_authenticated/students/")({
   validateSearch: (s: Record<string, unknown>): { consent?: "missing" } => (s["consent"] === "missing" ? { consent: "missing" } : {}),
-  head: () => ({ meta: [{ title: "Students — FeeBook" }] }),
+  head: () => ({ meta: [{ title: "Students — Jukora" }] }),
   component: StudentsPage,
 });
 

@@ -1,6 +1,7 @@
 // The sign-in / sign-up screen (email + password, and Google). Lives outside the route file so the
 // router can code-split /auth, and so tests can render it directly.
 import { Link, useNavigate } from "@tanstack/react-router";
+import { Logo } from "@/components/Brand";
 import { useEffect, useState, type FormEvent } from "react";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
@@ -77,7 +78,9 @@ export function AuthPage() {
   return (
     <main className="mx-auto flex min-h-screen max-w-md flex-col justify-center gap-6 px-5 py-10">
       <div className="flex items-center justify-between gap-2">
-        <Link to="/for-tutors" className="font-display text-2xl font-bold text-primary">FeeBook</Link>
+        <Link to="/for-tutors" className="inline-flex min-h-11 items-center">
+          <Logo size="lg" />
+        </Link>
         <LanguageSwitcher />
       </div>
       {sent ? (

@@ -9,7 +9,7 @@ import { rupees } from "@/lib/format";
 import { useT } from "@/lib/i18n";
 
 export const Route = createFileRoute("/_authenticated/summary")({
-  head: () => ({ meta: [{ title: "Monthly summary — FeeBook" }] }),
+  head: () => ({ meta: [{ title: "Monthly summary — Jukora" }] }),
   component: SummaryPage,
 });
 

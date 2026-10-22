@@ -1,4 +1,6 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
+import { Seal } from "@/components/Brand";
+import { Logo } from "@/components/Brand";
 import {
   BookOpen,
   CalendarClock,
@@ -29,7 +31,7 @@ import { visitorId } from "@/lib/visitor";
 import type { PublicReviews } from "@/lib/reviews";
 import { ReviewsSection } from "@/components/ReviewsSection";
 
-// Public tutor page: getfeebook.in/t/<slug>. Loaded on the server so link previews in WhatsApp show the tutor.
+// Public tutor page: jukora.in/t/<slug>. Loaded on the server so link previews in WhatsApp show the tutor.
 export const Route = createFileRoute("/t/$slug")({
   loader: async ({ params }) => {
     const slug = params.slug.toLowerCase();
@@ -53,11 +55,11 @@ export const Route = createFileRoute("/t/$slug")({
   head: ({ loaderData }) => {
     const p = loaderData?.profile;
     const en = DICT.en.pf;
-    if (!p) return { meta: [{ title: "Page not found — FeeBook" }, { name: "robots", content: "noindex" }] };
+    if (!p) return { meta: [{ title: "Page not found — Jukora" }, { name: "robots", content: "noindex" }] };
     const canonical = `${SITE_URL}/t/${p.slug}`;
     const title = en.metaTitle(p.name, p.subjects.slice(0, 3).join(", "));
     const desc = p.headline || en.metaDesc(p.area, p.classes.map((c) => en.classLabels[c] ?? c).join(", "));
-    // Link preview: the tutor's generated card, else their photo, else the FeeBook default.
+    // Link preview: the tutor's generated card, else their photo, else the Jukora default.
     const image = p.og_image_url
       ? [
           { property: "og:image", content: `${canonical}/og.png` },
@@ -94,8 +96,8 @@ function Source({ kind, t }: { kind: Src; t: Dict }) {
       <UserRound className="size-3.5" aria-hidden /> {label}
     </span>
   ) : (
-    <span className="inline-flex items-center gap-1 rounded-full bg-success-soft px-2 py-0.5 text-xs font-semibold text-success">
-      <ShieldCheck className="size-3.5" aria-hidden /> {label}
+    <span className="inline-flex items-center gap-1.5 rounded-full border border-seal/25 bg-seal/[0.06] px-2 py-0.5 text-xs font-semibold">
+      <Seal size="sm" /> {label}
     </span>
   );
 }
@@ -120,7 +122,7 @@ function TutorPage() {
   const bestFor = bestForLevels(p.strengths);
   const localFamilies = p.schools.length + p.societies.length;
 
-  // Verified stats strip: only numbers FeeBook computes from fee records.
+  // Verified stats strip: only numbers Jukora computes from fee records.
   const stats: { value: string; label: string }[] = [];
   if (p.retention?.avg_stay_months != null) stats.push({ value: String(p.retention.avg_stay_months), label: pf.statsStay });
   if (p.retention?.reenrol_pct != null) stats.push({ value: `${p.retention.reenrol_pct}%`, label: pf.statsBack });
@@ -182,13 +184,13 @@ function TutorPage() {
 
       {/* Verified stats strip */}
       {stats.length > 0 && (
-        <section className="space-y-3 rounded-3xl border-2 border-success/40 bg-success-soft p-5" aria-label={pf.srcRecords}>
+        <section className="relative space-y-3 rounded-3xl border border-seal/25 bg-card p-5 shadow-soft" aria-label={pf.srcRecords}>
           <dl className={`grid gap-3 ${stats.length === 1 ? "" : stats.length === 2 ? "grid-cols-2" : "grid-cols-3"}`}>
             {stats.map((s) => (
               <div key={s.label}>
                 <dt className="sr-only">{s.label}</dt>
                 <dd>
-                  <span className="block font-display text-3xl font-extrabold text-success">{s.value}</span>
+                  <span className="block font-display text-3xl font-black text-primary">{s.value}</span>
                   <span className="block text-sm font-semibold leading-tight">{s.label}</span>
                 </dd>
               </div>
@@ -270,7 +272,7 @@ function TutorPage() {
         )}
       </Block>
 
-      {/* Schools and societies: counted from FeeBook student records (2+ consenting students each) */}
+      {/* Schools and societies: counted from Jukora student records (2+ consenting students each) */}
       {localFamilies > 0 && (
         <Block icon={<MapPin className="size-5 text-primary" />} title={pf.trustedLocally} source={<Source kind="records" t={t} />}>
           {p.schools.length > 0 && <TagList label={pf.fromSchools} items={p.schools} />}
@@ -319,7 +321,7 @@ function TutorPage() {
       </div>
 
       <p className="text-center text-sm text-muted-foreground">
-        {pf.tutorProvided} · FeeBook · {since}
+        {pf.tutorProvided} · Jukora · {since}
       </p>
 
       {/* Sticky enquire (mobile) */}
@@ -357,8 +359,8 @@ function Shell({ children }: { children: ReactNode }) {
   return (
     <div className="min-h-screen bg-background">
       <header className="mx-auto flex max-w-xl items-center justify-between gap-2 px-4 py-3">
-        <Link to="/" className="inline-flex min-h-11 items-center font-display text-xl font-bold text-primary">
-          FeeBook
+        <Link to="/" className="inline-flex min-h-11 items-center">
+          <Logo />
         </Link>
         <LanguageSwitcher />
       </header>

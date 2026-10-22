@@ -5,8 +5,10 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
-  --font-sans: "Manrope", "Noto Sans Kannada", "Noto Sans Devanagari", ui-sans-serif, system-ui, sans-serif;
-  --font-display: "Sora", "Noto Sans Kannada", "Noto Sans Devanagari", ui-sans-serif, system-ui, sans-serif;
+  /* Jukora: rounded Japanese gothic for headings and the wordmark, its square sibling for reading text.
+     Kannada and Hindi fall back to Noto. */
+  --font-sans: "Zen Kaku Gothic New", "Noto Sans Kannada", "Noto Sans Devanagari", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Zen Maru Gothic", "Noto Sans Kannada", "Noto Sans Devanagari", ui-sans-serif, system-ui, sans-serif;
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
@@ -31,6 +33,9 @@
   --color-warning: var(--warning);
   --color-warning-foreground: var(--warning-foreground);
   --color-warning-soft: var(--warning-soft);
+  --color-seal: var(--seal);
+  --color-seal-foreground: var(--seal-foreground);
+  --color-ink: var(--ink);
   --color-success: var(--success);
   --color-success-soft: var(--success-soft);
   --color-whatsapp: var(--whatsapp);
@@ -57,56 +62,62 @@
 }
 
 :root {
-  --radius: 0.9rem;
-  --background: oklch(0.982 0.012 85);
-  --foreground: oklch(0.24 0.03 200);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.24 0.03 200);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.24 0.03 200);
-  --primary: oklch(0.45 0.085 190);
-  --primary-foreground: oklch(0.99 0.01 85);
-  --primary-soft: oklch(0.93 0.035 190);
-  --secondary: oklch(0.95 0.02 85);
-  --secondary-foreground: oklch(0.3 0.04 200);
-  --muted: oklch(0.95 0.015 85);
-  --muted-foreground: oklch(0.5 0.025 200);
-  --accent: oklch(0.82 0.15 75);
-  --accent-foreground: oklch(0.28 0.05 60);
-  --warning: oklch(0.7 0.16 60);
-  --warning-foreground: oklch(0.3 0.06 55);
-  --warning-soft: oklch(0.95 0.05 80);
-  --success: oklch(0.48 0.12 155); /* 5.3:1 on success-soft, 5.8:1 on background (WCAG AA) */
-  --success-soft: oklch(0.94 0.05 155);
+  /* Jukora palette: the after-school study room.
+     Paper (cool, indigo-tinted), sumi ink for text, ai (indigo dye) as the main colour,
+     shu (vermilion) only for the seal, matcha for "done", yuzu for the one bright call to action. */
+  --radius: 1rem;
+  --background: oklch(0.966 0.007 272); /* paper */
+  --foreground: oklch(0.24 0.035 270); /* sumi ink */
+  --ink: oklch(0.24 0.035 270);
+  --card: oklch(0.995 0.002 272);
+  --card-foreground: oklch(0.24 0.035 270);
+  --popover: oklch(0.995 0.002 272);
+  --popover-foreground: oklch(0.24 0.035 270);
+  --primary: oklch(0.4 0.125 268); /* ai, indigo dye */
+  --primary-foreground: oklch(0.985 0.005 272);
+  --primary-soft: oklch(0.925 0.035 268);
+  --secondary: oklch(0.94 0.012 272);
+  --secondary-foreground: oklch(0.3 0.045 270);
+  --muted: oklch(0.945 0.01 272);
+  --muted-foreground: oklch(0.43 0.035 268);
+  --accent: oklch(0.86 0.15 92); /* yuzu */
+  --accent-foreground: oklch(0.26 0.05 80);
+  --seal: oklch(0.56 0.2 33); /* shu, vermilion seal: only for the stamp */
+  --seal-foreground: oklch(0.99 0.005 60);
+  --warning: oklch(0.72 0.15 70);
+  --warning-foreground: oklch(0.32 0.07 60);
+  --warning-soft: oklch(0.95 0.05 85);
+  --success: oklch(0.47 0.11 145); /* matcha */
+  --success-soft: oklch(0.94 0.04 140);
   --whatsapp: oklch(0.52 0.14 150); /* white text 5:1 */
   --whatsapp-foreground: oklch(0.99 0 0);
-  --destructive: oklch(0.54 0.2 27); /* 5.3:1 on background */
+  --destructive: oklch(0.53 0.2 25);
   --destructive-foreground: oklch(0.99 0 0);
-  --border: oklch(0.9 0.02 85);
-  --input: oklch(0.88 0.02 85);
-  --ring: oklch(0.45 0.085 190);
-  --gradient-hero: linear-gradient(160deg, oklch(0.45 0.085 190), oklch(0.36 0.07 205));
-  --shadow-soft: 0 6px 24px -12px oklch(0.3 0.05 200 / 0.25);
-  --shadow-lift: 0 12px 32px -16px oklch(0.3 0.05 200 / 0.35);
+  --border: oklch(0.895 0.014 272);
+  --input: oklch(0.865 0.018 272);
+  --ring: oklch(0.4 0.125 268);
+  --gradient-hero: linear-gradient(160deg, oklch(0.4 0.125 268), oklch(0.31 0.1 274));
+  --shadow-soft: 0 1px 0 oklch(0.24 0.035 270 / 0.04), 0 8px 24px -14px oklch(0.3 0.08 268 / 0.28);
+  --shadow-lift: 0 1px 0 oklch(0.24 0.035 270 / 0.05), 0 16px 36px -18px oklch(0.3 0.1 268 / 0.4);
   /* Spacing rhythm (4px grid) and motion, used by components below */
   --space-section: 1rem;
   --space-page: 1rem;
   --tap: 2.75rem; /* 44px minimum tap target */
   --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
   --duration: 180ms;
-  --chart-1: oklch(0.45 0.085 190);
-  --chart-2: oklch(0.82 0.15 75);
-  --chart-3: oklch(0.55 0.13 155);
-  --chart-4: oklch(0.7 0.16 60);
-  --chart-5: oklch(0.6 0.05 200);
-  --sidebar: oklch(0.98 0.01 85);
-  --sidebar-foreground: oklch(0.24 0.03 200);
-  --sidebar-primary: oklch(0.45 0.085 190);
+  --chart-1: oklch(0.4 0.125 268);
+  --chart-2: oklch(0.86 0.15 92);
+  --chart-3: oklch(0.55 0.12 145);
+  --chart-4: oklch(0.56 0.2 33);
+  --chart-5: oklch(0.6 0.04 268);
+  --sidebar: oklch(0.975 0.006 272);
+  --sidebar-foreground: oklch(0.24 0.035 270);
+  --sidebar-primary: oklch(0.4 0.125 268);
   --sidebar-primary-foreground: oklch(0.99 0 0);
-  --sidebar-accent: oklch(0.95 0.02 85);
-  --sidebar-accent-foreground: oklch(0.3 0.04 200);
-  --sidebar-border: oklch(0.9 0.02 85);
-  --sidebar-ring: oklch(0.45 0.085 190);
+  --sidebar-accent: oklch(0.94 0.012 272);
+  --sidebar-accent-foreground: oklch(0.3 0.045 270);
+  --sidebar-border: oklch(0.895 0.014 272);
+  --sidebar-ring: oklch(0.4 0.125 268);
 }
 
 @utility bg-hero {
@@ -125,6 +136,26 @@
 @utility font-display {
   font-family: var(--font-display);
 }
+/* A faint ruled-notebook page behind the hero, fading out downwards. */
+@utility bg-ruled {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent 31px,
+    oklch(0.4 0.125 268 / 0.075) 31px,
+    oklch(0.4 0.125 268 / 0.075) 32px
+  );
+  mask-image: linear-gradient(to bottom, black 55%, transparent);
+}
+/* The seal being pressed onto the page: the one orchestrated moment on the homepage. */
+@keyframes stamp-press {
+  0% { opacity: 0; transform: scale(1.7) rotate(-22deg); }
+  60% { opacity: 1; transform: scale(0.94) rotate(-6deg); }
+  100% { opacity: 1; transform: scale(1) rotate(-8deg); }
+}
+@utility animate-stamp {
+  animation: stamp-press 520ms var(--ease-out) 350ms both;
+}
 
 @layer base {
   * {
@@ -138,7 +169,7 @@
   }
   h1, h2, h3 {
     font-family: var(--font-display);
-    letter-spacing: -0.02em;
+    letter-spacing: -0.01em;
   }
   /* Kannada and Devanagari need more line height than Latin text. */
   :lang(kn), :lang(hi) {

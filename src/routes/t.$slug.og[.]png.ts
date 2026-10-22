@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { supabase } from "@/integrations/supabase/client";
 import { photoPathFromUrl } from "@/lib/profile";
 
-// getfeebook.in/t/<slug>/og.png: the link-preview image WhatsApp/Google show for a tutor page.
+// jukora.in/t/<slug>/og.png: the link-preview image WhatsApp/Google show for a tutor page.
 // The image itself is drawn in the tutor's browser when they save (all languages render properly
 // there) and stored in their photo folder; this route serves it from our own domain, with
 // /og-default.png as the fallback. Plain fetch + stream, so it runs on Cloudflare Workers.

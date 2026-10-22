@@ -9,7 +9,7 @@ export interface ImportRow {
   fee: number | null;
   subjects: string[];
   error: string | null; // why this row can't be imported
-  duplicate: boolean; // already in FeeBook, or earlier in the same list
+  duplicate: boolean; // already in Jukora, or earlier in the same list
 }
 
 type Field = "name" | "parent" | "phone" | "fee" | "subjects";

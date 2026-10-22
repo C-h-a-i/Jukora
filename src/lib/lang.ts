@@ -31,7 +31,7 @@ export const PAY_PAGE: Record<
     invalidTitle: string;
     invalidBody: string;
     loading: string;
-    sentBefore: string; // text before the FeeBook link
+    sentBefore: string; // text before the Jukora link
     sentAfter: string; // text after it
     tagline: string;
     yourTutor: string;

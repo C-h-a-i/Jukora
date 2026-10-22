@@ -1,4 +1,5 @@
 import { useQuery } from "@tanstack/react-query";
+import { Logo } from "@/components/Brand";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowLeft, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -29,8 +30,8 @@ function FindPage() {
   return (
     <div className="min-h-screen bg-background pb-28">
       <header className="mx-auto flex max-w-3xl items-center justify-between gap-2 px-4 py-3">
-        <Link to="/" className="inline-flex min-h-11 items-center font-display text-xl font-bold text-primary">
-          FeeBook
+        <Link to="/" className="inline-flex min-h-11 items-center">
+          <Logo />
         </Link>
         <LanguageSwitcher />
       </header>

@@ -11,7 +11,7 @@ import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 import { useT } from "@/lib/i18n";
 
 export const Route = createFileRoute("/_authenticated/onboarding")({
-  head: () => ({ meta: [{ title: "Welcome — FeeBook" }] }),
+  head: () => ({ meta: [{ title: "Welcome — Jukora" }] }),
   component: Onboarding,
 });
 

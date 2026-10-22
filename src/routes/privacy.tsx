@@ -5,8 +5,8 @@ import { OPERATOR_NAME, SUPPORT_CONTACT, SUPPORT_EMAIL, SUPPORT_WA_LINK } from "
 export const Route = createFileRoute("/privacy")({
   head: () => ({
     meta: [
-      { title: "Privacy Policy — FeeBook" },
-      { name: "description", content: "What data FeeBook collects, why, and how it is protected." },
+      { title: "Privacy Policy — Jukora" },
+      { name: "description", content: "What data Jukora collects, why, and how it is protected." },
     ],
   }),
   component: Privacy,
@@ -16,7 +16,7 @@ function Privacy() {
   return (
     <LegalPage title="Privacy Policy" updated="22 October 2026">
       <p>
-        FeeBook is a fee tracking app for tuition teachers in India, run by {OPERATOR_NAME} in Bengaluru, Karnataka
+        Jukora is a fee tracking app for tuition teachers in India, run by {OPERATOR_NAME} in Bengaluru, Karnataka
         ("we", "us"). This policy explains what information we collect, why, and what choices you have. We keep it
         short and plain on purpose.
       </p>
@@ -26,7 +26,7 @@ function Privacy() {
       <ul>
         <li>Your email address and password (the password is stored securely by our login provider; we never see it).</li>
         <li>Your name, whether you are an independent tutor or a tuition centre, and your UPI ID if you choose to add it.</li>
-        <li>Your FeeBook subscription status, and payment screenshots you upload when paying for FeeBook.</li>
+        <li>Your Jukora subscription status, and payment screenshots you upload when paying for Jukora.</li>
       </ul>
       <p>Information you add about your students:</p>
       <ul>
@@ -35,12 +35,12 @@ function Privacy() {
       </ul>
       <p>
         When a parent opens a payment link, we show them only your name and UPI ID. We do not collect any information
-        from parents on that page, and the payment itself happens in their UPI app, not on FeeBook.
+        from parents on that page, and the payment itself happens in their UPI app, not on Jukora.
       </p>
       <p>
         <b>Parents looking for a tutor.</b> Parents can search for tutors without an account. If they use "Request a
         tutor", we store their name, WhatsApp number and what they asked for (school or area, class, subject, budget
-        and an optional note), only after they agree. We show the request to tutors on FeeBook whose subjects and
+        and an optional note), only after they agree. We show the request to tutors on Jukora whose subjects and
         classes match, so those tutors can contact them on WhatsApp. Requests are deleted after 90 days.
       </p>
       <p>
@@ -57,23 +57,23 @@ function Privacy() {
         <b>Reviews.</b> A tutor can send a parent of a paying student a private review link. The review (rating, tags
         and text) is shown on the tutor's page without the parent's or child's name. The parent can edit or delete it
         for 30 days. We store only a scrambled (hashed) form of the link. Reviews with phone numbers or links, or that
-        are reported several times, are checked by FeeBook before they appear.
+        are reported several times, are checked by Jukora before they appear.
       </p>
 
       <h2>How we use it</h2>
       <ul>
-        <li>To run FeeBook for you: show your dashboard, prepare reminder and receipt messages, and track fees.</li>
+        <li>To run Jukora for you: show your dashboard, prepare reminder and receipt messages, and track fees.</li>
         <li>To manage your subscription and verify payments you make to us.</li>
         <li>To contact you about your account, for example about a payment or a problem.</li>
       </ul>
       <p>
         We do not sell your data, show ads, or use your students' or parents' information for anything other than
-        running FeeBook for you.
+        running Jukora for you.
       </p>
 
       <h2>WhatsApp messages</h2>
       <p>
-        FeeBook does not send messages itself. When you tap "Remind" or "Send receipt", FeeBook opens WhatsApp on your
+        Jukora does not send messages itself. When you tap "Remind" or "Send receipt", Jukora opens WhatsApp on your
         phone with a prepared message, and you choose whether to send it. Those messages are then governed by
         WhatsApp's own terms and privacy policy.
       </p>
@@ -85,8 +85,8 @@ function Privacy() {
       </p>
       <p>
         <b>Parent consent.</b> Before adding a student, you must have the parent's agreement to keep their details in
-        FeeBook, and you record how they agreed (in person, in writing or on WhatsApp). When adding many students at
-        once, you confirm this for the whole list. FeeBook records the date you recorded consent.
+        Jukora, and you record how they agreed (in person, in writing or on WhatsApp). When adding many students at
+        once, you confirm this for the whole list. Jukora records the date you recorded consent.
       </p>
       <p>
         <b>Public numbers.</b> Your public page can show the schools and areas your students come from and how long
@@ -117,7 +117,7 @@ function Privacy() {
       </p>
       <p>
         Tutors can permanently delete a student at any time, even after their plan ends. This removes the student's
-        details, fees and reminders. FeeBook keeps only an anonymous list of the months that student was paid for (no
+        details, fees and reminders. Jukora keeps only an anonymous list of the months that student was paid for (no
         name, phone number or other details), so that public retention numbers stay honest.
       </p>
 
@@ -131,7 +131,7 @@ function Privacy() {
 
       <h2>Children</h2>
       <p>
-        FeeBook is meant for tutors, who must be 18 or older. Student names are entered by tutors and are used only to
+        Jukora is meant for tutors, who must be 18 or older. Student names are entered by tutors and are used only to
         track fees. Students and parents do not create accounts.
       </p>
 

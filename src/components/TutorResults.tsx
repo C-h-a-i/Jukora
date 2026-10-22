@@ -1,5 +1,6 @@
 import { Link } from "@tanstack/react-router";
-import { BadgeCheck, Check, IndianRupee, MapPin, MessageCircle, Plus, ShieldCheck, Sparkles, X } from "lucide-react";
+import { Check, IndianRupee, MapPin, MessageCircle, Plus, Sparkles, X } from "lucide-react";
+import { Seal } from "@/components/Brand";
 import { useState } from "react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
@@ -15,7 +16,7 @@ import { subjectLabel } from "@/lib/subjects";
 import { waLink } from "@/lib/format";
 import { gradeLabel } from "@/lib/filters";
 
-/** One-line "why this tutor" text. Verified reasons come from FeeBook records. */
+/** One-line "why this tutor" text. Verified reasons come from Jukora records. */
 export function reasonText(t: Dict, c: TutorCard): { text: string; verified: boolean } {
   const r = t.results;
   const m = c.match_reason;
@@ -74,12 +75,12 @@ export function TutorResultCard({ c, q, rank }: { c: TutorCard; q: MatchQuery; r
       <div className="flex gap-4">
         <Avatar c={c} />
         <div className="min-w-0 flex-1">
-          <h3 className="text-lg font-bold leading-tight">
+          <h2 className="text-lg font-bold leading-tight">
             <Link to="/t/$slug" params={{ slug: c.slug }} className="hover:underline">
               {rank ? <span className="sr-only">{rank}. </span> : null}
               {c.name}
             </Link>
-          </h3>
+          </h2>
           {c.headline && <p className="mt-0.5 line-clamp-2 text-sm text-muted-foreground">{c.headline}</p>}
           <div className="mt-2 flex flex-wrap gap-x-3 gap-y-1 text-sm">
             {fees && (
@@ -99,8 +100,8 @@ export function TutorResultCard({ c, q, rank }: { c: TutorCard; q: MatchQuery; r
         </div>
       </div>
 
-      <p className={`mt-3 flex items-start gap-2 rounded-xl px-3 py-2 text-sm font-medium ${reason.verified ? "bg-success/10 text-success" : "bg-secondary"}`}>
-        {reason.verified ? <BadgeCheck className="mt-0.5 size-4 shrink-0" aria-hidden /> : <Sparkles className="mt-0.5 size-4 shrink-0 text-primary" aria-hidden />}
+      <p className={`mt-3 flex items-start gap-2.5 rounded-xl px-3 py-2.5 text-sm font-semibold ${reason.verified ? "border border-seal/25 bg-seal/[0.06]" : "bg-secondary font-medium"}`}>
+        {reason.verified ? <Seal className="mt-0.5" /> : <Sparkles className="mt-0.5 size-4 shrink-0 text-primary" aria-hidden />}
         <span>
           {reason.text}
           <span className="block text-xs font-normal opacity-80">{reason.verified ? r.verified : r.selfReported}</span>
@@ -110,20 +111,20 @@ export function TutorResultCard({ c, q, rank }: { c: TutorCard; q: MatchQuery; r
       <ul className="mt-3 flex flex-wrap gap-1.5 text-xs">
         {best && <li className="rounded-full bg-primary/10 px-2.5 py-1 font-semibold text-primary">{best}</li>}
         {c.society_count && c.match_reason.type !== "society" && (
-          <li className="inline-flex items-center gap-1 rounded-full bg-success/10 px-2.5 py-1 font-semibold text-success">
-            <ShieldCheck className="size-3" aria-hidden />
+          <li className="inline-flex items-center gap-1.5 rounded-full border border-seal/25 bg-seal/[0.06] px-2.5 py-1 font-semibold">
+            <Seal size="sm" />
             {r.reasonSociety(c.society_count, c.place_name ?? "")}
           </li>
         )}
         {ret?.avg_stay_months != null && (
-          <li className="inline-flex items-center gap-1 rounded-full bg-success/10 px-2.5 py-1 font-semibold text-success">
-            <ShieldCheck className="size-3" aria-hidden />
+          <li className="inline-flex items-center gap-1.5 rounded-full border border-seal/25 bg-seal/[0.06] px-2.5 py-1 font-semibold">
+            <Seal size="sm" />
             {r.stays(ret.avg_stay_months)}
           </li>
         )}
         {ret?.reenrol_pct != null && (
-          <li className="inline-flex items-center gap-1 rounded-full bg-success/10 px-2.5 py-1 font-semibold text-success">
-            <ShieldCheck className="size-3" aria-hidden />
+          <li className="inline-flex items-center gap-1.5 rounded-full border border-seal/25 bg-seal/[0.06] px-2.5 py-1 font-semibold">
+            <Seal size="sm" />
             {r.cameBack(ret.reenrol_pct)}
           </li>
         )}
@@ -200,7 +201,7 @@ export function StickyActions({ top, q }: { top: TutorCard | undefined; q: Match
   if (!target && list.length === 0) return null;
   return (
     <>
-      <div className="fixed inset-x-0 bottom-0 z-40 border-t bg-background/95 px-4 py-3 backdrop-blur supports-[padding:max(0px)]:pb-[max(0.75rem,env(safe-area-inset-bottom))]">
+      <aside className="fixed inset-x-0 bottom-0 z-40 border-t bg-background/95 px-4 py-3 backdrop-blur supports-[padding:max(0px)]:pb-[max(0.75rem,env(safe-area-inset-bottom))]">
         <div className="mx-auto flex max-w-3xl items-center gap-2">
           <Button type="button" variant="outline" className="h-11" disabled={list.length < 2} onClick={() => setOpen(true)}>
             {r.compare(list.length)}
@@ -216,7 +217,7 @@ export function StickyActions({ top, q }: { top: TutorCard | undefined; q: Match
             </Button>
           )}
         </div>
-      </div>
+      </aside>
       <Dialog open={open} onOpenChange={setOpen}>
         <DialogContent className="max-h-[90vh] max-w-3xl overflow-y-auto">
           <DialogHeader>

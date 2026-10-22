@@ -1,8 +1,8 @@
-# FeeBook
+# Jukora
 
 **Fee tracking and WhatsApp reminders for tuition teachers in India.**
 
-Tuition teachers in India collect fees in cash and UPI, track them in notebooks, and chase parents one WhatsApp message at a time. FeeBook replaces that with a mobile-first web app: see who hasn't paid at a glance, send a polite reminder in one tap, and let parents pay instantly through a UPI link with the exact amount filled in.
+Tuition teachers in India collect fees in cash and UPI, track them in notebooks, and chase parents one WhatsApp message at a time. Jukora replaces that with a mobile-first web app: see who hasn't paid at a glance, send a polite reminder in one tap, and let parents pay instantly through a UPI link with the exact amount filled in.
 
 Built for two kinds of users: independent home tutors with a handful of students, and small tuition centres that run batches.
 
@@ -21,7 +21,7 @@ Built for two kinds of users: independent home tutors with a handful of students
 
 ```mermaid
 flowchart LR
-    T[Tutor's phone] -->|React app| A[FeeBook web app]
+    T[Tutor's phone] -->|React app| A[Jukora web app]
     A -->|Supabase client, signed in| DB[(Postgres + Row Level Security)]
     A -->|wa.me link with message| W[WhatsApp]
     W -->|parent taps pay link| P[Public pay page /p/:tutorId]

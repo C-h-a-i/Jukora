@@ -13,4 +13,4 @@ Allow: /
 User-agent: *
 Allow: /
 
-Sitemap: https://getfeebook.in/sitemap.xml
+Sitemap: https://jukora.in/sitemap.xml

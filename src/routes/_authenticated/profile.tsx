@@ -43,7 +43,7 @@ import {
 } from "@/lib/profile";
 
 export const Route = createFileRoute("/_authenticated/profile")({
-  head: () => ({ meta: [{ title: "My public page — FeeBook" }] }),
+  head: () => ({ meta: [{ title: "My public page — Jukora" }] }),
   component: ProfilePage,
 });
 
@@ -69,7 +69,7 @@ function ProfilePage() {
   const [uploading, setUploading] = useState(false);
   const loaded = useRef(false);
 
-  // Fill the form once: saved profile, or sensible defaults from what FeeBook already knows.
+  // Fill the form once: saved profile, or sensible defaults from what Jukora already knows.
   useEffect(() => {
     if (loaded.current || q.isLoading || !data) return;
     loaded.current = true;
@@ -189,14 +189,14 @@ function ProfilePage() {
       area: x.area,
       fee: fee ? `${fee} ${pf.perMonth}` : null,
       badge: stay != null ? t.results.stays(stay) : null,
-      url: `https://getfeebook.in/t/${x.slug}`,
+      url: `https://jukora.in/t/${x.slug}`,
       photoUrl: x.photo_url,
       scanLine: pf.posterScan,
     };
   }
 
   // Redraw the WhatsApp link-preview image after saving a live page. Best effort: if it fails,
-  // the page falls back to the photo or the default FeeBook image.
+  // the page falls back to the photo or the default Jukora image.
   async function refreshOgImage(x: TutorProfile) {
     const key = data?.profile?.photo_key;
     if (!key || !x.slug || !data) return;
@@ -225,7 +225,7 @@ function ProfilePage() {
     setPosterBusy(format);
     try {
       const blob = await renderPoster(posterInput(p), format);
-      downloadBlob(blob, `feebook-${p.slug}-${format}.png`);
+      downloadBlob(blob, `jukora-${p.slug}-${format}.png`);
     } catch {
       toast.error(pf.posterFailed);
     } finally {
@@ -333,7 +333,7 @@ function ProfilePage() {
           {/* Link */}
           <Section title={pf.linkTitle}>
             <div className="flex items-center overflow-hidden rounded-md border bg-card">
-              <span className="shrink-0 bg-secondary px-3 py-3 text-sm text-muted-foreground">getfeebook.in/t/</span>
+              <span className="shrink-0 bg-secondary px-3 py-3 text-sm text-muted-foreground">jukora.in/t/</span>
               <input
                 value={p.slug ?? ""}
                 onChange={(e) => set("slug", cleanSlug(e.target.value) || null)}
@@ -535,7 +535,7 @@ function ProfilePage() {
             <p className="text-sm text-muted-foreground">{pf.localHelp}</p>
           </Section>
 
-          {/* Retention: computed by FeeBook, not editable */}
+          {/* Retention: computed by Jukora, not editable */}
           <Section title={pf.retention.secTitle}>
             <Toggle label={pf.retention.show} checked={p.show_retention} onChange={(v) => set("show_retention", v)} />
             <p className="text-sm text-muted-foreground">{pf.retention.help}</p>

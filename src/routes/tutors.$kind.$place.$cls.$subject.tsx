@@ -1,4 +1,5 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
+import { Logo } from "@/components/Brand";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 import { RequestTutor } from "@/components/RequestTutor";
 import { StickyActions, TutorResultCard } from "@/components/TutorResults";
@@ -45,17 +46,17 @@ export const Route = createFileRoute("/tutors/$kind/$place/$cls/$subject")({
     <main className="mx-auto max-w-xl px-4 py-20 text-center">
       <h1 className="text-2xl font-bold">{DICT.en.pf.notFoundTitle}</h1>
       <Link to="/" className="mt-4 inline-block font-semibold text-primary underline">
-        FeeBook
+        Jukora
       </Link>
     </main>
   ),
   head: ({ loaderData }) => {
-    if (!loaderData) return { meta: [{ title: "Page not found — FeeBook" }, { name: "robots", content: "noindex" }] };
+    if (!loaderData) return { meta: [{ title: "Page not found — Jukora" }, { name: "robots", content: "noindex" }] };
     const { place, q, result, path } = loaderData;
     const en = DICT.en;
     const subject = subjectLabel(q.subject ?? "", "en");
     const cls = gradeLabel(en, q.grade);
-    const title = `${en.results.seoTitle(subject, cls, place.name)} | FeeBook`;
+    const title = `${en.results.seoTitle(subject, cls, place.name)} | Jukora`;
     const desc = en.results.seoIntro(subject, cls, place.name);
     const canonical = `${SITE_URL}${path}`;
     const indexable = !place.is_placeholder && result.total > 0;
@@ -97,8 +98,8 @@ function SeoPage() {
   return (
     <div className="min-h-screen bg-background pb-28">
       <header className="mx-auto flex max-w-3xl items-center justify-between gap-2 px-4 py-3">
-        <Link to="/" className="inline-flex min-h-11 items-center font-display text-xl font-bold text-primary">
-          FeeBook
+        <Link to="/" className="inline-flex min-h-11 items-center">
+          <Logo />
         </Link>
         <LanguageSwitcher />
       </header>

@@ -8,7 +8,7 @@ import { rupees } from "@/lib/format";
 import { useT } from "@/lib/i18n";
 
 export const Route = createFileRoute("/_authenticated/paywall")({
-  head: () => ({ meta: [{ title: "Continue with FeeBook" }] }),
+  head: () => ({ meta: [{ title: "Continue with Jukora" }] }),
   component: Paywall,
 });
 
@@ -16,7 +16,7 @@ function Paywall() {
   const { data, access } = useAppData();
   const { t } = useT();
   const v = data ? valueStats(data) : null;
-  // Nothing to pay while FeeBook is free.
+  // Nothing to pay while Jukora is free.
   if (data && !data.billingEnabled) return <Navigate to="/home" replace />;
 
   return (

@@ -25,7 +25,7 @@ const NEXT: Record<Status, Status[]> = {
 export const ENQ_KEY = ["enquiries"];
 
 export const Route = createFileRoute("/_authenticated/enquiries")({
-  head: () => ({ meta: [{ title: "Enquiries — FeeBook" }] }),
+  head: () => ({ meta: [{ title: "Enquiries — Jukora" }] }),
   component: EnquiriesPage,
 });
 

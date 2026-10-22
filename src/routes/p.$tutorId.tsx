@@ -9,7 +9,7 @@ import { isLang, LANGS, PAY_PAGE } from "@/lib/lang";
 
 // Public page that parents open from a WhatsApp reminder.
 // The link carries only the amount and a short note; the tutor's name and UPI ID
-// come from the tutor's FeeBook profile, so a link can't be edited to pay someone else.
+// come from the tutor's Jukora profile, so a link can't be edited to pay someone else.
 export const Route = createFileRoute("/p/$tutorId")({
   ssr: false,
   validateSearch: (s: Record<string, unknown>) => {
@@ -22,7 +22,7 @@ export const Route = createFileRoute("/p/$tutorId")({
   },
   head: () => ({
     meta: [
-      { title: "Pay tuition fee — FeeBook" },
+      { title: "Pay tuition fee — Jukora" },
       { name: "robots", content: "noindex" },
     ],
   }),
@@ -121,7 +121,7 @@ function PayFeePage() {
         <p className="pt-4 text-center text-xs text-muted-foreground">
           {t.sentBefore}
           <Link to="/" className="font-semibold text-primary">
-            FeeBook
+            Jukora
           </Link>
           {t.sentAfter} · {t.tagline}
         </p>

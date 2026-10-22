@@ -2,7 +2,7 @@ import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/lib/pending-database";
 
 /**
- * Is the paid plan switched on? FeeBook is free while we onboard tutors.
+ * Is the paid plan switched on? Jukora is free while we onboard tutors.
  * The switch lives in the database (Admin → Billing), so it can be flipped without a new release.
  * If the check fails we assume free: a hidden price is better than showing a paywall by mistake.
  * The database enforces the real rule either way.

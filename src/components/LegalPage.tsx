@@ -1,4 +1,5 @@
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
+import { Logo } from "@/components/Brand";
 import { Link } from "@tanstack/react-router";
 import type { ReactNode } from "react";
 import { useT } from "@/lib/i18n";
@@ -8,8 +9,8 @@ export function LegalPage({ title, updated, children }: { title: string; updated
   return (
     <div className="min-h-screen">
       <header className="mx-auto flex max-w-3xl items-center justify-between px-5 py-4">
-        <Link to="/" className="inline-flex min-h-11 items-center font-display text-xl font-bold text-primary">
-          FeeBook
+        <Link to="/" className="inline-flex min-h-11 items-center">
+          <Logo />
         </Link>
         <LanguageSwitcher />
       </header>
@@ -29,7 +30,7 @@ export function LegalFooter() {
   const { t } = useT();
   return (
     <footer className="pb-8 text-center text-sm text-muted-foreground">
-      © {new Date().getFullYear()} FeeBook ·{" "}
+      © {new Date().getFullYear()} Jukora ·{" "}
       <Link to="/privacy" className="underline">
         {t.privacy}
       </Link>{" "}

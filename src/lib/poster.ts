@@ -13,18 +13,19 @@ export interface PosterInput {
   area: string;
   fee: string | null; // e.g. "₹1,500 – ₹2,500 / month"
   badge: string | null; // a verified stat, e.g. "Students stay 14 months"
-  url: string; // https://getfeebook.in/t/slug
+  url: string; // https://jukora.in/t/slug
   photoUrl: string | null;
   scanLine: string; // "Scan to see fees and timings, and message on WhatsApp"
 }
 
-const C = { primary: "#006460", soft: "#cef0ed", bg: "#fdf9f0", ink: "#1b2422", muted: "#5b6866", success: "#14874e", white: "#ffffff" };
-const DISPLAY = `Sora, "Noto Sans Kannada", "Noto Sans Devanagari", system-ui, sans-serif`;
-const SANS = `Manrope, "Noto Sans Kannada", "Noto Sans Devanagari", system-ui, sans-serif`;
+// Jukora palette: paper, sumi ink, ai indigo, and the vermilion seal for verified proof.
+const C = { primary: "#2c3c8c", soft: "#e0e5f6", bg: "#f3f4f8", ink: "#1d2236", muted: "#4d5474", success: "#c63a22", sealSoft: "#fbe8e3", seal: "#d6452b", white: "#ffffff" };
+const DISPLAY = `"Zen Maru Gothic", "Noto Sans Kannada", "Noto Sans Devanagari", system-ui, sans-serif`;
+const SANS = `"Zen Kaku Gothic New", "Noto Sans Kannada", "Noto Sans Devanagari", system-ui, sans-serif`;
 
 async function fontsReady() {
   try {
-    await Promise.all([document.fonts.load(`800 40px Sora`), document.fonts.load(`600 40px Manrope`)]);
+    await Promise.all([document.fonts.load(`900 40px "Zen Maru Gothic"`, "jukora塾"), document.fonts.load(`700 40px "Zen Kaku Gothic New"`)]);
     await document.fonts.ready;
   } catch {
     // fall back to system fonts
@@ -117,6 +118,36 @@ function canvasToBlob(c: HTMLCanvasElement): Promise<Blob> {
   return new Promise((resolve, reject) => c.toBlob((b) => (b ? resolve(b) : reject(new Error("toBlob failed"))), "image/png"));
 }
 
+/** The Jukora mark on the indigo band: a tilted vermilion seal with 塾, then the lowercase wordmark (white). */
+function brand(ctx: CanvasRenderingContext2D, x: number, midY: number, px: number, align: "left" | "center") {
+  ctx.save();
+  ctx.font = `900 ${px}px ${DISPLAY}`;
+  const word = "jukora";
+  const seal = px * 1.15;
+  const gap = px * 0.3;
+  const total = seal + gap + ctx.measureText(word).width;
+  const left = align === "center" ? x - total / 2 : x;
+  ctx.translate(left + seal / 2, midY);
+  ctx.rotate((-6 * Math.PI) / 180);
+  ctx.fillStyle = C.seal;
+  ctx.beginPath();
+  ctx.roundRect(-seal / 2, -seal / 2, seal, seal, seal * 0.18);
+  ctx.fill();
+  ctx.fillStyle = C.white;
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+  ctx.font = `900 ${px * 0.78}px ${DISPLAY}`;
+  ctx.fillText("塾", 0, px * 0.04);
+  ctx.restore();
+  ctx.save();
+  ctx.font = `900 ${px}px ${DISPLAY}`;
+  ctx.fillStyle = C.white;
+  ctx.textAlign = "left";
+  ctx.textBaseline = "middle";
+  ctx.fillText(word, left + seal + gap, midY + px * 0.02);
+  ctx.restore();
+}
+
 /** 1200×630 link-preview image. */
 export async function renderOgImage(input: PosterInput): Promise<Blob> {
   await fontsReady();
@@ -135,8 +166,8 @@ export async function renderOgImage(input: PosterInput): Promise<Blob> {
   y = text(ctx, [input.subjects, input.classes].filter(Boolean).join(" · "), 420, y + 18, `700 30px ${SANS}`, C.primary, 720, 2);
   const meta = [input.area, input.fee].filter(Boolean).join(" · ");
   if (meta) y = text(ctx, meta, 420, y + 10, `600 28px ${SANS}`, C.ink, 720, 1);
-  if (input.badge) pill(ctx, `✓ ${input.badge}`, 420, Math.min(y + 14, 448), 24, "#d9f2e3", C.success);
-  text(ctx, "FeeBook", 60, 595, `800 40px ${DISPLAY}`, C.white, 300);
+  if (input.badge) pill(ctx, `✓ ${input.badge}`, 420, Math.min(y + 14, 448), 24, C.sealSoft, C.success);
+  brand(ctx, 60, 580, 40, "left");
   ctx.textAlign = "right";
   text(ctx, input.url.replace(/^https?:\/\//, ""), 1140, 592, `600 28px ${SANS}`, C.white, 760);
   ctx.textAlign = "start";
@@ -199,7 +230,7 @@ export async function renderPoster(input: PosterInput, format: "a4" | "square"):
   if (format === "a4") {
     ctx.fillStyle = C.primary;
     ctx.fillRect(0, H - 150 * u, W, 150 * u);
-    text(ctx, "FeeBook", mid, H - 58 * u, `800 ${56 * u}px ${DISPLAY}`, C.white, inner, 1);
+    brand(ctx, mid, H - 75 * u, 56 * u, "center");
   }
   ctx.textAlign = "start";
   return canvasToBlob(c);

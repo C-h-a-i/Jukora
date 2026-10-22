@@ -18,7 +18,7 @@ import { useT } from "@/lib/i18n";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 
 export const Route = createFileRoute("/_authenticated/settings")({
-  head: () => ({ meta: [{ title: "Settings — FeeBook" }] }),
+  head: () => ({ meta: [{ title: "Settings — Jukora" }] }),
   component: SettingsPage,
 });
 

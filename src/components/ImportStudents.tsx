@@ -166,7 +166,7 @@ export function ImportStudents({ open, onOpenChange }: { open: boolean; onOpenCh
                         {r.error
                           ? (t.importErrors[r.error] ?? r.error)
                           : r.duplicate
-                            ? t.alreadyInFeeBook
+                            ? t.alreadyInJukora
                             : `+91 ${r.phone} · ${rupees(r.fee ?? 0)}${t.perMonth}`}
                       </p>
                     </div>

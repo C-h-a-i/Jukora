@@ -44,12 +44,12 @@ describe("results helpers", () => {
   });
   it("pre-fills the WhatsApp enquiry", () => {
     expect(enquiryText(DICT.en, "en", card("a"), { subject: "maths", grade: 10 })).toBe(
-      "Hi Asha Rao, I found you on FeeBook. I'm looking for tuition for my child (Maths, Class 10, DPS South). Are you available?",
+      "Hi Asha Rao, I found you on Jukora. I'm looking for tuition for my child (Maths, Class 10, DPS South). Are you available?",
     );
   });
   it("escapes sitemap urls", () => {
     const xml = sitemapXml([{ path: "/t/a&b", lastmod: "2026-10-01T00:00:00Z" }]);
-    expect(xml).toContain("<loc>https://getfeebook.in/t/a&amp;b</loc><lastmod>2026-10-01</lastmod>");
+    expect(xml).toContain("<loc>https://jukora.in/t/a&amp;b</loc><lastmod>2026-10-01</lastmod>");
   });
 });
 

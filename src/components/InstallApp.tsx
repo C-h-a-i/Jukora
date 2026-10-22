@@ -35,7 +35,7 @@ function isIos() {
   return typeof navigator !== "undefined" && /iphone|ipad|ipod/i.test(navigator.userAgent);
 }
 
-/** "Install FeeBook" button: native prompt on Android/Chrome, instructions on iPhone. */
+/** "Install Jukora" button: native prompt on Android/Chrome, instructions on iPhone. */
 function useInstall() {
   const [, force] = useState(0);
   useEffect(() => {
@@ -117,7 +117,7 @@ export function InstallSetting() {
   if (installed || (!canPrompt && !showIosHelp)) return null;
   return canPrompt ? (
     <Button variant="outline" className="w-full justify-start" onClick={install}>
-      <Download /> {t.installFeeBook}
+      <Download /> {t.installJukora}
     </Button>
   ) : (
     <Card>

@@ -78,7 +78,7 @@ export function upiLink(o: { upiId: string; name: string; amount?: number | null
 }
 
 /**
- * Public FeeBook page that parents open from WhatsApp (WhatsApp doesn't make upi:// links tappable).
+ * Public Jukora page that parents open from WhatsApp (WhatsApp doesn't make upi:// links tappable).
  * Only the amount and a short note go in the link; the UPI ID is looked up from the tutor's profile.
  */
 export function feePayLink(origin: string, tutorId: string, amount: number, note: string, lang: Lang = "en") {

@@ -3,6 +3,35 @@
 This file explains, in plain language, what changed in this round of work, why, and what's
 still left to do. It's written so you can follow it even if you're new to the codebase.
 
+## Renamed to Jukora, with a new look
+
+**Name:** FeeBook is now **Jukora** (jukora.in), from *juku* (塾), Japanese for a neighbourhood tuition class.
+Every screen, message, poster, page title, legal page, share link and app setting says Jukora, in all three
+languages. The UPI payee name is "Jukora". Internal browser storage keys keep their old names so returning
+visitors don't lose their language or shortlist. Database migrations only mention FeeBook in comments, so the
+database needed no changes.
+
+**Look: "the after-school study room".**
+- **Palette:** cool indigo-tinted paper, sumi-ink text, *ai* indigo as the main colour, *shu* vermilion used only
+  for the seal, matcha green for "done", and yuzu yellow for the main call to action on indigo.
+- **Type:** Zen Maru Gothic (rounded) for headings and the wordmark, Zen Kaku Gothic New for reading text. Kannada
+  and Hindi fall back to Noto.
+- **The seal:** the logo is a tilted vermilion hanko with 塾 next to a lowercase "jukora" wordmark
+  (`src/components/Brand.tsx`). The same seal stamps verified proof on results, tutor pages and For Tutors.
+  Self-reported claims stay unstamped.
+- **Homepage:** a faint ruled-notebook background behind the promise. The finder card sits on it like a sheet,
+  and the seal is pressed onto it once on load (no motion if the visitor turned motion off). Below that: a numbered
+  row instead of cards, trust points as a plain list, and an indigo tutor band with a yuzu button.
+- **Icons and share image:** new favicon, app icons (seal with 塾) and default link-preview image. Posters and
+  link previews use the new palette, fonts and seal logo.
+- **Accessibility:** axe (WCAG 2.1 AA) shows zero issues on every public and signed-in page, in English and
+  Kannada, including colour contrast.
+
+**Switching the domain (done in Lovable):** add jukora.in as the primary domain and keep getfeebook.in
+redirecting to it. Add jukora.in to the sign-in redirect URLs. See the reply for the steps.
+
+---
+
 ## In one paragraph
 
 FeeBook used to be only a fee tracker for tutors. It's now also a place where **parents find
