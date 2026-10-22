@@ -11,6 +11,7 @@ import { SITE_URL } from "@/lib/config";
 import { DICT, useT } from "@/lib/i18n";
 import { BUDGETS, LEVELS, MODES, parseMatchQuery, type Budget, type Level, type MatchQuery, type Mode } from "@/lib/match";
 import { COMMON_SUBJECTS, normalizeSubject, subjectLabel } from "@/lib/subjects";
+import { LINE_BLOCK, subjectColor } from "@/lib/subject-colors";
 
 // Parent-first homepage: "Find the perfect tutor for your child" in a few taps, no account.
 export const Route = createFileRoute("/")({
@@ -240,7 +241,10 @@ function MatchFlow() {
                   go(4);
                 }}
               >
-                {subjectLabel(s, lang)}
+                <span className="flex items-center gap-2">
+                  <span className={`size-3 shrink-0 rounded-full border-2 border-ink ${LINE_BLOCK[subjectColor(s)]}`} aria-hidden />
+                  {subjectLabel(s, lang)}
+                </span>
               </Choice>
             ))}
           </div>
@@ -356,8 +360,8 @@ function Choice({
       type="button"
       onClick={onClick}
       aria-pressed={selected}
-      className={`flex min-h-12 items-center justify-center rounded-xl border-2 px-3 py-2 font-semibold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
-        selected ? "border-primary bg-primary-soft text-primary" : "border-border bg-background hover:border-primary/50"
+      className={`sticker press flex min-h-12 items-center justify-center rounded-xl px-3 py-2 font-bold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 ${
+        selected ? "bg-primary text-primary-foreground" : "bg-card"
       } ${className}`}
     >
       {children}
@@ -371,7 +375,7 @@ function Chip({ selected, onClick, children }: { selected: boolean; onClick: () 
       type="button"
       onClick={onClick}
       aria-pressed={selected}
-      className={`min-h-11 rounded-full border px-4 text-sm font-medium transition ${selected ? "border-primary bg-primary text-primary-foreground" : "bg-card"}`}
+      className={`press min-h-11 rounded-full border-2 border-ink px-4 text-sm font-bold shadow-sticker ${selected ? "bg-primary text-primary-foreground" : "bg-card"}`}
     >
       {children}
     </button>
