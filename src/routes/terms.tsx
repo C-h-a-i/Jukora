@@ -72,10 +72,10 @@ function Terms() {
         <>
         <h2>Price</h2>
         <ul>
-          <li>FeeBook is free to use right now. No payment details are needed.</li>
+          <li>FeeBook is free to use. No payment details are needed.</li>
           <li>
-            If we start charging, every existing account gets at least 30 more days of free use from that day, and the app
-            will show how many days are left before you need to pay.
+            If we ever introduce a paid plan, every existing account gets at least 30 days of free use from that day, and
+            the app will show how many days are left before you need to pay.
           </li>
           <li>
             If you then choose not to pay, your account becomes read-only: you can still see all your data, but can't add

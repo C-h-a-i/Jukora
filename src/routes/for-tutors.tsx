@@ -17,14 +17,14 @@ export const Route = createFileRoute("/for-tutors")({
         name: "description",
         content: loaderData?.billing
           ? `FeeBook helps tuition teachers in India track fees and send polite WhatsApp reminders. ₹${PLAN_PRICE}/month, 7 days free.`
-          : "FeeBook helps tuition teachers in India track fees, send polite WhatsApp reminders and get found by parents. Free for now.",
+          : "FeeBook helps tuition teachers in India track fees, send polite WhatsApp reminders and get found by parents. Free.",
       },
       { property: "og:title", content: "FeeBook — Stop chasing fees. Get paid on time." },
       {
         property: "og:description",
         content: loaderData?.billing
           ? "Track tuition fees and send WhatsApp reminders and receipts in one tap. 7 days free."
-          : "Track tuition fees and send WhatsApp reminders and receipts in one tap. Free for now.",
+          : "Track tuition fees and send WhatsApp reminders and receipts in one tap. Free.",
       },
     ],
     links: [{ rel: "canonical", href: `${SITE_URL}/for-tutors` }],

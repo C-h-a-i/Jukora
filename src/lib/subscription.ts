@@ -17,7 +17,7 @@ export interface Access {
 
 const DAY = 86400000;
 
-/** `billing` false means FeeBook is free right now: everyone can edit and no plan banners show. */
+/** `billing` false means FeeBook is free: everyone can edit and no plan banners show. */
 export function getAccess(sub: Subscription | null, now = new Date(), billing = true): Access {
   if (!billing) return { mode: "free", canWrite: true, endsAt: null, daysLeft: 0, banner: null };
   if (!sub) return { mode: "expired", canWrite: false, endsAt: null, daysLeft: 0, banner: null };

@@ -399,7 +399,7 @@ and there are no pre-ticked boxes or hidden costs.
 
 ## Free mode and the billing switch
 
-FeeBook is **free for now**, so we can onboard the first 50+ tutors. The ₹199/month plan is still
+FeeBook is **free**, so we can onboard the first 50+ tutors. The ₹199/month plan is still
 built in and can be switched back on in one tap, with no new release.
 
 **How it works**
@@ -411,7 +411,9 @@ built in and can be switched back on in one tap, with no new release.
   - every published tutor appears in search, on their page, in parent requests and in reviews;
   - the app hides all prices, trial banners, the paywall and the pay page. Settings shows "Plan: Free",
     and `/pay` and `/paywall` send tutors to Home;
-  - the For Tutors page, sign-up page and Terms say "free for now" in all three languages.
+  - the For Tutors page, sign-up page and Terms just say "Free" in all three languages (no "for now").
+    The Terms keep one line: if a paid plan is ever introduced, existing accounts get at least 30 free days.
+  - error messages no longer blame "your plan may have ended"; they ask the tutor to check their internet.
 - **To start charging:** Admin → Billing → "Turn on the paid plan…". Choose the trial length
   (default 30 days) and confirm. Every tutor without a paid month gets a fresh trial from that moment,
   so nobody is locked out on day one. When their trial ends, the old ₹199 rules apply.
@@ -422,7 +424,7 @@ built in and can be switched back on in one tap, with no new release.
 **Promise on the site:** the free-mode Terms and For Tutors page say existing tutors get at least 30
 days of free use once charging starts. The Admin switch defaults to 30 days and warns if you go lower.
 
-**Database:** `0027_free_mode.sql` (schema only, safe to run more than once). It adds
+**Database:** `0027_free_mode.sql` (Lovable applied it as `0028_free_mode.sql`, the same content) (schema only, safe to run more than once). It adds
 `app_settings`, `billing_enabled()`, `billing_status()` (public), `set_billing()` (admin only), and
 updates `can_write()` to "billing off, or the old trial/paid rules". Apply it with Lovable before
 publishing. Until then, the app treats billing as off, but the database still uses the old trial rules.
