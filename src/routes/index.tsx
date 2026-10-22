@@ -72,7 +72,7 @@ function Home() {
                 塾
               </span>
             </div>
-            <div className="relative ml-3 mt-8">
+            <div className="relative ml-3 mt-8 text-foreground">
               <MatchFlow />
             </div>
           </section>
