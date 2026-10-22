@@ -40,6 +40,7 @@ each one **in this order**, exactly as written, **before publishing** the new ap
 5. `0019_enquiries_and_views.sql` (Phase 5)
 6. `0020_reviews.sql` (Phase 7)
 7. `0027_free_mode.sql` (free mode and the billing switch, see below)
+8. Data: `drizzle/seed/0030_real_schools_central_east.sql` (real schools, removes the samples; data tool)
 
 Phase 0 (`0013_phase0_fixes.sql`) is already live: Lovable applied it as
 `0015_phase0_fixes.sql`. Phases 6 and 8 have no database changes. Every migration in this round is
@@ -431,6 +432,26 @@ publishing. Until then, the app treats billing as off, but the database still us
 
 ---
 
+## Real schools for the launch areas
+
+The 10 sample schools and 10 sample societies are replaced by **41 real schools** across the launch areas:
+Indiranagar, Ulsoor, MG Road, Richmond Town, Vasanth Nagar, Richards Town, Koramangala, Whitefield,
+Marathahalli, Varthur, Sarjapur Road, Bellandur, Sadashivanagar and Malleshwaram. No societies yet.
+
+- **Data file:** `drizzle/seed/0030_real_schools_central_east.sql`. It's data only, so run it with
+  Lovable's data tool, not as a migration. It deletes the samples, then adds or updates the real schools.
+  It's safe to run more than once.
+- Each school has the short names parents type ("NPS", "TISB", "Bishop Cotton Boys", "DPS East"), an area and,
+  where clear, its main board. Board is left empty for schools that run several (Inventure, Oakridge,
+  Asia Pacific, Ekya ITPL).
+- **Areas:** `src/lib/areas.ts` lists the 18 launch areas with the exact spellings used for the schools.
+  The tutor profile's Area box suggests them, and saving fixes casual spellings ("koramangala",
+  "Halasuru" → "Koramangala", "Ulsoor"). Search counts a tutor as "near" a school when the areas match.
+- Sources: school directories (uniapply, ezyschooling, edustoke, careers360) and the schools' own sites. Only
+  schools whose area could be placed confidently are included. To add more, copy a line in the data file.
+
+---
+
 ## Second bug sweep (after free mode)
 
 - **Older dues after 3+ years:** the 36-month look-back counted forward from when a student was added, so after
@@ -474,7 +495,7 @@ break Lovable's sync.
 
 ## Testing
 
-- **App logic:** `npm test` (Vitest, 64 tests) covers fees, reminders, imports, paging, profile
+- **App logic:** `npm test` (Vitest, 67 tests) covers fees, reminders, imports, paging, profile
   rules, translations, subject names (including a check that the app and database lists match),
   the parent's answers in the URL, filter chips, shortlist limits, sitemap XML, "Best for",
   next profile steps and the review hold rule.

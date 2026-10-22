@@ -9,6 +9,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { FormField as Field } from "@/components/FormField";
+import { AREAS, canonicalArea } from "@/lib/areas";
 import { Switch } from "@/components/ui/switch";
 import { Textarea } from "@/components/ui/textarea";
 import { Progress } from "@/components/ui/progress";
@@ -140,8 +141,8 @@ function ProfilePage() {
     // "₹2,500 to ₹1,500" was typed the wrong way round: store it as 1,500 – 2,500.
     const form =
       form0.fee_from !== null && form0.fee_to !== null && form0.fee_to < form0.fee_from
-        ? { ...form0, fee_from: form0.fee_to, fee_to: form0.fee_from }
-        : form0;
+        ? { ...form0, fee_from: form0.fee_to, fee_to: form0.fee_from, area: canonicalArea(form0.area) }
+        : { ...form0, area: canonicalArea(form0.area) };
     const row = { ...form, user_id: data.userId, published: wantPublished, updated_at: new Date().toISOString() };
     const { error } = await supabase.from("tutor_profiles").upsert(row, { onConflict: "user_id" });
     setSaving(false);
@@ -455,7 +456,12 @@ function ProfilePage() {
             </Field>
             <div className="grid grid-cols-2 gap-3">
               <Field label={pf.area}>
-                <Input value={p.area} onChange={(e) => set("area", e.target.value)} placeholder={pf.areaPh} className="h-11" maxLength={80} />
+                <Input value={p.area} onChange={(e) => set("area", e.target.value)} placeholder={pf.areaPh} className="h-11" maxLength={80} list="area-options" autoComplete="off" />
+                <datalist id="area-options">
+                  {AREAS.map((a) => (
+                    <option key={a} value={a} />
+                  ))}
+                </datalist>
               </Field>
               <Field label={pf.city}>
                 <Input value={p.city} onChange={(e) => set("city", e.target.value)} className="h-11" maxLength={60} />
