@@ -148,6 +148,13 @@
       "when": 1792626000000,
       "tag": "0020_reviews",
       "breakpoints": true
+    },
+    {
+      "idx": 21,
+      "version": "7",
+      "when": 1792634206460,
+      "tag": "0021_places_and_subjects",
+      "breakpoints": true
     }
   ]
 }

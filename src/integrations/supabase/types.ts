@@ -35,6 +35,150 @@ export type Database = {
         }
         Relationships: []
       }
+      demand_leads: {
+        Row: {
+          area: string
+          budget_max: number | null
+          consent_at: string
+          created_at: string
+          grade: number | null
+          id: string
+          level: string | null
+          mode: string | null
+          note: string
+          parent_name: string
+          phone: string
+          place_text: string | null
+          school_id: string | null
+          society_id: string | null
+          status: string
+          subject: string | null
+        }
+        Insert: {
+          area?: string
+          budget_max?: number | null
+          consent_at?: string
+          created_at?: string
+          grade?: number | null
+          id?: string
+          level?: string | null
+          mode?: string | null
+          note?: string
+          parent_name: string
+          phone: string
+          place_text?: string | null
+          school_id?: string | null
+          society_id?: string | null
+          status?: string
+          subject?: string | null
+        }
+        Update: {
+          area?: string
+          budget_max?: number | null
+          consent_at?: string
+          created_at?: string
+          grade?: number | null
+          id?: string
+          level?: string | null
+          mode?: string | null
+          note?: string
+          parent_name?: string
+          phone?: string
+          place_text?: string | null
+          school_id?: string | null
+          society_id?: string | null
+          status?: string
+          subject?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "demand_leads_school_id_fkey"
+            columns: ["school_id"]
+            isOneToOne: false
+            referencedRelation: "schools"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "demand_leads_society_id_fkey"
+            columns: ["society_id"]
+            isOneToOne: false
+            referencedRelation: "societies"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      enquiries: {
+        Row: {
+          consent_at: string
+          created_at: string
+          grade: number | null
+          id: string
+          level: string | null
+          message: string
+          mode: string | null
+          parent_name: string
+          phone: string
+          place: string
+          preferred_time: string
+          status: string
+          status_at: string
+          student_id: string | null
+          subject: string
+          tutor_id: string
+        }
+        Insert: {
+          consent_at?: string
+          created_at?: string
+          grade?: number | null
+          id?: string
+          level?: string | null
+          message?: string
+          mode?: string | null
+          parent_name: string
+          phone: string
+          place?: string
+          preferred_time?: string
+          status?: string
+          status_at?: string
+          student_id?: string | null
+          subject?: string
+          tutor_id: string
+        }
+        Update: {
+          consent_at?: string
+          created_at?: string
+          grade?: number | null
+          id?: string
+          level?: string | null
+          message?: string
+          mode?: string | null
+          parent_name?: string
+          phone?: string
+          place?: string
+          preferred_time?: string
+          status?: string
+          status_at?: string
+          student_id?: string | null
+          subject?: string
+          tutor_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "enquiries_student_id_fkey"
+            columns: ["student_id"]
+            isOneToOne: false
+            referencedRelation: "students"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "enquiries_tutor_id_fkey"
+            columns: ["tutor_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       fee_changes: {
         Row: {
           created_at: string
@@ -107,6 +251,47 @@ export type Database = {
             columns: ["student_id"]
             isOneToOne: false
             referencedRelation: "students"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      profile_view_hits: {
+        Row: {
+          day: string
+          hash: string
+        }
+        Insert: {
+          day: string
+          hash: string
+        }
+        Update: {
+          day?: string
+          hash?: string
+        }
+        Relationships: []
+      }
+      profile_views: {
+        Row: {
+          day: string
+          tutor_id: string
+          views: number
+        }
+        Insert: {
+          day: string
+          tutor_id: string
+          views?: number
+        }
+        Update: {
+          day?: string
+          tutor_id?: string
+          views?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "profile_views_tutor_id_fkey"
+            columns: ["tutor_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
             referencedColumns: ["id"]
           },
         ]
@@ -205,6 +390,137 @@ export type Database = {
           user_id?: string
         }
         Relationships: []
+      }
+      review_invites: {
+        Row: {
+          created_at: string
+          id: string
+          student_id: string | null
+          token_hash: string
+          tutor_id: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          student_id?: string | null
+          token_hash: string
+          tutor_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          student_id?: string | null
+          token_hash?: string
+          tutor_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "review_invites_student_id_fkey"
+            columns: ["student_id"]
+            isOneToOne: false
+            referencedRelation: "students"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "review_invites_tutor_id_fkey"
+            columns: ["tutor_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      review_reports: {
+        Row: {
+          created_at: string
+          reason: string
+          reporter_hash: string
+          review_id: string
+        }
+        Insert: {
+          created_at?: string
+          reason?: string
+          reporter_hash: string
+          review_id: string
+        }
+        Update: {
+          created_at?: string
+          reason?: string
+          reporter_hash?: string
+          review_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "review_reports_review_id_fkey"
+            columns: ["review_id"]
+            isOneToOne: false
+            referencedRelation: "reviews"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      reviews: {
+        Row: {
+          body: string
+          created_at: string
+          hold_reason: string | null
+          id: string
+          invite_id: string
+          rating: number
+          reply_at: string | null
+          report_count: number
+          status: string
+          tags: string[]
+          tutor_id: string
+          tutor_reply: string | null
+          updated_at: string
+        }
+        Insert: {
+          body?: string
+          created_at?: string
+          hold_reason?: string | null
+          id?: string
+          invite_id: string
+          rating: number
+          reply_at?: string | null
+          report_count?: number
+          status?: string
+          tags?: string[]
+          tutor_id: string
+          tutor_reply?: string | null
+          updated_at?: string
+        }
+        Update: {
+          body?: string
+          created_at?: string
+          hold_reason?: string | null
+          id?: string
+          invite_id?: string
+          rating?: number
+          reply_at?: string | null
+          report_count?: number
+          status?: string
+          tags?: string[]
+          tutor_id?: string
+          tutor_reply?: string | null
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "reviews_invite_id_fkey"
+            columns: ["invite_id"]
+            isOneToOne: true
+            referencedRelation: "review_invites"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "reviews_tutor_id_fkey"
+            columns: ["tutor_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       schools: {
         Row: {
@@ -465,6 +781,7 @@ export type Database = {
           headline: string
           languages: string[]
           modes: string[]
+          og_image_url: string | null
           photo_url: string | null
           published: boolean
           qualifications: string
@@ -498,6 +815,7 @@ export type Database = {
           headline?: string
           languages?: string[]
           modes?: string[]
+          og_image_url?: string | null
           photo_url?: string | null
           published?: boolean
           qualifications?: string
@@ -531,6 +849,7 @@ export type Database = {
           headline?: string
           languages?: string[]
           modes?: string[]
+          og_image_url?: string | null
           photo_url?: string | null
           published?: boolean
           qualifications?: string
@@ -589,6 +908,36 @@ export type Database = {
     Functions: {
       can_write: { Args: { _uid: string }; Returns: boolean }
       claim_payment_email: { Args: { _path: string }; Returns: string }
+      create_enquiry: {
+        Args: {
+          _consent: boolean
+          _grade?: number
+          _level?: string
+          _message?: string
+          _mode?: string
+          _name: string
+          _phone: string
+          _place?: string
+          _preferred_time?: string
+          _slug: string
+          _subject?: string
+        }
+        Returns: Json
+      }
+      create_review_invite: { Args: { _student_id: string }; Returns: Json }
+      delete_my_review: { Args: { _token: string }; Returns: Json }
+      demand_heatmap: {
+        Args: { _days?: number }
+        Returns: {
+          area: string
+          band: string
+          leads: number
+          open_leads: number
+          place_name: string
+          subject: string
+          tutors: number
+        }[]
+      }
       find_schools: {
         Args: { _limit?: number; _q: string }
         Returns: {
@@ -612,6 +961,25 @@ export type Database = {
           slug: string
         }[]
       }
+      get_matching_leads: {
+        Args: { _limit?: number }
+        Returns: {
+          area: string
+          budget_max: number
+          created_at: string
+          grade: number
+          id: string
+          level: string
+          local: boolean
+          mode: string
+          note: string
+          parent_name: string
+          phone: string
+          place_name: string
+          subject: string
+        }[]
+      }
+      get_my_growth: { Args: never; Returns: Json }
       get_my_retention: { Args: never; Returns: Json }
       get_pay_info: {
         Args: { _tutor: string }
@@ -620,7 +988,11 @@ export type Database = {
           upi_id: string
         }[]
       }
+      get_place: { Args: { _kind: string; _slug: string }; Returns: Json }
       get_public_profile: { Args: { _slug: string }; Returns: Json }
+      get_public_reviews: { Args: { _slug: string }; Returns: Json }
+      get_review_invite: { Args: { _token: string }; Returns: Json }
+      grade_band: { Args: { _grade: number }; Returns: string }
       has_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]
@@ -629,15 +1001,105 @@ export type Database = {
         Returns: boolean
       }
       is_slug_available: { Args: { _slug: string }; Returns: boolean }
+      level_strengths: { Args: { _level: string }; Returns: string[] }
+      moderate_review: {
+        Args: { _action: string; _review_id: string }
+        Returns: Json
+      }
       normalize_place_name: { Args: { _s: string }; Returns: string }
       normalize_subject: { Args: { _s: string }; Returns: string }
+      profile_completeness: {
+        Args: { tp: Database["public"]["Tables"]["tutor_profiles"]["Row"] }
+        Returns: number
+      }
+      purge_old_enquiries: { Args: never; Returns: number }
+      record_profile_view: {
+        Args: { _slug: string; _visitor: string }
+        Returns: undefined
+      }
+      reply_to_review: {
+        Args: { _reply: string; _review_id: string }
+        Returns: Json
+      }
+      report_review: {
+        Args: { _reason?: string; _reporter: string; _review_id: string }
+        Returns: Json
+      }
+      request_tutor: {
+        Args: {
+          _budget_max?: number
+          _consent: boolean
+          _grade?: number
+          _level?: string
+          _mode?: string
+          _name: string
+          _note?: string
+          _phone: string
+          _place?: string
+          _school?: string
+          _society?: string
+          _subject?: string
+        }
+        Returns: Json
+      }
       retention_stats: {
         Args: { _today?: string; _uid: string }
         Returns: Json
       }
+      review_needs_hold: { Args: { _body: string }; Returns: string }
+      review_queue: {
+        Args: never
+        Returns: {
+          body: string
+          created_at: string
+          hold_reason: string
+          id: string
+          rating: number
+          reasons: string[]
+          report_count: number
+          status: string
+          tags: string[]
+          tutor_name: string
+          tutor_slug: string
+        }[]
+      }
       review_subscription_payment: {
         Args: { _approve: boolean; _payment_id: string }
         Returns: undefined
+      }
+      review_token_hash: { Args: { _token: string }; Returns: string }
+      search_tutors: {
+        Args: {
+          _budget_max?: number
+          _budget_min?: number
+          _grade?: number
+          _level?: string
+          _limit?: number
+          _mode?: string
+          _offset?: number
+          _place?: string
+          _place_kind?: string
+          _school?: string
+          _society?: string
+          _subject?: string
+        }
+        Returns: Json
+      }
+      sitemap_entries: {
+        Args: never
+        Returns: {
+          lastmod: string
+          path: string
+        }[]
+      }
+      submit_review: {
+        Args: {
+          _body: string
+          _rating: number
+          _tags: string[]
+          _token: string
+        }
+        Returns: Json
       }
       submit_subscription_payment: {
         Args: { _screenshot_path: string; _utr: string }
