@@ -11,6 +11,7 @@ import { SITE_URL } from "@/lib/config";
 import { DICT, useT } from "@/lib/i18n";
 import { BUDGETS, LEVELS, MODES, parseMatchQuery, type Budget, type Level, type MatchQuery, type Mode } from "@/lib/match";
 import { COMMON_SUBJECTS, normalizeSubject, subjectLabel } from "@/lib/subjects";
+import { LINE_BLOCK, subjectColor } from "@/lib/subject-colors";
 
 // Parent-first homepage: "Find the perfect tutor for your child" in a few taps, no account.
 export const Route = createFileRoute("/")({
@@ -83,7 +84,7 @@ function Home() {
           </ol>
         </section>
 
-        <ul className="mt-12 grid gap-5 rounded-3xl bg-asagi-soft p-6 sm:grid-cols-3">
+        <ul className="mt-12 grid gap-5 rounded-3xl border-2 border-ink bg-asagi-soft bg-grid p-6 shadow-sticker sm:grid-cols-3">
           {f.trust.map(([title, desc], i) => {
             const Icon = [ShieldCheck, Heart, Languages][i] ?? ShieldCheck;
             return (
@@ -98,7 +99,7 @@ function Home() {
           })}
         </ul>
 
-        <div className="mt-14 flex flex-col items-start gap-4 rounded-3xl bg-primary bg-seigaiha px-6 py-7 text-primary-foreground sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-14 flex flex-col items-start gap-4 rounded-3xl border-2 border-ink shadow-sticker-lg bg-primary bg-seigaiha px-6 py-7 text-primary-foreground sm:flex-row sm:items-center sm:justify-between">
           <p className="text-lg">{f.tutorCta}</p>
           <Button asChild variant="accent" className="h-11 px-5 font-bold">
             <Link to="/for-tutors">
@@ -154,7 +155,7 @@ function MatchFlow() {
   const grades = [0, ...Array.from({ length: 12 }, (_, i) => i + 1), 13];
 
   return (
-    <section aria-label={f.heroTitle} className="rounded-3xl border bg-card p-5 shadow-soft sm:p-7">
+    <section aria-label={f.heroTitle} className="relative washi-tape rounded-3xl border-2 border-ink bg-card p-5 shadow-sticker-lg sm:p-7">
       <div className="mb-5 flex items-center justify-between gap-3">
         {step > 1 ? (
           <button type="button" onClick={() => go(step - 1)} className="inline-flex min-h-11 items-center gap-1 text-sm font-semibold text-primary">
@@ -240,7 +241,10 @@ function MatchFlow() {
                   go(4);
                 }}
               >
-                {subjectLabel(s, lang)}
+                <span className="flex items-center gap-2">
+                  <span className={`size-3 shrink-0 rounded-full border-2 border-ink ${LINE_BLOCK[subjectColor(s)]}`} aria-hidden />
+                  {subjectLabel(s, lang)}
+                </span>
               </Choice>
             ))}
           </div>
@@ -356,8 +360,8 @@ function Choice({
       type="button"
       onClick={onClick}
       aria-pressed={selected}
-      className={`flex min-h-12 items-center justify-center rounded-xl border-2 px-3 py-2 font-semibold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
-        selected ? "border-primary bg-primary-soft text-primary" : "border-border bg-background hover:border-primary/50"
+      className={`sticker press flex min-h-12 items-center justify-center rounded-xl px-3 py-2 font-bold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 ${
+        selected ? "bg-primary text-primary-foreground" : "bg-card"
       } ${className}`}
     >
       {children}
@@ -371,7 +375,7 @@ function Chip({ selected, onClick, children }: { selected: boolean; onClick: () 
       type="button"
       onClick={onClick}
       aria-pressed={selected}
-      className={`min-h-11 rounded-full border px-4 text-sm font-medium transition ${selected ? "border-primary bg-primary text-primary-foreground" : "bg-card"}`}
+      className={`press min-h-11 rounded-full border-2 border-ink px-4 text-sm font-bold shadow-sticker ${selected ? "bg-primary text-primary-foreground" : "bg-card"}`}
     >
       {children}
     </button>
