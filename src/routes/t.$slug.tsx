@@ -260,7 +260,7 @@ function TutorPage() {
             [pf.modes, p.modes.map((m) => pf.modeLabels[m] ?? m).join(", ")],
             [pf.batch, p.batch_size ? (pf.batchLabels[p.batch_size] ?? "") : ""],
             [pf.timings, p.timings],
-            [pf.area, [p.area, p.society].filter(Boolean).join(" · ")],
+            [pf.area, [...new Set([p.area, p.society].filter(Boolean))].join(" · ")],
           ]}
         />
         {p.languages.length > 0 && (

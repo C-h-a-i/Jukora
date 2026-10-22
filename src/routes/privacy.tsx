@@ -39,7 +39,7 @@ function Privacy() {
       </p>
       <p>
         <b>Parents looking for a tutor.</b> Parents can search for tutors without an account. If they use "Request a
-        tutor", we store their name, WhatsApp number and what they asked for (school or society, class, subject, budget
+        tutor", we store their name, WhatsApp number and what they asked for (school or area, class, subject, budget
         and an optional note), only after they agree. We show the request to tutors on FeeBook whose subjects and
         classes match, so those tutors can contact them on WhatsApp. Requests are deleted after 90 days.
       </p>
@@ -89,9 +89,9 @@ function Privacy() {
         once, you confirm this for the whole list. FeeBook records the date you recorded consent.
       </p>
       <p>
-        <b>Public numbers.</b> Your public page can show the schools and societies your students come from and how long
+        <b>Public numbers.</b> Your public page can show the schools and areas your students come from and how long
         students stay with you. Only students whose parents separately agreed to this are counted, names are never
-        shown, and a school or society appears only when two or more such students share it.
+        shown, and a school or area appears only when two or more such students share it.
       </p>
 
       <h2>Who processes the data</h2>

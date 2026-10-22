@@ -9,7 +9,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { FormField as Field } from "@/components/FormField";
-import { AREAS, canonicalArea } from "@/lib/areas";
+import { canonicalArea } from "@/lib/areas";
 import { Switch } from "@/components/ui/switch";
 import { Textarea } from "@/components/ui/textarea";
 import { Progress } from "@/components/ui/progress";
@@ -141,8 +141,17 @@ function ProfilePage() {
     // "₹2,500 to ₹1,500" was typed the wrong way round: store it as 1,500 – 2,500.
     const form =
       form0.fee_from !== null && form0.fee_to !== null && form0.fee_to < form0.fee_from
-        ? { ...form0, fee_from: form0.fee_to, fee_to: form0.fee_from, area: canonicalArea(form0.area) }
-        : { ...form0, area: canonicalArea(form0.area) };
+        ? { ...form0, fee_from: form0.fee_to, fee_to: form0.fee_from }
+        : form0;
+    // Area: use the list's spelling, and link it to the list when it's one of our areas (typed, not picked).
+    form.area = canonicalArea(form.area);
+    form.society = form.area;
+    if (form.area && !form.society_id) {
+      const { data: hit } = await supabase.rpc("find_societies", { _q: form.area, _limit: 1 });
+      const top = (hit as { id: string; name: string }[] | null)?.[0];
+      if (top && top.name === form.area) form.society_id = top.id;
+    }
+    if (!form.area) form.society_id = null;
     const row = { ...form, user_id: data.userId, published: wantPublished, updated_at: new Date().toISOString() };
     const { error } = await supabase.from("tutor_profiles").upsert(row, { onConflict: "user_id" });
     setSaving(false);
@@ -455,28 +464,25 @@ function ProfilePage() {
               <Chips options={[...MODE_OPTIONS]} labels={pf.modeLabels} selected={p.modes} onToggle={(v) => toggle("modes", v)} />
             </Field>
             <div className="grid grid-cols-2 gap-3">
+              {/* One area box: picks from the shared area list (search uses it for "Based in …" and for
+                  being near that area's schools). Any other area can still be typed. */}
               <Field label={pf.area}>
-                <Input value={p.area} onChange={(e) => set("area", e.target.value)} placeholder={pf.areaPh} className="h-11" maxLength={80} list="area-options" autoComplete="off" />
-                <datalist id="area-options">
-                  {AREAS.map((a) => (
-                    <option key={a} value={a} />
-                  ))}
-                </datalist>
+                <PlacePicker
+                  kind="society"
+                  compact
+                  commitTyped
+                  placeholder={pf.areaPh}
+                  value={p.area ? { kind: "society", id: p.society_id, name: p.area } : null}
+                  onChange={(v) => {
+                    const name = (v?.name ?? "").slice(0, 80);
+                    setP((x) => ({ ...x, area: name, society: name, society_id: v?.id ?? null }));
+                  }}
+                />
               </Field>
               <Field label={pf.city}>
                 <Input value={p.city} onChange={(e) => set("city", e.target.value)} className="h-11" maxLength={60} />
               </Field>
             </div>
-            <Field label={pf.society}>
-              <PlacePicker
-                kind="society"
-                compact
-                commitTyped
-                placeholder={pf.societyPh}
-                value={p.society ? { kind: "society", id: p.society_id, name: p.society } : null}
-                onChange={(v) => setP((x) => ({ ...x, society: (v?.name ?? "").slice(0, 80), society_id: v?.id ?? null }))}
-              />
-            </Field>
             <Field label={pf.timings}>
               <Input value={p.timings} onChange={(e) => set("timings", e.target.value)} placeholder={pf.timingsPh} className="h-11" maxLength={200} />
             </Field>

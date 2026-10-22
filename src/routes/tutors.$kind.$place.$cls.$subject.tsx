@@ -10,7 +10,7 @@ import { searchTutors } from "@/lib/search";
 import { subjectLabel } from "@/lib/subjects";
 import { supabase } from "@/lib/pending-database";
 
-// Search-engine landing pages: /tutors/school/<slug>/class-10/maths (optionally ?level=struggling).
+// Search-engine landing pages: /tutors/school/<slug>/class-10/maths or /tutors/area/<slug>/... (optionally ?level=struggling).
 // Server-rendered. Placeholder places and pages with no tutors are served but marked noindex.
 
 interface Place {
@@ -26,7 +26,8 @@ export const Route = createFileRoute("/tutors/$kind/$place/$cls/$subject")({
     (LEVELS as readonly string[]).includes(String(s["level"])) ? { level: s["level"] as Level } : {},
   loaderDeps: ({ search }) => ({ level: search.level }),
   loader: async ({ params, deps }) => {
-    const kind = params.kind;
+    // Areas live in the "society" list. /tutors/area/... is the public URL; /tutors/society/... still works.
+    const kind = params.kind === "area" ? "society" : params.kind;
     const grade = parseClassParam(params.cls);
     const subject = params.subject.toLowerCase().replace(/-/g, "_");
     if ((kind !== "school" && kind !== "society") || grade === null || !/^[a-z0-9_]{2,40}$/.test(subject) || !/^[a-z0-9-]{2,80}$/.test(params.place)) {
@@ -38,7 +39,7 @@ export const Route = createFileRoute("/tutors/$kind/$place/$cls/$subject")({
     if (!place) throw notFound();
     const q: MatchQuery = { [kind]: place.slug, grade, subject, ...(deps.level ? { level: deps.level } : {}) };
     const result = await searchTutors(q, 30);
-    return { place, q, result, path: `/tutors/${kind}/${place.slug}/${params.cls}/${params.subject.toLowerCase()}` };
+    return { place, q, result, path: `/tutors/${kind === "society" ? "area" : kind}/${place.slug}/${params.cls}/${params.subject.toLowerCase()}` };
   },
   notFoundComponent: () => (
     <main className="mx-auto max-w-xl px-4 py-20 text-center">

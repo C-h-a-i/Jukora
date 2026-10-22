@@ -41,6 +41,7 @@ each one **in this order**, exactly as written, **before publishing** the new ap
 6. `0020_reviews.sql` (Phase 7)
 7. `0027_free_mode.sql` (free mode and the billing switch, see below)
 8. Data: `drizzle/seed/0030_real_schools_central_east.sql` (real schools, removes the samples; data tool)
+9. Data: `drizzle/seed/0031_areas.sql` (52 areas for the "Area" choice; data tool)
 
 Phase 0 (`0013_phase0_fixes.sql`) is already live: Lovable applied it as
 `0015_phase0_fixes.sql`. Phases 6 and 8 have no database changes. Every migration in this round is
@@ -432,6 +433,26 @@ publishing. Until then, the app treats billing as off, but the database still us
 
 ---
 
+## Areas instead of apartments / societies
+
+Parents now choose **School** or **Area**, not "Apartment / society". The app's societies list holds
+**52 Bengaluru areas** (the database table keeps its name, `societies`, so nothing in the database had to change).
+
+- **Data file:** `drizzle/seed/0031_areas.sql` (data only, safe to run more than once). It's generated from
+  `src/lib/areas.ts`, and a test checks the two match. Each area has the other names people use
+  ("Halasuru" → Ulsoor, "BSK" → Banashankari, "HRBR Layout" → Kalyan Nagar, "Kaikondrahalli" → Sarjapur Road).
+- **Tutor profile:** the separate Area and Society boxes are now one **Area** box that picks from the list.
+  Typed areas are snapped to the list's spelling and linked on save. Search uses it twice: "Based in
+  Koramangala" when a parent picks that area, and "near" for that area's schools.
+- **Student form:** "Society / apartment" is now "Area where the student lives". Typed areas are linked to the
+  list on save, so "Teaches 4 students from Koramangala" counts correctly.
+- **Wording** changed from apartment/society to area in all three languages: homepage, results, request
+  form, public page, privacy page. Tips about sharing on an apartment's WhatsApp group or notice board stay.
+- **Search-engine pages:** `/tutors/area/<area>/class-10/maths`. Old `/tutors/society/...` links still work,
+  and the sitemap lists the `/area/` address.
+
+---
+
 ## Real schools for the launch areas
 
 The 10 sample schools and 10 sample societies are replaced by **41 real schools** across the launch areas:
@@ -495,7 +516,7 @@ break Lovable's sync.
 
 ## Testing
 
-- **App logic:** `npm test` (Vitest, 67 tests) covers fees, reminders, imports, paging, profile
+- **App logic:** `npm test` (Vitest, 68 tests) covers fees, reminders, imports, paging, profile
   rules, translations, subject names (including a check that the app and database lists match),
   the parent's answers in the URL, filter chips, shortlist limits, sitemap XML, "Best for",
   next profile steps and the review hold rule.

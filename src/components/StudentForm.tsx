@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { FormField as Field } from "@/components/FormField";
+import { canonicalArea } from "@/lib/areas";
 import { Sheet, SheetContent, SheetHeader, SheetTitle } from "@/components/ui/sheet";
 import { feeChangeRows, monthKey, monthLabel, shiftMonth, todayISO, type Student } from "@/lib/fees";
 import { cleanPhone, isValidPhone } from "@/lib/format";
@@ -115,7 +116,7 @@ export function StudentForm({
       consent_method: f.consent_method,
       listing_consent: f.listing_consent,
       school: f.school.trim() || null,
-      society: f.society.trim() || null,
+      society: canonicalArea(f.society) || null,
       school_id: f.school_id,
       society_id: f.society_id,
       grade: f.grade === "" ? null : Number(f.grade),
@@ -124,6 +125,12 @@ export function StudentForm({
       ...(f.message_language || student?.message_language ? { message_language: f.message_language || null } : {}),
     };
     setSaving(true);
+    // Area typed rather than picked: link it to the area list when it's one of ours (so it counts in search).
+    if (row.society && !row.society_id) {
+      const { data: hit } = await supabase.rpc("find_societies", { _q: row.society, _limit: 1 });
+      const top = hit?.[0];
+      if (top && top.name === row.society) row.society_id = top.id;
+    }
     // Fee changed: record when it applies, so past months keep the old fee.
     if (student && row.monthly_fee !== student.monthly_fee) {
       const h =
