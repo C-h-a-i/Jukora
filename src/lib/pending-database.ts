@@ -87,7 +87,7 @@ type PendingTables = {
 export type Database = Omit<LiveDatabase, "public"> & {
   public: Omit<LiveDatabase["public"], "Tables" | "Functions"> & {
     Tables: Omit<LiveDatabase["public"]["Tables"], keyof PendingTables> & PendingTables;
-    Functions: LiveDatabase["public"]["Functions"] & PendingFunctions;
+    Functions: Omit<LiveDatabase["public"]["Functions"], keyof PendingFunctions> & PendingFunctions;
   };
 };
 export const supabase = generatedClient as unknown as SupabaseClient<Database>;
