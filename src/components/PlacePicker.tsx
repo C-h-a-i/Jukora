@@ -29,7 +29,10 @@ export function PlacePicker({
   autoFocus,
   compact,
   commitTyped,
+  id,
 }: {
+  /** Set by a form field so its visible label names this box. */
+  id?: string;
   kind: PlaceKind;
   value: PlacePick | null;
   onChange: (p: PlacePick | null) => void;
@@ -89,8 +92,9 @@ export function PlacePicker({
             if (commitTyped) onChange(v.trim() ? { kind, id: null, name: v.trim() } : null);
             else if (value) onChange(null);
           }}
+          id={id}
           placeholder={placeholder}
-          aria-label={placeholder}
+          aria-label={id ? undefined : placeholder}
           className={`${compact ? "h-11" : "h-14 text-base"} pl-10 pr-10`}
           role="combobox"
           aria-expanded={showList}
@@ -145,3 +149,4 @@ export function PlacePicker({
     </div>
   );
 }
+PlacePicker.displayName = "PlacePicker";

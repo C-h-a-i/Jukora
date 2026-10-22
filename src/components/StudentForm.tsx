@@ -4,6 +4,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { FormField as Field } from "@/components/FormField";
 import { Sheet, SheetContent, SheetHeader, SheetTitle } from "@/components/ui/sheet";
 import { feeChangeRows, monthKey, monthLabel, shiftMonth, todayISO, type Student } from "@/lib/fees";
 import { cleanPhone, isValidPhone } from "@/lib/format";
@@ -296,11 +297,3 @@ export function StudentForm({
   );
 }
 
-function Field({ label, children }: { label: string; children: ReactNode }) {
-  return (
-    <div className="space-y-1.5">
-      <Label>{label}</Label>
-      {children}
-    </div>
-  );
-}

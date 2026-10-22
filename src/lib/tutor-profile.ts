@@ -1,3 +1,4 @@
+import { SITE_URL } from "@/lib/config";
 import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import type { TutorProfile } from "./profile";
@@ -19,7 +20,8 @@ export function useTutorProfile() {
   });
 }
 
+/** Always the real site address, even when the app is opened on a preview address:
+ *  this link goes on posters, QR codes and WhatsApp shares that live for months. */
 export function pageUrl(slug: string) {
-  const origin = typeof window !== "undefined" ? window.location.origin : "https://getfeebook.in";
-  return `${origin}/t/${slug}`;
+  return `${SITE_URL}/t/${slug}`;
 }

@@ -13,6 +13,8 @@
 - Fee/overdue/after-reminder math lives in `src/lib/fees.ts`; plan access math in `src/lib/subscription.ts` — both covered by `src/test/rules.test.ts`, keep UI free of these rules.
 - Read-only after plan end is enforced in the database via `can_write()` in RLS insert/update/delete policies, so the UI guard is only a convenience.
 - Subscription changes go only through the `submit_subscription_payment` / `review_subscription_payment` security-definer functions (admin checked via `has_role`); users have no direct write access to subscriptions.
+- Billing is a switch: `app_settings.billing_enabled` (off = FeeBook is free; no row = off). `can_write()` is true for everyone while it's off. Only the admin-only `set_billing()` changes it (and starts trials); the app reads `billing_status()` via `src/lib/billing.ts` and `getAccess(sub, now, billing)` returns mode "free".
+- Links that leave the app (share links, posters/QR codes, pay links, review links) always use `SITE_URL`, never `window.location.origin`.
 - All signed-in data loads through one `useAppData()` query (key `["app"]`); mutations call `useRefresh()` afterwards.
 - Payment details (UPI ID, QR URL, support contact) live in `src/lib/config.ts`.
 - Older dues (`arrearsBefore`) count only from the month a student was added to FeeBook, so untracked history never shows up as dues.

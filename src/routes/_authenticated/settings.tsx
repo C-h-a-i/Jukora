@@ -110,9 +110,9 @@ function SettingsPage() {
           <Card className="space-y-3">
             <h2 className="font-bold">{t.profile}</h2>
             <div className="space-y-1.5">
-              <Label>{t.nameInMessages}</Label>
+              <Label htmlFor="full-name">{t.nameInMessages}</Label>
               <div className="flex gap-2">
-                <Input value={name} onChange={(e) => setName(e.target.value)} className="h-11" />
+                <Input id="full-name" value={name} onChange={(e) => setName(e.target.value)} className="h-11" />
                 <Button onClick={() => updateProfile({ full_name: name.trim() })}>{t.save}</Button>
               </div>
             </div>
@@ -131,13 +131,14 @@ function SettingsPage() {
               </div>
               <p className="text-sm text-muted-foreground">{t.upiHelp}</p>
             </div>
-            <div className="space-y-1.5">
-              <Label>{t.msgLanguage}</Label>
+            <div className="space-y-1.5" role="group" aria-labelledby="msg-lang-label">
+              <Label id="msg-lang-label">{t.msgLanguage}</Label>
               <div className="grid grid-cols-3 gap-2">
                 {LANGS.map((l) => (
                   <Button
                     key={l.code}
                     variant={(data.profile?.message_language ?? "en") === l.code ? "default" : "outline"}
+                    aria-pressed={(data.profile?.message_language ?? "en") === l.code}
                     onClick={() => updateProfile({ message_language: l.code })}
                   >
                     {l.native}

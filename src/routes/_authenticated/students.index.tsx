@@ -73,23 +73,23 @@ function StudentsPage() {
         )}
         <div className="relative">
           <Search className="absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
-          <Input value={q} onChange={(e) => setQ(e.target.value)} placeholder={t.searchPh} className="h-11 rounded-xl bg-card pl-9" />
+          <Input value={q} onChange={(e) => setQ(e.target.value)} aria-label={t.searchPh} placeholder={t.searchPh} className="h-11 rounded-xl bg-card pl-9" />
         </div>
         <div className="flex gap-2 overflow-x-auto pb-1">
-          <select className={sel} value={status} onChange={(e) => setStatus(e.target.value as typeof status)}>
+          <select aria-label={t.statusLabel} className={sel} value={status} onChange={(e) => setStatus(e.target.value as typeof status)}>
             <option value="active">{t.active}</option>
             <option value="inactive">{t.inactive}</option>
             <option value="all">{t.all}</option>
             <option value="consent">{t.consent.filter}</option>
           </select>
           {usesBatches && (
-            <select className={sel} value={batch} onChange={(e) => setBatch(e.target.value)}>
+            <select aria-label={t.batchOptional} className={sel} value={batch} onChange={(e) => setBatch(e.target.value)}>
               <option value="">{t.allBatches}</option>
               {data?.batches.map((b) => <option key={b.id} value={b.id}>{b.name}</option>)}
             </select>
           )}
           {subjects.length > 0 && (
-            <select className={sel} value={subject} onChange={(e) => setSubject(e.target.value)}>
+            <select aria-label={t.subjects} className={sel} value={subject} onChange={(e) => setSubject(e.target.value)}>
               <option value="">{t.allSubjects}</option>
               {subjects.map((s) => <option key={s}>{s}</option>)}
             </select>

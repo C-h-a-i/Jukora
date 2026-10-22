@@ -10,6 +10,7 @@ import { allocatePayment, arrearsBefore, monthLabel, shiftMonth, todayISO, type 
 import { feePayLink, receiptText, reminderText, rupees, waLink } from "@/lib/format";
 import { useAppData, useRefresh, useWriteGuard } from "@/lib/app-data";
 import { langFor } from "@/lib/lang";
+import { SITE_URL } from "@/lib/config";
 import { getT, useT, type Dict } from "@/lib/i18n";
 
 export function MonthSwitcher({ month, onChange }: { month: string; onChange: (m: string) => void }) {
@@ -38,7 +39,7 @@ export function useSendReminder() {
       const lang = langFor(row.student.message_language, data?.profile?.message_language);
       const payLink =
         data?.profile?.upi_id && total > 0
-          ? feePayLink(window.location.origin, data.userId, total, `${row.student.name} fee ${monthLabel(month)}`, lang)
+          ? feePayLink(SITE_URL, data.userId, total, `${row.student.name} fee ${monthLabel(month)}`, lang)
           : null;
       const text = reminderText({
         parent: row.student.parent_name || "Parent",
@@ -111,16 +112,17 @@ export function PaymentSheet({
     if (!student) return;
     const amt = Math.round(Number(amount));
     if (!amt || amt <= 0) { toast.error(t.enterAmount); return; }
+    const paidOn = /^\d{4}-\d{2}-\d{2}$/.test(date) ? date : todayISO(); // the date box can be cleared
     // Clear older unpaid months first, then this month.
     const parts = allocatePayment(student, data?.payments ?? [], month, amt);
     setSaving(true);
     const { error } = await supabase
       .from("payments")
-      .insert(parts.map((p) => ({ student_id: student.id, month: p.month, amount: p.amount, paid_on: date, mode })));
+      .insert(parts.map((p) => ({ student_id: student.id, month: p.month, amount: p.amount, paid_on: paidOn, mode })));
     setSaving(false);
     if (error) { toast.error(t.couldNotSavePlan); return; }
     toast.success(t.markedPaid(rupees(amt)));
-    setDone({ amount: amt, date, mode, balance: Math.max(0, totalDue - amt), months: parts.map((p) => p.month) });
+    setDone({ amount: amt, date: paidOn, mode, balance: Math.max(0, totalDue - amt), months: parts.map((p) => p.month) });
     refresh();
   }
 

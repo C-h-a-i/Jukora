@@ -71,8 +71,14 @@ export function parseStudentList(
   const rows: ImportRow[] = [];
 
   lines.forEach((raw, i) => {
-    // "2,500" is an amount, not two columns: drop thousands separators first.
-    const line = raw.trim().replace(/(\d),(\d{2,3})(?!\d)/g, "$1$2");
+    // "2,500" is an amount, not two columns: drop thousands separators first. Only on typed lines:
+    // columns separated by ", " ("Riya, 98765 43210, 2,500"), or lines whose only commas are inside
+    // numbers ("Kiran 9988776655 ₹2,500"). Plain CSV files use bare commas between columns
+    // ("Riya,9876543210,500"), and their formatted amounts come quoted ("2,500").
+    // The left part must be 1-3 digits, so a phone number next to a fee is never joined up.
+    const trimmed = raw.trim();
+    const typed = /,\s/.test(trimmed) || !/(?:^|\D),|,(?:\D|$)/.test(trimmed);
+    const line = typed ? trimmed.replace(/(?<![\d,])(\d{1,3})((?:,\d{2})*,\d{3})(?!\d)/g, (_, a: string, b: string) => a + b.replace(/,/g, "")) : trimmed;
     if (!line) return;
     const cells = splitCells(line);
     if (rows.length === 0 && header === null && cells) {

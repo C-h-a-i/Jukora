@@ -54,6 +54,19 @@ describe("older dues", () => {
     expect(arrearsBefore(s, [], "2026-10-01").arrears).toBe(0);
     expect(arrearsBefore(s, [], "2026-11-01").arrears).toBe(1000);
   });
+  it("after 3+ years, still counts the most recent months (36-month look-back)", () => {
+    const s = { ...st("a", 1000, 5, "2022-01-01"), created_at: "2022-01-01T00:00:00Z" };
+    // Paid everything except last month.
+    const paid: Payment[] = [];
+    for (let m = "2022-01-01"; m < "2026-09-01"; ) {
+      paid.push(pay(m, 1000));
+      const [y, mo] = m.split("-").map(Number) as [number, number];
+      m = mo === 12 ? `${y + 1}-01-01` : `${y}-${String(mo + 1).padStart(2, "0")}-01`;
+    }
+    const r = arrearsBefore(s, paid, "2026-10-01");
+    expect(r.arrearsMonths).toEqual(["2026-09-01"]);
+    expect(r.arrears).toBe(1000);
+  });
   it("students owing several months sort first", () => {
     const a = { ...st("a", 500, 20), created_at: "2026-10-01T00:00:00Z" };
     const b = { ...st("b", 500, 20), created_at: "2026-08-01T00:00:00Z" };

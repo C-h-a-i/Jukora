@@ -8,6 +8,7 @@ import { AppShell, Card } from "@/components/AppShell";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { FormField as Field } from "@/components/FormField";
 import { Switch } from "@/components/ui/switch";
 import { Textarea } from "@/components/ui/textarea";
 import { Progress } from "@/components/ui/progress";
@@ -135,7 +136,12 @@ function ProfilePage() {
       await supabase.from("profiles").update({ full_name: name.trim() }).eq("id", data.userId);
     }
     // og_image_url is managed by refreshOgImage(), never sent from the form (avoids overwriting a newer one).
-    const { og_image_url: _og, ...form } = p;
+    const { og_image_url: _og, ...form0 } = p;
+    // "₹2,500 to ₹1,500" was typed the wrong way round: store it as 1,500 – 2,500.
+    const form =
+      form0.fee_from !== null && form0.fee_to !== null && form0.fee_to < form0.fee_from
+        ? { ...form0, fee_from: form0.fee_to, fee_to: form0.fee_from }
+        : form0;
     const row = { ...form, user_id: data.userId, published: wantPublished, updated_at: new Date().toISOString() };
     const { error } = await supabase.from("tutor_profiles").upsert(row, { onConflict: "user_id" });
     setSaving(false);
@@ -563,14 +569,6 @@ function Section({ title, children }: { title: string; children: ReactNode }) {
   );
 }
 
-function Field({ label, children }: { label: string; children: ReactNode }) {
-  return (
-    <div className="space-y-1.5">
-      <Label>{label}</Label>
-      {children}
-    </div>
-  );
-}
 
 function Toggle({ label, checked, onChange }: { label: string; checked: boolean; onChange: (v: boolean) => void }) {
   return (

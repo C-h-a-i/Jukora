@@ -172,9 +172,13 @@ export function arrearsBefore(
   const joined = s.joining_date.slice(0, 7) + "-01";
   const added = s.created_at ? monthKey(new Date(s.created_at)) : joined;
   let m = joined > added ? joined : added;
+  // Look back at most 36 months, counting back from `month` (not forward from the start, which
+  // would drop the most recent months once a student has been tracked for over three years).
+  const earliest = shiftMonth(month, -36);
+  if (m < earliest) m = earliest;
   let arrears = 0;
   const arrearsMonths: string[] = [];
-  for (let i = 0; m < month && i < 36; i++, m = shiftMonth(m, 1)) {
+  for (; m < month; m = shiftMonth(m, 1)) {
     const fee = feeForMonth(s, m);
     const paid = payments.filter((p) => p.student_id === s.id && p.month === m).reduce((a, p) => a + p.amount, 0);
     if (fee > paid) {

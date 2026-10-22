@@ -431,6 +431,24 @@ publishing. Until then, the app treats billing as off, but the database still us
 
 ---
 
+## Second bug sweep (after free mode)
+
+- **Older dues after 3+ years:** the 36-month look-back counted forward from when a student was added, so after
+  three years the most recent unpaid months would have disappeared. It now looks back from the current month.
+- **Student import:** plain CSV files (bare commas, e.g. `Riya,9876543210,500`) glued the phone and a 3-digit fee
+  together, so those rows were rejected. Thousands separators ("2,500") are now only removed on typed lines.
+- **Links on posters and in reminders** used whatever address the app was opened on (e.g. a preview address).
+  Share links, poster QR codes and "Pay now" links now always use getfeebook.in.
+- **Payments with the date cleared** failed to save; they now use today's date.
+- **Fee range typed backwards** ("₹2,500 to ₹1,500") is now saved the right way round.
+- **Parent review page:** a failed submit showed the tutor's "Couldn't create the link" message; it now has its own
+  message in all three languages.
+- **Labels:** the student form, profile form, Settings and the Students filters had labels that weren't tied to
+  their boxes (screen readers couldn't read them; tapping a label did nothing). Fixed with a shared `FormField`.
+- Home's "new enquiries" count refreshes as soon as an enquiry is handled.
+
+---
+
 ## Notes on migration history (not rewritten)
 
 These are documented rather than "fixed", because rewriting already-applied history would
@@ -456,7 +474,7 @@ break Lovable's sync.
 
 ## Testing
 
-- **App logic:** `npm test` (Vitest, 62 tests) covers fees, reminders, imports, paging, profile
+- **App logic:** `npm test` (Vitest, 64 tests) covers fees, reminders, imports, paging, profile
   rules, translations, subject names (including a check that the app and database lists match),
   the parent's answers in the URL, filter chips, shortlist limits, sitemap XML, "Best for",
   next profile steps and the review hold rule.

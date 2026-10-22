@@ -64,7 +64,10 @@ function ReviewPage() {
     const { data, error } = await supabase.rpc("submit_review", { _token: token, _rating: rating, _tags: tags, _body: body.trim() });
     setBusy(false);
     const r = (data ?? {}) as { ok?: boolean; held?: boolean; error?: string };
-    if (error || !r.ok) return setMsg(r.error === "expired" ? R.expired : r.error === "locked" ? R.locked : R.errors["other"] ?? null);
+    if (error || !r.ok) {
+      // "plan" = the tutor's plan has ended, so the link can't be used right now.
+      return setMsg(r.error === "expired" || r.error === "plan" ? R.expired : r.error === "locked" ? R.locked : r.error === "rating" ? R.needRating : R.submitFailed);
+    }
     setDone(r.held ? "held" : "posted");
     void q.refetch();
   }

@@ -57,6 +57,7 @@ function EnquiriesPage() {
       return;
     }
     qc.setQueryData<Enquiry[]>(ENQ_KEY, (d) => d?.map((x) => (x.id === e.id ? { ...x, status } : x)));
+    void qc.invalidateQueries({ queryKey: ["my-growth"] }); // Home's "new enquiries" count
     if (status === "joined" && !e.student_id) setAdding({ ...e, status });
   }
 
@@ -68,6 +69,7 @@ function EnquiriesPage() {
       return;
     }
     qc.setQueryData<Enquiry[]>(ENQ_KEY, (d) => d?.filter((x) => x.id !== e.id));
+    void qc.invalidateQueries({ queryKey: ["my-growth"] });
   }
 
   async function linkStudent(e: Enquiry, studentId: string) {

@@ -12,6 +12,15 @@ describe("student list import", () => {
       ["Arjun", "Mr Rao", "9123456789", 2000, null],
     ]);
   });
+  it("reads plain CSV files with 3-digit fees (bare commas are columns, not thousands)", () => {
+    const r = [...parse("Riya,Mrs Sharma,9876543210,500,Maths"), ...parse("Name,Phone,Fee\nArjun,9123456789,800")];
+    expect(r.map((x) => [x.name, x.phone, x.fee, x.error])).toEqual([
+      ["Riya", "9876543210", 500, null],
+      ["Arjun", "9123456789", 800, null],
+    ]);
+    expect(parse('Kiran,9988776655,"2,500"')[0]!.fee).toBe(2500);
+    expect(parse("Kiran, 9988776655, 2,500")[0]!.fee).toBe(2500);
+  });
   it("reads comma lines without a header, in any order", () => {
     const r = parse("Riya Sharma, Mrs Sharma, 9876543210, 1500\n1200, 9123456789, Arjun Rao");
     expect(r.map((x) => [x.name, x.parent, x.phone, x.fee])).toEqual([
