@@ -73,7 +73,7 @@ function FindPage() {
         )}
 
         {res.isError && (
-          <div className="rounded-2xl border border-dashed border-primary/30 bg-ai-soft bg-asanoha p-6 text-center">
+          <div className="rounded-2xl border-2 border-dashed border-ink bg-yuzu-soft bg-grid p-6 font-semibold text-center">
             <p>{r.error}</p>
             <Button className="mt-3 h-11" onClick={() => res.refetch()}>
               {r.retry}
