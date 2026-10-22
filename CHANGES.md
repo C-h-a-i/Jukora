@@ -433,6 +433,24 @@ publishing. Until then, the app treats billing as off, but the database still us
 
 ---
 
+## Final pre-launch check
+
+- **Production build** run in Cloudflare's own runtime (how Lovable hosts it): every page answers correctly, the
+  sitemap, robots.txt, app manifest and service worker are served, and the browser sweep is clean in English,
+  Kannada and Hindi. Download size: about 100 KB compressed main code, plus 46 KB of text for all three languages.
+- **Friendly error page everywhere:** if a page fails to load (for example the database doesn't answer), visitors
+  now get "This page didn't load / Try again / Go to FeeBook home" in their language, instead of the router's bare
+  "Something went wrong". The screen lives in `src/components/RouteError.tsx` and is the router's default.
+- **Accessibility (axe-core scan, WCAG 2.1 AA):** fixed unnamed progress bars (profile, reminders), added main
+  areas to the sign-in and parent pay pages, and gave the pay page and review link proper headings. The scan now
+  shows zero issues on every public and signed-in page, in English and Kannada.
+- **With sample tutors:** results show "Teaches 4 students from Koramangala" and "Based in Koramangala". The area
+  landing page becomes indexable with structured data, and the tutor page's enquiry opens WhatsApp with the details.
+- **Live database lockdown:** an anonymous visitor can't read any private table, call any admin function, or
+  insert schools or change billing.
+
+---
+
 ## Level question and tutor strengths
 
 - **Parents** can answer "How is your child doing?" with **"I'd rather not say"**. No level is used, so tutors of

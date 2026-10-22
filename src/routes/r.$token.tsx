@@ -189,5 +189,5 @@ function ReviewPage() {
 }
 
 function Notice({ text }: { text: string }) {
-  return <p className="rounded-3xl border bg-card p-8 text-center text-muted-foreground">{text}</p>;
+  return <h1 className="rounded-3xl border bg-card p-8 text-center text-base font-normal text-muted-foreground">{text}</h1>;
 }

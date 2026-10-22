@@ -47,7 +47,7 @@ function RemindPage() {
           <>
             <div className="space-y-1">
               <p className="text-sm text-muted-foreground">{t.ofN(i + 1, list.length)}</p>
-              <Progress value={((i + 1) / list.length) * 100} />
+              <Progress value={((i + 1) / list.length) * 100} aria-label={t.ofN(i + 1, list.length)} />
             </div>
             <Card className="space-y-4 py-6 text-center">
               <div>

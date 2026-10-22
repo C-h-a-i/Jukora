@@ -283,7 +283,7 @@ function ProfilePage() {
                 aria-label={pf.publishLabel}
               />
             </div>
-            <Progress value={completeness} />
+            <Progress value={completeness} aria-label={t.gh.complete(completeness)} />
             {completeness < 80 && <p className="text-sm text-muted-foreground">{pf.completeTip}</p>}
             {!isLive && missing.length > 0 && (
               <p className="text-sm text-warning-foreground">

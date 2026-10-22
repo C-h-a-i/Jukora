@@ -49,7 +49,7 @@ function PayFeePage() {
   const info = q.data;
 
   return (
-    <div className="min-h-screen bg-background px-4 py-8" lang={lang}>
+    <main className="min-h-screen bg-background px-4 py-8" lang={lang}>
       <div className="mx-auto max-w-md space-y-4">
         {/* Language: starts in the tutor's message language, the parent can switch. */}
         <div role="group" aria-label="Language / ಭಾಷೆ / भाषा" className="flex justify-end">
@@ -73,7 +73,7 @@ function PayFeePage() {
         </div>
         {!UUID.test(tutorId) || (!q.isLoading && !info) ? (
           <div className="rounded-3xl border bg-card p-6 text-center">
-            <p className="font-display text-lg font-bold">{t.invalidTitle}</p>
+            <h1 className="font-display text-lg font-bold">{t.invalidTitle}</h1>
             <p className="mt-2 text-sm text-muted-foreground">{t.invalidBody}</p>
           </div>
         ) : q.isLoading ? (
@@ -82,8 +82,11 @@ function PayFeePage() {
           info && (
             <>
               <div className="space-y-4 rounded-3xl border bg-card p-6 text-center">
-                <p className="text-sm text-muted-foreground">{t.feeFor}</p>
-                <p className="font-display text-2xl font-bold">{info.name || t.yourTutor}</p>
+                {/* "Fee for / Asha Rao" is the page's heading. */}
+                <h1>
+                  <span className="block text-sm font-normal text-muted-foreground">{t.feeFor}</span>
+                  <span className="mt-4 block font-display text-2xl font-bold">{info.name || t.yourTutor}</span>
+                </h1>
                 {amount && <p className="font-display text-4xl font-extrabold text-primary">{rupees(amount)}</p>}
                 {note && <p className="text-sm text-muted-foreground">{note}</p>}
 
@@ -123,6 +126,6 @@ function PayFeePage() {
           {t.sentAfter} · {t.tagline}
         </p>
       </div>
-    </div>
+    </main>
   );
 }
