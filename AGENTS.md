@@ -23,3 +23,4 @@
 - Tutor public-page records reference public.profiles; anonymous readers use get_public_profile rather than direct table access to keep drafts private.
 - Pending migration contracts live in a separate typed client adapter that reuses the generated client; never edit generated schema types or treat contracts as proof a migration is installed.
 - "Areas" are stored in the `societies` table/list (kind "society" in code and URLs params). UI says "Area"; public SEO URLs use `/tutors/area/...`. `src/lib/areas.ts` is the source of `drizzle/seed/0031_areas.sql`.
+- Route files export only `Route`: screens live in `src/components/` (e.g. `AuthPage`). Extra exports from a route file break TanStack code splitting and caused a crash on the `/home` → `/auth` redirect.

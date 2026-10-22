@@ -433,6 +433,27 @@ publishing. Until then, the app treats billing as off, but the database still us
 
 ---
 
+## Visibility first: new For Tutors page and Home screen
+
+FeeBook now sells itself to tutors as a way to **get more students**. Fee tracking is still there, but as a
+supporting feature that also earns a tutor's verified badges.
+
+- **getfeebook.in/for-tutors** is rebuilt: "Get more students. Free." hero with a phone showing an example tutor
+  page (proof badges, a parent's WhatsApp enquiry arriving), 3 steps to the first enquiry, "proof, not claims"
+  (a typical listing next to a FeeBook page), fee tracking as "Run your tuition from the same app", an FAQ
+  (free, commission, phone number, students, centres, areas) and a closing call. Billing-aware: if the paid plan
+  is switched on, the headline, button and FAQ show the trial and price instead. English, Kannada and Hindi,
+  checked on phone and desktop. Headings get extra line spacing in Kannada and Hindi.
+- **Home after login** leads with the tutor's page: photo or initials, name, headline, live/draft, completeness
+  and what to add next, then a big "Share on WhatsApp" with copy link, view page, posters and edit. Without a page
+  it's one clear card, "Get found by parents near you". Views and enquiries follow; fees sit at the bottom as
+  "Fees and reminders", with the badge explanation.
+- **Google sign-in** (added in Lovable) now speaks Kannada and Hindi too. The sign-in screen moved to
+  `src/components/AuthPage.tsx`. Exporting it from the route file broke the router's code splitting, and a
+  signed-out visit to `/home` crashed before recovering. Lovable's sign-in tests still pass.
+
+---
+
 ## Areas instead of apartments / societies
 
 Parents now choose **School** or **Area**, not "Apartment / society". The app's societies list holds
@@ -516,7 +537,7 @@ break Lovable's sync.
 
 ## Testing
 
-- **App logic:** `npm test` (Vitest, 68 tests) covers fees, reminders, imports, paging, profile
+- **App logic:** `npm test` (Vitest, 71 tests) covers fees, reminders, imports, paging, profile
   rules, translations, subject names (including a check that the app and database lists match),
   the parent's answers in the URL, filter chips, shortlist limits, sitemap XML, "Best for",
   next profile steps and the review hold rule.

@@ -8,7 +8,7 @@ vi.mock("@/integrations/supabase/client", () => ({ supabase: { auth: { getUser: 
 vi.mock("sonner", () => ({ toast: { error: mocks.toast } }));
 vi.mock("@/lib/billing", () => ({ useBillingEnabled: () => false }));
 vi.mock("@/components/LanguageSwitcher", () => ({ LanguageSwitcher: () => null }));
-import { AuthPage } from "@/routes/auth";
+import { AuthPage } from "@/components/AuthPage";
 
 beforeEach(() => {
   vi.clearAllMocks();
