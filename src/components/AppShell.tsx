@@ -34,9 +34,9 @@ export function AppShell({ title, children, action }: { title: string; children:
 
   return (
     <div className="mx-auto min-h-screen max-w-xl pb-24">
-      <header className="sticky top-0 z-20 border-b bg-background/90 px-4 py-3 backdrop-blur">
+      <header className="sticky top-0 z-20 border-b-2 border-ink bg-background/95 px-4 py-3 backdrop-blur">
         <div className="flex items-center justify-between gap-2">
-          <h1 className="text-xl font-bold">{title}</h1>
+          <h1 className="text-2xl font-black">{title}</h1>
           {action}
         </div>
       </header>
@@ -50,14 +50,14 @@ export function AppShell({ title, children, action }: { title: string; children:
           children
         )}
       </main>
-      <nav className="fixed inset-x-0 bottom-0 z-30 border-t bg-card">
+      <nav className="fixed inset-x-0 bottom-0 z-30 border-t-2 border-ink bg-card">
         <div className="mx-auto grid max-w-xl grid-cols-5">
           {tabs.map((tab) => (
             <Link
               key={tab.to}
               to={tab.to}
               className="flex flex-col items-center gap-1 py-2.5 text-xs font-medium text-muted-foreground"
-              activeProps={{ className: "text-primary" }}
+              activeProps={{ className: "text-primary font-bold [&>svg]:box-content [&>svg]:rounded-full [&>svg]:bg-accent [&>svg]:px-3 [&>svg]:py-0.5 [&>svg]:text-ink" }}
             >
               <tab.icon className="size-5" />
               {t[tab.label]}
@@ -112,5 +112,5 @@ function PlanBanner() {
 }
 
 export function Card({ children, className = "" }: { children: ReactNode; className?: string }) {
-  return <div className={`rounded-2xl border-2 border-ink bg-card p-4 shadow-sticker ${className}`}>{children}</div>;
+  return <div className={`rounded-2xl border-2 border-ink bg-card p-4 shadow-[2px_2px_0_var(--ink)] ${className}`}>{children}</div>;
 }
