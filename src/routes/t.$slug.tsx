@@ -131,7 +131,7 @@ function TutorPage() {
   return (
     <Shell>
       {/* Hero */}
-      <section className="overflow-hidden rounded-3xl border bg-card shadow-soft" aria-labelledby="tutor-name">
+      <section className="overflow-hidden rounded-3xl border border-border/80 bg-card shadow-lift" aria-labelledby="tutor-name">
         <div className="h-20 bg-hero" />
         <div className="-mt-12 space-y-3 px-5 pb-5">
           <div className="size-24 overflow-hidden rounded-full border-4 border-card bg-secondary">
@@ -299,7 +299,7 @@ function TutorPage() {
         <ReviewsSection data={reviews} />
       </Block>
 
-      <div className="space-y-3 rounded-3xl border bg-card p-5">
+      <div className="space-y-3 rounded-3xl border border-asagi/20 bg-asagi-soft p-5">
         <p className="font-semibold">{pf.sharePage}</p>
         <div className="grid gap-2 min-[400px]:grid-cols-2">
           <Button
@@ -357,7 +357,7 @@ function NotFoundPage() {
 function Shell({ children }: { children: ReactNode }) {
   const { t } = useT();
   return (
-    <div className="min-h-screen bg-background">
+    <div className="min-h-screen bg-washi">
       <header className="mx-auto flex max-w-xl items-center justify-between gap-2 px-4 py-3">
         <Link to="/" className="inline-flex min-h-11 items-center">
           <Logo />
@@ -376,7 +376,7 @@ function Shell({ children }: { children: ReactNode }) {
 
 function Block({ icon, title, source, children }: { icon: ReactNode; title: string; source?: ReactNode; children: ReactNode }) {
   return (
-    <section className="space-y-3 rounded-3xl border bg-card p-5">
+    <section className="space-y-3 rounded-3xl border border-border/80 bg-card p-5 shadow-soft">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <h2 className="flex items-center gap-2 text-lg font-bold">
           {icon}

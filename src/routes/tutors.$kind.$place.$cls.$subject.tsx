@@ -96,7 +96,7 @@ function SeoPage() {
   const cls = gradeLabel(t, q.grade);
   const all = [...result.results, ...result.alternatives];
   return (
-    <div className="min-h-screen bg-background pb-28">
+    <div className="min-h-screen bg-washi pb-28">
       <header className="mx-auto flex max-w-3xl items-center justify-between gap-2 px-4 py-3">
         <Link to="/" className="inline-flex min-h-11 items-center">
           <Logo />
@@ -121,7 +121,7 @@ function SeoPage() {
             ))}
           </ol>
         ) : (
-          <p className="rounded-2xl border bg-card p-6 text-center">{r.seoEmpty}</p>
+          <p className="rounded-2xl border border-dashed border-primary/30 bg-ai-soft bg-asanoha p-6 text-center">{r.seoEmpty}</p>
         )}
         {result.alternatives.length > 0 && (
           <section className="space-y-3 pt-4">
