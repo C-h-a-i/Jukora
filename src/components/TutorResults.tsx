@@ -71,7 +71,7 @@ export function TutorResultCard({ c, q, rank }: { c: TutorCard; q: MatchQuery; r
   const saved = has(c.slug);
 
   return (
-    <article className="rounded-2xl border bg-card p-4 shadow-soft sm:p-5" aria-label={c.name}>
+    <article className="card-index rounded-2xl border border-border/80 bg-card p-4 pl-7 shadow-soft transition-shadow hover:shadow-lift sm:p-5 sm:pl-8" aria-label={c.name}>
       <div className="flex gap-4">
         <Avatar c={c} />
         <div className="min-w-0 flex-1">
