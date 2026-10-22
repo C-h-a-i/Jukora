@@ -267,6 +267,20 @@ function MatchFlow() {
                 </Choice>
               );
             })}
+            {/* Parents who'd rather not label their child: no level, so tutors of every level are shown. */}
+            <Choice
+              selected={false}
+              onClick={() => {
+                setLevel(undefined);
+                go(5);
+              }}
+              className="items-start justify-start border-dashed p-4 text-left"
+            >
+              <span>
+                <span className="block text-base font-bold">{f.levelSkip[0]}</span>
+                <span className="block text-sm font-normal text-muted-foreground">{f.levelSkip[1]}</span>
+              </span>
+            </Choice>
           </div>
         </Step>
       )}

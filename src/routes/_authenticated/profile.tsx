@@ -433,6 +433,9 @@ function ProfilePage() {
           {/* Strengths: the differentiator */}
           <Section title={pf.secStrengths}>
             <p className="text-sm text-muted-foreground">{pf.strengthsHelp(MAX_STRENGTHS)}</p>
+            <p className="text-sm font-semibold text-primary" aria-live="polite">
+              {pf.strengthsPicked(p.strengths.length, MAX_STRENGTHS)}
+            </p>
             <div className="grid gap-2">
               {STRENGTH_OPTIONS.map((k) => {
                 const on = p.strengths.includes(k);
@@ -445,10 +448,19 @@ function ProfilePage() {
                     disabled={full}
                     onClick={() => toggle("strengths", k, MAX_STRENGTHS)}
                     aria-pressed={on}
-                    className={`rounded-xl border-2 p-3 text-left transition ${on ? "border-primary bg-primary-soft" : "border-border bg-card"} ${full ? "opacity-50" : ""}`}
+                    className={`flex items-start gap-3 rounded-xl border-2 p-3 text-left transition ${on ? "border-primary bg-primary-soft" : "border-border bg-card"} ${full ? "opacity-50" : ""}`}
                   >
-                    <p className="font-semibold">{title}</p>
-                    <p className="text-sm text-muted-foreground">{desc}</p>
+                    {/* A tick box, so it's clear several can be chosen. */}
+                    <span
+                      className={`mt-0.5 grid size-5 shrink-0 place-items-center rounded-md border-2 ${on ? "border-primary bg-primary text-primary-foreground" : "border-muted-foreground/50"}`}
+                      aria-hidden
+                    >
+                      {on && <Check className="size-3.5" strokeWidth={3} />}
+                    </span>
+                    <span>
+                      <span className="block font-semibold">{title}</span>
+                      <span className="block text-sm text-muted-foreground">{desc}</span>
+                    </span>
                   </button>
                 );
               })}

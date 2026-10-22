@@ -433,6 +433,17 @@ publishing. Until then, the app treats billing as off, but the database still us
 
 ---
 
+## Level question and tutor strengths
+
+- **Parents** can answer "How is your child doing?" with **"I'd rather not say"**. No level is used, so tutors of
+  every level are shown (en/kn/hi).
+- **Tutors** pick **up to 4 strengths** (was 3; the database already allowed 4). Each option now has a tick box and
+  there's a "2 of 4 picked" counter, so it's clear several can be chosen, for example both "Turning struggling
+  students around" and "Olympiad & competitive exam prep" (renamed from "Competitive exams"). It stays capped so
+  "what you're best at" still means something in the ranking.
+
+---
+
 ## Third check (after the visibility revamp)
 
 - **Payment email headers:** a tutor's name went into the subject of the payment-proof email unchanged. A name

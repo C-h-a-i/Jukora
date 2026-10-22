@@ -29,7 +29,8 @@ export const SUBJECT_SUGGESTIONS = [
   "Accountancy",
   "Economics",
 ];
-export const MAX_STRENGTHS = 3;
+/** The database allows up to 4. More would let every tutor match every kind of student and blunt the ranking. */
+export const MAX_STRENGTHS = 4;
 
 export type ClassOpt = (typeof CLASS_OPTIONS)[number];
 export type BoardOpt = (typeof BOARD_OPTIONS)[number];
