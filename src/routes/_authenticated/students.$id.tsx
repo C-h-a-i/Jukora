@@ -2,7 +2,7 @@ import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useMemo, useState } from "react";
 import { ArrowLeft, MessageCircle, Pencil, Phone, Star, Trash2 } from "lucide-react";
 import { toast } from "sonner";
-import { supabase } from "@/integrations/supabase/client";
+import { supabase } from "@/lib/pending-database";
 import { AppShell, Card } from "@/components/AppShell";
 import { StudentForm } from "@/components/StudentForm";
 import { PaymentSheet, ReminderButton, StatusPill } from "@/components/fee-actions";

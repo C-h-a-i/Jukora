@@ -1,7 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
 import { MapPin, MessageCircle, Users } from "lucide-react";
-import { supabase } from "@/integrations/supabase/client";
+import { supabase } from "@/lib/pending-database";
 import { Card } from "@/components/AppShell";
 import { Button } from "@/components/ui/button";
 import { SITE_URL } from "@/lib/config";

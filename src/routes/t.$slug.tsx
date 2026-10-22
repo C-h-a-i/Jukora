@@ -17,7 +17,7 @@ import {
 } from "lucide-react";
 import { useEffect, useState, type ReactNode } from "react";
 import { toast } from "sonner";
-import { supabase } from "@/integrations/supabase/client";
+import { supabase } from "@/lib/pending-database";
 import { Button } from "@/components/ui/button";
 import { EnquiryForm } from "@/components/EnquiryForm";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";

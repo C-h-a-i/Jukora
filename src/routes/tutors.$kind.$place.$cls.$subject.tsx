@@ -8,7 +8,7 @@ import { DICT, useT } from "@/lib/i18n";
 import { LEVELS, type Level, type MatchQuery } from "@/lib/match";
 import { searchTutors } from "@/lib/search";
 import { subjectLabel } from "@/lib/subjects";
-import { supabase } from "@/integrations/supabase/client";
+import { supabase } from "@/lib/pending-database";
 
 // Search-engine landing pages: /tutors/school/<slug>/class-10/maths (optionally ?level=struggling).
 // Server-rendered. Placeholder places and pages with no tutors are served but marked noindex.

@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { supabase } from "@/integrations/supabase/client";
+import { supabase } from "@/lib/pending-database";
 import { sitemapXml, STATIC_PATHS } from "@/lib/sitemap";
 
 // getfeebook.in/sitemap.xml: static pages, published tutor pages and local SEO pages (from sitemap_entries()).

@@ -18,3 +18,4 @@
 - Older dues (`arrearsBefore`) count only from the month a student was added to FeeBook, so untracked history never shows up as dues.
 - `/p/$tutorId` is the public parent pay page; it reads only name + UPI ID via the `get_pay_info` security-definer function. Links carry just amount and note.
 - Tutor public-page records reference public.profiles; anonymous readers use get_public_profile rather than direct table access to keep drafts private.
+- Pending migration contracts live in a separate typed client adapter that reuses the generated client; never edit generated schema types or treat contracts as proof a migration is installed.

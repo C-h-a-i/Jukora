@@ -35,135 +35,6 @@ export type Database = {
         }
         Relationships: []
       }
-      reviews: {
-        Row: {
-          id: string
-          tutor_id: string
-          invite_id: string
-          rating: number
-          tags: string[]
-          body: string
-          status: string
-          hold_reason: string | null
-          report_count: number
-          tutor_reply: string | null
-          reply_at: string | null
-          created_at: string
-          updated_at: string
-        }
-        Insert: {
-          id?: string
-          tutor_id?: string
-          invite_id?: string
-          rating?: number
-          tags?: string[]
-          body?: string
-          status?: string
-          hold_reason?: string | null
-          report_count?: number
-          tutor_reply?: string | null
-          reply_at?: string | null
-          created_at?: string
-          updated_at?: string
-        }
-        Update: {
-          id?: string
-          tutor_id?: string
-          invite_id?: string
-          rating?: number
-          tags?: string[]
-          body?: string
-          status?: string
-          hold_reason?: string | null
-          report_count?: number
-          tutor_reply?: string | null
-          reply_at?: string | null
-          created_at?: string
-          updated_at?: string
-        }
-        Relationships: []
-      }
-      review_invites: {
-        Row: {
-          id: string
-          tutor_id: string
-          student_id: string | null
-          token_hash: string
-          created_at: string
-        }
-        Insert: {
-          id?: string
-          tutor_id?: string
-          student_id?: string | null
-          token_hash?: string
-          created_at?: string
-        }
-        Update: {
-          id?: string
-          tutor_id?: string
-          student_id?: string | null
-          token_hash?: string
-          created_at?: string
-        }
-        Relationships: []
-      }
-      enquiries: {
-        Row: {
-          id: string
-          tutor_id: string
-          created_at: string
-          parent_name: string
-          phone: string
-          grade: number | null
-          subject: string
-          place: string
-          level: string | null
-          mode: string | null
-          preferred_time: string
-          message: string
-          consent_at: string
-          status: string
-          status_at: string
-          student_id: string | null
-        }
-        Insert: {
-          id?: string
-          tutor_id?: string
-          created_at?: string
-          parent_name?: string
-          phone?: string
-          grade?: number | null
-          subject?: string
-          place?: string
-          level?: string | null
-          mode?: string | null
-          preferred_time?: string
-          message?: string
-          consent_at?: string
-          status?: string
-          status_at?: string
-          student_id?: string | null
-        }
-        Update: {
-          id?: string
-          tutor_id?: string
-          created_at?: string
-          parent_name?: string
-          phone?: string
-          grade?: number | null
-          subject?: string
-          place?: string
-          level?: string | null
-          mode?: string | null
-          preferred_time?: string
-          message?: string
-          consent_at?: string
-          status?: string
-          status_at?: string
-          student_id?: string | null
-        }
-        Relationships: []
-      }
       fee_changes: {
         Row: {
           created_at: string
@@ -595,7 +466,6 @@ export type Database = {
           languages: string[]
           modes: string[]
           photo_url: string | null
-          og_image_url: string | null
           published: boolean
           qualifications: string
           show_retention: boolean
@@ -629,7 +499,6 @@ export type Database = {
           languages?: string[]
           modes?: string[]
           photo_url?: string | null
-          og_image_url?: string | null
           published?: boolean
           qualifications?: string
           show_retention?: boolean
@@ -663,7 +532,6 @@ export type Database = {
           languages?: string[]
           modes?: string[]
           photo_url?: string | null
-          og_image_url?: string | null
           published?: boolean
           qualifications?: string
           show_retention?: boolean
@@ -721,106 +589,6 @@ export type Database = {
     Functions: {
       can_write: { Args: { _uid: string }; Returns: boolean }
       claim_payment_email: { Args: { _path: string }; Returns: string }
-      search_tutors: {
-        Args: {
-          _school?: string | null
-          _society?: string | null
-          _place?: string | null
-          _place_kind?: string | null
-          _grade?: number | null
-          _subject?: string | null
-          _level?: string | null
-          _budget_min?: number | null
-          _budget_max?: number | null
-          _mode?: string | null
-          _limit?: number
-          _offset?: number
-        }
-        Returns: Json
-      }
-      sitemap_entries: { Args: never; Returns: { path: string; lastmod: string }[] }
-      get_place: { Args: { _kind: string; _slug: string }; Returns: Json }
-      create_enquiry: {
-        Args: {
-          _slug: string
-          _name: string
-          _phone: string
-          _consent: boolean
-          _grade?: number | null
-          _subject?: string
-          _place?: string
-          _level?: string | null
-          _mode?: string | null
-          _preferred_time?: string
-          _message?: string
-        }
-        Returns: Json
-      }
-      record_profile_view: { Args: { _slug: string; _visitor: string }; Returns: undefined }
-      get_my_growth: { Args: never; Returns: Json }
-      create_review_invite: { Args: { _student_id: string }; Returns: Json }
-      get_review_invite: { Args: { _token: string }; Returns: Json }
-      submit_review: { Args: { _token: string; _rating: number; _tags: string[]; _body: string }; Returns: Json }
-      delete_my_review: { Args: { _token: string }; Returns: Json }
-      reply_to_review: { Args: { _review_id: string; _reply: string }; Returns: Json }
-      report_review: { Args: { _review_id: string; _reporter: string; _reason?: string }; Returns: Json }
-      moderate_review: { Args: { _review_id: string; _action: string }; Returns: Json }
-      get_public_reviews: { Args: { _slug: string }; Returns: Json }
-      review_queue: {
-        Args: never
-        Returns: {
-          id: string
-          tutor_name: string
-          tutor_slug: string | null
-          rating: number
-          tags: string[]
-          body: string
-          status: string
-          hold_reason: string | null
-          report_count: number
-          reasons: string[]
-          created_at: string
-        }[]
-      }
-      request_tutor: {
-        Args: {
-          _name: string
-          _phone: string
-          _consent: boolean
-          _school?: string | null
-          _society?: string | null
-          _place?: string | null
-          _grade?: number | null
-          _subject?: string | null
-          _level?: string | null
-          _budget_max?: number | null
-          _mode?: string | null
-          _note?: string
-        }
-        Returns: Json
-      }
-      get_matching_leads: {
-        Args: { _limit?: number }
-        Returns: {
-          id: string
-          created_at: string
-          parent_name: string
-          phone: string
-          place_name: string | null
-          area: string
-          grade: number | null
-          subject: string | null
-          level: string | null
-          budget_max: number | null
-          mode: string | null
-          note: string
-          local: boolean
-        }[]
-      }
-      demand_heatmap: {
-        Args: { _days?: number }
-        Returns: { place_name: string; area: string; subject: string; band: string; leads: number; open_leads: number; tutors: number }[]
-      }
       find_schools: {
         Args: { _limit?: number; _q: string }
         Returns: {
