@@ -32,10 +32,10 @@ export function subjectColor(subject: string | null | undefined): LineColor {
 
 /** Solid block classes (background + AA-passing text) for a line colour. */
 export const LINE_BLOCK: Record<LineColor, string> = {
-  yuzu: "bg-yuzu-block text-ink",
-  matcha: "bg-matcha-block text-ink",
-  asagi: "bg-asagi-block text-ink",
-  sakura: "bg-sakura-block text-ink",
+  yuzu: "bg-yuzu-block text-on-light",
+  matcha: "bg-matcha-block text-on-light",
+  asagi: "bg-asagi-block text-on-light",
+  sakura: "bg-sakura-block text-on-light",
   kuri: "bg-kuri-block text-paper",
   ai: "bg-ai-block text-paper",
   fuji: "bg-fuji-block text-paper",
