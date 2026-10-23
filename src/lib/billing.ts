@@ -7,10 +7,17 @@ import { supabase } from "@/lib/pending-database";
  * If the check fails we assume free: a hidden price is better than showing a paywall by mistake.
  * The database enforces the real rule either way.
  */
+// Remembered for a minute so server-rendered pages (home, For Tutors) don't wait on the database every visit.
+let cached: { value: boolean; at: number } | null = null;
+const CACHE_MS = 60_000;
+
 export async function fetchBillingEnabled(): Promise<boolean> {
+  if (cached && Date.now() - cached.at < CACHE_MS) return cached.value;
   const { data, error } = await supabase.rpc("billing_status");
-  if (error || !data) return false;
-  return data.enabled === true;
+  if (error || !data) return false; // not cached: try again next time
+  const value = data.enabled === true;
+  cached = { value, at: Date.now() };
+  return value;
 }
 
 /** `initial` comes from a route loader on server-rendered pages, so prices never flash in or out. */
