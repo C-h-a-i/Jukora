@@ -6,12 +6,12 @@ import { LegalFooter } from "@/components/LegalPage";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 import { PLAN_PRICE, SITE_URL } from "@/lib/config";
 import { DICT, useT, type Dict } from "@/lib/i18n";
-import { fetchBillingEnabled, useBillingEnabled } from "@/lib/billing";
+import { fetchBillingEnabledQuick, useBillingEnabled } from "@/lib/billing";
 
 // jukora.in/for-tutors: why a tutor should sign up. The pitch is visibility (a page parents trust,
 // found in search, enquiries on WhatsApp). Fee tracking is a supporting feature that also earns the proof.
 export const Route = createFileRoute("/for-tutors")({
-  loader: async () => ({ billing: await fetchBillingEnabled() }),
+  loader: async () => ({ billing: await fetchBillingEnabledQuick() }),
   head: () => {
     const F = DICT.en.ft;
     return {

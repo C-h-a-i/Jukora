@@ -18,7 +18,7 @@ export function LanguageSwitcher({ className = "" }: { className?: string }) {
               lang === l.code ? "bg-primary text-primary-foreground" : "text-foreground"
             }`}
           >
-            {l.code === "en" ? "EN" : l.native}
+            {l.code === "en" ? "EN" : <span style={{ fontFamily: "system-ui, sans-serif" }}>{l.native}</span>}
           </button>
         ))}
       </div>

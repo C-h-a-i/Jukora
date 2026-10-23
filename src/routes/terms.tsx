@@ -1,10 +1,10 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { LegalPage } from "@/components/LegalPage";
-import { fetchBillingEnabled, useBillingEnabled } from "@/lib/billing";
+import { fetchBillingEnabledQuick, useBillingEnabled } from "@/lib/billing";
 import { OPERATOR_NAME, PLAN_PRICE, SUPPORT_CONTACT, SUPPORT_EMAIL, SUPPORT_WA_LINK } from "@/lib/config";
 
 export const Route = createFileRoute("/terms")({
-  loader: async () => ({ billing: await fetchBillingEnabled() }),
+  loader: async () => ({ billing: await fetchBillingEnabledQuick() }),
   head: () => ({
     meta: [
       { title: "Terms of Service — Jukora" },

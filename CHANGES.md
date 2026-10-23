@@ -703,3 +703,10 @@ break Lovable's sync.
 - Checks: typecheck, 78 tests, production build, axe (wcag2a/aa/21aa + best-practice) on 5 public pages x 3 languages x phone/desktop and 6 signed-in screens x 2 languages: 0 issues, no sideways scroll, one h1 per page.
 - Fixes: language switcher tap targets raised to 44px and restyled with the ink outline; onboarding screen now has a main landmark.
 - Dark mode (added by Lovable): axe clean in all pages and languages. Toggle label is now translated (en/kn/hi), toggle is 44px, and the sign-in/sign-up switch link is 44px tall.
+
+## Speed
+- Measured the live site on a simulated slow 4G phone: the Google Fonts stylesheet was 171 KB (fetched twice), more than all the app code; first paint ~2.5 s.
+- Self-hosted fonts (Latin subsets + 塾/１２３ only), preloaded the two first-paint fonts. Kannada/Hindi fonts only load on Kannada/Hindi pages; ₹ uses the phone's font.
+- Kannada and Hindi text split into their own files, loaded only when picked (English text 46 KB → 13 KB compressed).
+- For Tutors and Terms pages no longer wait more than 300 ms on the billing check.
+- Result on the production build, same throttling: home page ~650 KB → ~340 KB, first paint ~2.5 s → ~1.0 s. Tests 80 passing; axe clean in en/kn/hi.

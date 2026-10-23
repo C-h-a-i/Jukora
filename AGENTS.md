@@ -25,3 +25,9 @@
 - "Areas" are stored in the `societies` table/list (kind "society" in code and URLs params). UI says "Area"; public SEO URLs use `/tutors/area/...`. `src/lib/areas.ts` is the source of `drizzle/seed/0031_areas.sql`.
 - Route files export only `Route`: screens live in `src/components/` (e.g. `AuthPage`). Extra exports from a route file break TanStack code splitting and caused a crash on the `/home` → `/auth` redirect.
 - Brand is **Jukora** (jukora.in). Logo and verified-proof seal live in `src/components/Brand.tsx` (`<Logo />`, `<Seal />`); the vermilion `seal` colour is only for the seal. Keep internal storage keys (`feebook-*`) as they are.
+
+## Speed rules
+- Fonts are self-hosted in `public/fonts` with `@font-face` in `src/fonts.css` (Latin subsets of the Zen fonts, plus tiny files for 塾 and １２３ only). Don't add Google Fonts links back: the Japanese stylesheet alone was 171 KB. If a new Japanese character is used, add its Fontsource chunk with a narrow `unicode-range`.
+- Noto Kannada/Devanagari are only in the font stack on Kannada/Hindi pages (`:root:lang(kn|hi)` in styles.css).
+- Kannada and Hindi text live in `src/lib/i18n-kn.ts` and `src/lib/i18n-hi.ts` and load on demand (`loadLang`). Read text through `useT()`/`getT()`; `DICT.kn`/`DICT.hi` are undefined until loaded. Server `head()` uses `DICT.en` only.
+- Server loaders must not wait long on the database for non-essential data: use `fetchBillingEnabledQuick()` (300 ms cap) in loaders.

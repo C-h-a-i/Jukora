@@ -1,14 +1,19 @@
 @import "tailwindcss" source(none);
 @source "../src";
 @import "tw-animate-css";
+@import "./fonts.css";
 
 @custom-variant dark (&:is(.dark *));
 
-@theme inline {
+@theme {
   /* Jukora: rounded Japanese gothic for headings and the wordmark, its square sibling for reading text.
-     Kannada and Hindi fall back to Noto. */
-  --font-sans: "Zen Kaku Gothic New", "Noto Sans Kannada", "Noto Sans Devanagari", ui-sans-serif, system-ui, sans-serif;
-  --font-display: "Zen Maru Gothic", "Noto Sans Kannada", "Noto Sans Devanagari", ui-sans-serif, system-ui, sans-serif;
+     Noto Kannada / Devanagari join the stack only on Kannada / Hindi pages (see :root:lang below), so English
+     visitors never download them; the odd ಕನ್ನಡ or हिन्दी word on an English page uses the phone's own font. */
+  --font-sans: "Zen Kaku Gothic New", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Zen Maru Gothic", ui-sans-serif, system-ui, sans-serif;
+}
+
+@theme inline {
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
@@ -362,6 +367,14 @@ html { transition: background-color 250ms var(--ease-out), color 250ms var(--eas
   h1, h2, h3 {
     font-family: var(--font-display);
     letter-spacing: -0.01em;
+  }
+  :root:lang(kn) {
+    --font-sans: "Zen Kaku Gothic New", "Noto Sans Kannada", ui-sans-serif, system-ui, sans-serif;
+    --font-display: "Zen Maru Gothic", "Noto Sans Kannada", ui-sans-serif, system-ui, sans-serif;
+  }
+  :root:lang(hi) {
+    --font-sans: "Zen Kaku Gothic New", "Noto Sans Devanagari", ui-sans-serif, system-ui, sans-serif;
+    --font-display: "Zen Maru Gothic", "Noto Sans Devanagari", ui-sans-serif, system-ui, sans-serif;
   }
   /* Kannada and Devanagari need more line height than Latin text. */
   :lang(kn), :lang(hi) {

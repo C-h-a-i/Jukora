@@ -1,5 +1,10 @@
 import { describe, expect, it } from "vitest";
-import { DICT } from "@/lib/i18n";
+import { DICT, loadLang } from "@/lib/i18n";
+import { beforeAll } from "vitest";
+
+beforeAll(async () => {
+  await Promise.all([loadLang("kn"), loadLang("hi")]);
+});
 import { filterChips, parseClassParam, withoutChip } from "@/lib/filters";
 import { searchArgs, type TutorCard } from "@/lib/search";
 import { SHORTLIST_MAX, toggleIn } from "@/lib/shortlist";
@@ -40,7 +45,7 @@ describe("results helpers", () => {
       text: "Teaches 4 students from DPS South", verified: true,
     });
     expect(reasonText(DICT.en, card("a", { match_reason: { type: "lives_in_society", name: "Sobha" } })).verified).toBe(false);
-    expect(reasonText(DICT.kn, card("a", { match_reason: { type: "level", strength: "basics" } })).text).toContain("ಮಟ್ಟ");
+    expect(reasonText(DICT.kn!, card("a", { match_reason: { type: "level", strength: "basics" } })).text).toContain("ಮಟ್ಟ");
   });
   it("pre-fills the WhatsApp enquiry", () => {
     expect(enquiryText(DICT.en, "en", card("a"), { subject: "maths", grade: 10 })).toBe(

@@ -1,6 +1,11 @@
 import { describe, expect, it } from "vitest";
 import { academicYear, cleanSlug, EMPTY_PROFILE, photoPathFromUrl, feeRange, missingForPublish, profileCompleteness, SLUG_RE, suggestSlug } from "@/lib/profile";
-import { DICT } from "@/lib/i18n";
+import { DICT, loadLang } from "@/lib/i18n";
+import { beforeAll } from "vitest";
+
+beforeAll(async () => {
+  await Promise.all([loadLang("kn"), loadLang("hi")]);
+});
 import { rupees } from "@/lib/format";
 
 describe("tutor profile", () => {
@@ -33,8 +38,8 @@ describe("tutor profile", () => {
     expect(DICT.en.pf.retention.avgStay(14)).toBe("Students stay 14 months on average");
     expect(DICT.en.pf.retention.reenrol(89, "2026–27")).toBe("89% came back for the 2026–27 academic year");
     for (const lang of ["kn", "hi"] as const) {
-      expect(DICT[lang].pf.retention.avgStay(14)).toContain("14");
-      expect(DICT[lang].pf.retention.reenrol(89, "2026–27")).toContain("89%");
+      expect(DICT[lang]!.pf.retention.avgStay(14)).toContain("14");
+      expect(DICT[lang]!.pf.retention.reenrol(89, "2026–27")).toContain("89%");
     }
   });
   it("formats fee ranges", () => {
@@ -44,7 +49,7 @@ describe("tutor profile", () => {
   });
   it("has every strength, class and mode labelled in all languages", () => {
     for (const lang of ["en", "kn", "hi"] as const) {
-      const pf = DICT[lang].pf;
+      const pf = DICT[lang]!.pf;
       for (const k of ["turnaround", "basics", "toppers", "boards_prep", "competitive", "attention", "homework", "young"]) expect(pf.strengthLabels[k]).toHaveLength(2);
       for (const k of ["kg", "1-5", "6-8", "9-10", "11-12", "college"]) expect(pf.classLabels[k]).toBeTruthy();
       for (const k of ["student_home", "tutor_home", "centre", "online"]) expect(pf.modeLabels[k]).toBeTruthy();
