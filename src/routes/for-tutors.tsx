@@ -66,12 +66,6 @@ function ForTutors() {
               </Button>
               <p className="text-sm font-medium text-on-light">{note}</p>
             </div>
-            <p className="flex items-center gap-2.5 border-t-2 border-ink/20 pt-5 text-sm font-medium text-on-light">
-              <span className="grid size-8 shrink-0 -rotate-6 place-items-center rounded-[0.5rem] bg-seal font-display text-base font-black text-seal-foreground" aria-hidden>
-                塾
-              </span>
-              {F.nameStory}
-            </p>
           </div>
           <PhoneMock F={F} />
         </section>

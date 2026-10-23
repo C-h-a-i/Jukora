@@ -179,7 +179,6 @@ const en = {
     ] as [string, string][],
     finalTitle: "Your next student is already searching.",
     finalSub: "Make your page today and share it tonight.",
-    nameStory: "Jukora comes from juku (塾), Japanese for a neighbourhood tuition class.",
   },
 
   // sign in / sign up
@@ -1042,7 +1041,6 @@ const kn: Dict = {
     ] as [string, string][],
     finalTitle: "ನಿಮ್ಮ ಮುಂದಿನ ವಿದ್ಯಾರ್ಥಿ ಈಗಾಗಲೇ ಹುಡುಕುತ್ತಿದ್ದಾರೆ.",
     finalSub: "ಇಂದೇ ಪೇಜ್ ಮಾಡಿ, ಇಂದು ರಾತ್ರಿಯೇ ಹಂಚಿ.",
-    nameStory: "Jukora ಹೆಸರು ಜಪಾನೀ ಪದ juku (塾) ನಿಂದ ಬಂದಿದೆ. ಇದರ ಅರ್ಥ ನೆರೆಹೊರೆಯ ಟ್ಯೂಷನ್ ತರಗತಿ.",
   },
 
   startTrialTitle: "ನಿಮ್ಮ ಉಚಿತ ಟ್ರಯಲ್ ಪ್ರಾರಂಭಿಸಿ",
@@ -1863,7 +1861,6 @@ const hi: Dict = {
     ] as [string, string][],
     finalTitle: "आपका अगला छात्र अभी से ढूंढ रहा है।",
     finalSub: "आज पेज बनाएं, आज रात ही शेयर करें।",
-    nameStory: "Jukora नाम जापानी शब्द juku (塾) से आया है, जिसका मतलब है मोहल्ले की ट्यूशन क्लास।",
   },
 
   startTrialTitle: "अपना मुफ्त ट्रायल शुरू करें",
