@@ -9,7 +9,17 @@ import { LegalFooter } from "@/components/LegalPage";
 import { PlacePicker, type PlaceKind, type PlacePick } from "@/components/PlacePicker";
 import { SITE_URL } from "@/lib/config";
 import { DICT, useT } from "@/lib/i18n";
-import { BUDGETS, LEVELS, MODES, parseMatchQuery, type Budget, type Level, type MatchQuery, type Mode } from "@/lib/match";
+import { AdVideo } from "@/components/AdVideo";
+import {
+  BUDGETS,
+  LEVELS,
+  MODES,
+  parseMatchQuery,
+  type Budget,
+  type Level,
+  type MatchQuery,
+  type Mode,
+} from "@/lib/match";
 import { COMMON_SUBJECTS, normalizeSubject, subjectLabel } from "@/lib/subjects";
 import { LINE_BLOCK, subjectColor } from "@/lib/subject-colors";
 
@@ -51,7 +61,10 @@ function Home() {
         <div className="mx-auto max-w-3xl px-3 sm:px-4">
           <section className="relative overflow-hidden rounded-[1.75rem] border-2 border-ink bg-primary px-4 pb-8 pt-6 text-primary-foreground shadow-sticker-lg sm:px-8 sm:pt-10">
             {/* Cover binding stripes and a giant decorative kanji. */}
-            <div className="pointer-events-none absolute inset-y-0 left-0 w-3 bg-accent" aria-hidden />
+            <div
+              className="pointer-events-none absolute inset-y-0 left-0 w-3 bg-accent"
+              aria-hidden
+            />
             <div className="pointer-events-none absolute inset-y-0 left-3 w-1 bg-ink" aria-hidden />
             <span
               className="pointer-events-none absolute -right-6 -top-8 select-none font-display text-[11rem] font-black leading-none text-primary-foreground/10 sm:text-[15rem]"
@@ -60,11 +73,16 @@ function Home() {
               塾
             </span>
             <div className="relative ml-3 rounded-2xl border-2 border-ink bg-card p-4 text-center text-foreground shadow-sticker sm:p-6">
-              <div className="pointer-events-none absolute inset-0 rounded-2xl bg-ruled opacity-60" aria-hidden />
+              <div
+                className="pointer-events-none absolute inset-0 rounded-2xl bg-ruled opacity-60"
+                aria-hidden
+              />
               <h1 className="relative text-balance text-[2.1rem] font-black leading-[1.08] sm:text-5xl [&:lang(hi)]:leading-[1.3] [&:lang(kn)]:leading-[1.4]">
                 {f.heroTitle}
               </h1>
-              <p className="relative mx-auto mt-3 max-w-xl text-pretty text-base text-muted-foreground sm:text-lg">{f.heroSub}</p>
+              <p className="relative mx-auto mt-3 max-w-xl text-pretty text-base text-muted-foreground sm:text-lg">
+                {f.heroSub}
+              </p>
               <span
                 className="absolute -bottom-5 -right-3 grid size-14 place-items-center rounded-[0.7rem] border-2 border-ink bg-seal font-display text-[1.7rem] font-black text-seal-foreground animate-stamp"
                 aria-hidden
@@ -78,53 +96,63 @@ function Home() {
           </section>
         </div>
         <div className="mx-auto max-w-3xl px-4">
-        <section className="mt-16">
-          <h2 className="text-3xl font-black">{f.howTitle}</h2>
-          <ol className="mt-6 grid gap-4 sm:grid-cols-3">
-            {f.howSteps.map(([title, desc], i) => (
-              <li
-                key={i}
-                className={`flex gap-4 rounded-2xl border-2 border-ink p-4 shadow-sticker sm:block ${["bg-yuzu-soft", "bg-matcha-soft", "bg-sakura-soft"][i] ?? "bg-card"}`}
-              >
-                <span className="numeral-outline text-6xl" aria-hidden>
-                  {["１", "２", "３"][i] ?? i + 1}
-                </span>
-                <div className="sm:mt-3">
-                  <h3 className="font-bold">{title}</h3>
-                  <p className="text-sm text-muted-foreground">{desc}</p>
-                </div>
-              </li>
-            ))}
-          </ol>
-        </section>
+          <section className="mt-14" aria-labelledby="ad-video-title">
+            <h2 id="ad-video-title" className="mb-5 text-3xl font-black">
+              {t.videoParentsTitle}
+            </h2>
+            <AdVideo name="parents" />
+          </section>
+          <section className="mt-16">
+            <h2 className="text-3xl font-black">{f.howTitle}</h2>
+            <ol className="mt-6 grid gap-4 sm:grid-cols-3">
+              {f.howSteps.map(([title, desc], i) => (
+                <li
+                  key={i}
+                  className={`flex gap-4 rounded-2xl border-2 border-ink p-4 shadow-sticker sm:block ${["bg-yuzu-soft", "bg-matcha-soft", "bg-sakura-soft"][i] ?? "bg-card"}`}
+                >
+                  <span className="numeral-outline text-6xl" aria-hidden>
+                    {["１", "２", "３"][i] ?? i + 1}
+                  </span>
+                  <div className="sm:mt-3">
+                    <h3 className="font-bold">{title}</h3>
+                    <p className="text-sm text-muted-foreground">{desc}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </section>
 
-        {/* Trust points as stickers stuck slightly askew. */}
-        <ul className="mt-12 grid gap-5 sm:grid-cols-3">
-          {f.trust.map(([title, desc], i) => {
-            const Icon = [ShieldCheck, Heart, Languages][i] ?? ShieldCheck;
-            return (
-              <li
-                key={i}
-                className={`relative washi-tape flex gap-3 rounded-2xl border-2 border-ink bg-card p-4 pt-5 shadow-sticker ${["-rotate-1", "rotate-1", "-rotate-[0.5deg]"][i] ?? ""} motion-reduce:rotate-0`}
-              >
-                {i === 0 ? <Seal className="mt-0.5" /> : <Icon className="mt-0.5 size-5 shrink-0 text-primary" aria-hidden />}
-                <div>
-                  <p className="font-bold">{title}</p>
-                  <p className="text-sm text-muted-foreground">{desc}</p>
-                </div>
-              </li>
-            );
-          })}
-        </ul>
+          {/* Trust points as stickers stuck slightly askew. */}
+          <ul className="mt-12 grid gap-5 sm:grid-cols-3">
+            {f.trust.map(([title, desc], i) => {
+              const Icon = [ShieldCheck, Heart, Languages][i] ?? ShieldCheck;
+              return (
+                <li
+                  key={i}
+                  className={`relative washi-tape flex gap-3 rounded-2xl border-2 border-ink bg-card p-4 pt-5 shadow-sticker ${["-rotate-1", "rotate-1", "-rotate-[0.5deg]"][i] ?? ""} motion-reduce:rotate-0`}
+                >
+                  {i === 0 ? (
+                    <Seal className="mt-0.5" />
+                  ) : (
+                    <Icon className="mt-0.5 size-5 shrink-0 text-primary" aria-hidden />
+                  )}
+                  <div>
+                    <p className="font-bold">{title}</p>
+                    <p className="text-sm text-muted-foreground">{desc}</p>
+                  </div>
+                </li>
+              );
+            })}
+          </ul>
 
-        <div className="mt-14 flex flex-col items-start gap-4 rounded-3xl border-2 border-ink shadow-sticker-lg bg-primary bg-seigaiha px-6 py-7 text-primary-foreground sm:flex-row sm:items-center sm:justify-between">
-          <p className="text-lg">{f.tutorCta}</p>
-          <Button asChild variant="accent" className="h-11 px-5 font-bold">
-            <Link to="/for-tutors">
-              {f.tutorCtaLink} <ArrowRight className="size-5" />
-            </Link>
-          </Button>
-        </div>
+          <div className="mt-14 flex flex-col items-start gap-4 rounded-3xl border-2 border-ink shadow-sticker-lg bg-primary bg-seigaiha px-6 py-7 text-primary-foreground sm:flex-row sm:items-center sm:justify-between">
+            <p className="text-lg">{f.tutorCta}</p>
+            <Button asChild variant="accent" className="h-11 px-5 font-bold">
+              <Link to="/for-tutors">
+                {f.tutorCtaLink} <ArrowRight className="size-5" />
+              </Link>
+            </Button>
+          </div>
         </div>
       </main>
       <LegalFooter />
@@ -138,7 +166,9 @@ function MatchFlow() {
   const navigate = useNavigate();
   const initial = Route.useSearch();
   const [step, setStep] = useState(initial.step ?? 1);
-  const [kind, setKind] = useState<PlaceKind>(initial.placeKind ?? (initial.society ? "society" : "school"));
+  const [kind, setKind] = useState<PlaceKind>(
+    initial.placeKind ?? (initial.society ? "society" : "school"),
+  );
   const [place, setPlace] = useState<PlacePick | null>(
     initial.school
       ? { kind: "school", id: "url", name: initial.school, slug: initial.school }
@@ -173,10 +203,17 @@ function MatchFlow() {
   const grades = [0, ...Array.from({ length: 12 }, (_, i) => i + 1), 13];
 
   return (
-    <section aria-label={f.heroTitle} className="relative washi-tape rounded-3xl border-2 border-ink bg-card p-5 shadow-sticker-lg sm:p-7">
+    <section
+      aria-label={f.heroTitle}
+      className="relative washi-tape rounded-3xl border-2 border-ink bg-card p-5 shadow-sticker-lg sm:p-7"
+    >
       <div className="mb-5 flex items-center justify-between gap-3">
         {step > 1 ? (
-          <button type="button" onClick={() => go(step - 1)} className="inline-flex min-h-11 items-center gap-1 text-sm font-semibold text-primary">
+          <button
+            type="button"
+            onClick={() => go(step - 1)}
+            className="inline-flex min-h-11 items-center gap-1 text-sm font-semibold text-primary"
+          >
             <ArrowLeft className="size-4" /> {f.back}
           </button>
         ) : (
@@ -186,7 +223,10 @@ function MatchFlow() {
           <span className="text-sm text-muted-foreground">{f.step(step, STEPS)}</span>
           <div className="flex gap-1">
             {Array.from({ length: STEPS }, (_, i) => (
-              <span key={i} className={`h-1.5 w-5 rounded-full ${i < step ? "bg-primary" : "bg-secondary"}`} />
+              <span
+                key={i}
+                className={`h-1.5 w-5 rounded-full ${i < step ? "bg-primary" : "bg-secondary"}`}
+              />
             ))}
           </div>
         </div>
@@ -222,7 +262,11 @@ function MatchFlow() {
             }}
             placeholder={kind === "school" ? f.searchSchool : f.searchSociety}
           />
-          <button type="button" onClick={() => go(2)} className="mt-3 min-h-11 text-sm font-semibold text-muted-foreground underline">
+          <button
+            type="button"
+            onClick={() => go(2)}
+            className="mt-3 min-h-11 text-sm font-semibold text-muted-foreground underline"
+          >
             {f.skipPlace}
           </button>
         </Step>
@@ -260,7 +304,10 @@ function MatchFlow() {
                 }}
               >
                 <span className="flex items-center gap-2">
-                  <span className={`size-3 shrink-0 rounded-full border-2 border-ink ${LINE_BLOCK[subjectColor(s)]}`} aria-hidden />
+                  <span
+                    className={`size-3 shrink-0 rounded-full border-2 border-ink ${LINE_BLOCK[subjectColor(s)]}`}
+                    aria-hidden
+                  />
                   {subjectLabel(s, lang)}
                 </span>
               </Choice>
@@ -277,7 +324,14 @@ function MatchFlow() {
               }
             }}
           >
-            <Input value={otherSubject} onChange={(e) => setOtherSubject(e.target.value)} placeholder={f.otherSubject} className="h-12" maxLength={40} aria-label={f.otherSubject} />
+            <Input
+              value={otherSubject}
+              onChange={(e) => setOtherSubject(e.target.value)}
+              placeholder={f.otherSubject}
+              className="h-12"
+              maxLength={40}
+              aria-label={f.otherSubject}
+            />
             <Button type="submit" variant="outline" className="h-12" aria-label={f.next}>
               <ArrowRight />
             </Button>
@@ -318,7 +372,9 @@ function MatchFlow() {
             >
               <span>
                 <span className="block text-base font-bold">{f.levelSkip[0]}</span>
-                <span className="block text-sm font-normal text-muted-foreground">{f.levelSkip[1]}</span>
+                <span className="block text-sm font-normal text-muted-foreground">
+                  {f.levelSkip[1]}
+                </span>
               </span>
             </Choice>
           </div>
@@ -330,7 +386,11 @@ function MatchFlow() {
           <p className="mb-2 font-semibold">{f.budget}</p>
           <div className="flex flex-wrap gap-2">
             {(["any", ...BUDGETS] as const).map((b) => (
-              <Chip key={b} selected={(budget ?? "any") === b} onClick={() => setBudget(b === "any" ? undefined : b)}>
+              <Chip
+                key={b}
+                selected={(budget ?? "any") === b}
+                onClick={() => setBudget(b === "any" ? undefined : b)}
+              >
                 {f.budgets[b]}
               </Chip>
             ))}
@@ -338,7 +398,11 @@ function MatchFlow() {
           <p className="mb-2 mt-5 font-semibold">{f.mode}</p>
           <div className="flex flex-wrap gap-2">
             {(["any", ...MODES] as const).map((m) => (
-              <Chip key={m} selected={(mode ?? "any") === m} onClick={() => setMode(m === "any" ? undefined : m)}>
+              <Chip
+                key={m}
+                selected={(mode ?? "any") === m}
+                onClick={() => setMode(m === "any" ? undefined : m)}
+              >
                 {f.modes[m]}
               </Chip>
             ))}
@@ -387,7 +451,15 @@ function Choice({
   );
 }
 
-function Chip({ selected, onClick, children }: { selected: boolean; onClick: () => void; children: ReactNode }) {
+function Chip({
+  selected,
+  onClick,
+  children,
+}: {
+  selected: boolean;
+  onClick: () => void;
+  children: ReactNode;
+}) {
   return (
     <button
       type="button"

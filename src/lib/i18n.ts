@@ -110,6 +110,15 @@ const en = {
 
   // landing
   signIn: "Sign in",
+  videoParentsTitle: "See Jukora in 30 seconds",
+  videoTutorsTitle: "How Jukora gets you more students",
+  videoParentsAlt: "Short video: why a local tutor beats a crowded batch, and how Jukora shows which tutors families from your child's school trust.",
+  videoTutorsAlt: "Short video: how Jukora brings tutors more students, and handles fee reminders, UPI links and receipts.",
+  videoPlay: "Play video",
+  videoPause: "Pause video",
+  videoSoundOn: "Turn sound on",
+  videoSoundOff: "Turn sound off",
+  videoInEnglish: "Video in English",
   themeDark: "Switch to dark mode",
   themeLight: "Switch to light mode",
   heroTitle: "Stop chasing fees. Get paid on time.",

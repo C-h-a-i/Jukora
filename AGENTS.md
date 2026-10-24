@@ -31,3 +31,4 @@
 - Noto Kannada/Devanagari are only in the font stack on Kannada/Hindi pages (`:root:lang(kn|hi)` in styles.css).
 - Kannada and Hindi text live in `src/lib/i18n-kn.ts` and `src/lib/i18n-hi.ts` and load on demand (`loadLang`). Read text through `useT()`/`getT()`; `DICT.kn`/`DICT.hi` are undefined until loaded. Server `head()` uses `DICT.en` only.
 - Server loaders must not wait long on the database for non-essential data: use `fetchBillingEnabledQuick()` (300 ms cap) in loaders.
+- The homepage and For Tutors ads (`src/components/AdVideo.tsx`) use `public/ads/jukora-{parents,tutors}-{169,45}.mp4` (+ `.jpg` posters, `.vtt` captions). Only the size for the current screen is fetched, and only when the video is near the screen; keep it that way (no `preload="auto"`, no autoplay outside the viewport).

@@ -710,3 +710,8 @@ break Lovable's sync.
 - Kannada and Hindi text split into their own files, loaded only when picked (English text 46 KB → 13 KB compressed).
 - For Tutors and Terms pages no longer wait more than 300 ms on the billing check.
 - Result on the production build, same throttling: home page ~650 KB → ~340 KB, first paint ~2.5 s → ~1.0 s. Tests 80 passing; axe clean in en/kn/hi.
+
+## Ads with sound, on the site
+- New 27 s parent ad and 37 s tutor ad with an AI voiceover, original synthesised music and sound effects. Made in 9:16 (reels), 16:9 and 4:5.
+- Parent homepage ("See Jukora in 30 seconds") and For Tutors ("How Jukora gets you more students") show the ad: 16:9 on wide screens, 4:5 on phones (720p web encodes, ~0.85–1.35 MB), loaded only when near the screen, autoplays muted in view (not with reduced motion), play/pause and sound buttons, English captions track, "Video in English" note on Kannada/Hindi pages.
+- Labels in en/kn/hi. Checks: 80 tests, build, axe clean in all three languages, no sideways scroll, autoplay and sound toggle verified in a browser.
