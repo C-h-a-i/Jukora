@@ -256,6 +256,7 @@ const en = {
     finalTitle: "Find a tutor in a minute",
     finalSub: "Five quick questions. No sign-up, and free for parents.",
     finalCta: "Start now",
+    startQuestions: "Start the 5 questions",
     navTutors: "For tutors",
     kgShort: "KG",
     noSubject: "Please type the subject in English letters, e.g. Physics.",
@@ -263,6 +264,10 @@ const en = {
   // For Tutors feature showcase
   st: {
     contentsTitle: "Everything in one free app",
+    reassure: ["No commission", "You choose the number parents see", "Students' names never shown"],
+    also: "Also in this part",
+    notePaid: "Add your first student in 2 minutes.",
+    noteRun: "Free, with every feature.",
     contentsSub: "Get students, get paid, and keep it all on your phone. Tap any line to see it.",
     get: { title: "Get students", sub: "A page parents trust, and easy ways to put it in front of them." },
     paid: { title: "Get paid on time", sub: "Polite reminders, one-tap UPI and receipts. The money goes straight to you." },
@@ -647,7 +652,7 @@ const en = {
   find: {
     heroTitle: "Find the perfect tutor for your child",
     heroSub:
-      "Tutors already trusted by families from your child's school and area. A few quick questions, no sign-up.",
+      "Tell us about your child. We'll show tutors who fit, or ask tutors to reach you. No sign-up.",
     step: (i: number, n: number) => `Step ${i} of ${n}`,
     back: "Back",
     next: "Next",

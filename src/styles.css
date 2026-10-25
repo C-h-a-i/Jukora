@@ -201,7 +201,7 @@
   --accent-foreground: oklch(0.2 0.03 270);
   --seal: oklch(0.62 0.2 33);
   --yuzu-block: oklch(0.82 0.14 85);
-  --yuzu-hero: oklch(0.7 0.12 80);
+  --yuzu-hero: oklch(0.72 0.15 85);
   --matcha-block: oklch(0.7 0.13 150);
   --asagi-block: oklch(0.72 0.1 225);
   --sakura-block: oklch(0.78 0.11 0);
@@ -334,7 +334,9 @@ html { transition: background-color 250ms var(--ease-out), color 250ms var(--eas
   background-repeat: no-repeat;
   background-size: 0% 100%;
   transition: background-size 320ms var(--ease-out);
-  .group:hover &, .group:focus-visible & { background-size: 100% 100%; }
+  /* Hover only where there is a real pointer, so a tap on a phone doesn't leave the line marked. */
+  @media (hover: hover) { .group:hover & { background-size: 100% 100%; } }
+  .group:focus-visible & { background-size: 100% 100%; }
 }
 .dark .highlighter {
   --hl: color-mix(in oklch, var(--accent) 35%, transparent);

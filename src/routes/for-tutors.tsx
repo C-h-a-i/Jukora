@@ -3,6 +3,7 @@ import { Logo, Seal } from "@/components/Brand";
 import {
   BadgeCheck,
   BellRing,
+  Check,
   CalendarCheck,
   ClipboardPaste,
   Inbox,
@@ -24,7 +25,7 @@ import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 import { PLAN_PRICE, SITE_URL } from "@/lib/config";
 import { DICT, useT, type Dict } from "@/lib/i18n";
 import { AdVideo } from "@/components/AdVideo";
-import { Chapter, Contents } from "@/components/Showcase";
+import { AlsoList, Chapter, Contents } from "@/components/Showcase";
 import {
   BatchesScene,
   FeesScene,
@@ -80,7 +81,7 @@ function ForTutors() {
         >
           <Logo />
         </Link>
-        <div className="flex items-center gap-0.5 sm:gap-1">
+        <div className="flex items-center gap-1">
           <LanguageSwitcher />
           <Button asChild variant="ghost" size="sm" className="h-11 px-1.5 sm:px-3">
             <Link to="/auth">{t.signIn}</Link>
@@ -104,6 +105,15 @@ function ForTutors() {
               </Button>
               <p className="text-sm font-medium text-on-light">{note}</p>
             </div>
+            {/* The worries tutors have before signing up, answered next to the button, not in the FAQ. */}
+            <ul className="flex flex-wrap gap-x-5 gap-y-2 text-sm font-bold text-on-light">
+              {S.reassure.map((r) => (
+                <li key={r} className="flex items-center gap-1.5">
+                  <Check className="size-4 shrink-0" strokeWidth={3} aria-hidden />
+                  {r}
+                </li>
+              ))}
+            </ul>
           </div>
           <PhoneMock F={F} />
         </section>
@@ -207,46 +217,82 @@ function ForTutors() {
           />
           <Chapter id="inbox" level={3} {...S.inbox} scene={<InboxScene />} flip />
           {/* The lighter features of each part sit side by side; on phones they show as text only. */}
-          <div className="grid gap-12 md:grid-cols-2 md:gap-10">
-            <Chapter id="posters" level={3} compact {...S.posters} scene={<PosterScene />} />
-            <Chapter id="leads" level={3} compact {...S.leads} scene={<LeadsScene />} />
-          </div>
+          <AlsoList label={S.also} className="md:grid-cols-2">
+            <Chapter
+              id="posters"
+              level={3}
+              compact
+              icon={QrCode}
+              {...S.posters}
+              scene={<PosterScene />}
+            />
+            <Chapter
+              id="leads"
+              level={3}
+              compact
+              icon={Megaphone}
+              {...S.leads}
+              scene={<LeadsScene />}
+            />
+          </AlsoList>
         </Part>
         <Part
           title={S.paid.title}
           sub={S.paid.sub}
           tint="bg-asagi-soft bg-grid"
           dye="bg-asagi-block"
-          cta={<PartCta cta={cta} note={note} />}
+          cta={<PartCta cta={cta} note={S.notePaid} />}
         >
           <Chapter id="fees" level={3} {...S.fees} scene={<FeesScene />} />
           <Chapter id="remind" level={3} {...S.remind} scene={<RemindScene />} flip spread />
-          <div className="grid gap-12 md:grid-cols-2 md:gap-10">
-            <Chapter id="upi" level={3} compact {...S.upi} scene={<UpiScene />} />
-            <Chapter id="receipt" level={3} compact {...S.receipt} scene={<ReceiptScene />} />
-          </div>
+          <AlsoList label={S.also} className="md:grid-cols-2">
+            <Chapter id="upi" level={3} compact icon={Smartphone} {...S.upi} scene={<UpiScene />} />
+            <Chapter
+              id="receipt"
+              level={3}
+              compact
+              icon={Receipt}
+              {...S.receipt}
+              scene={<ReceiptScene />}
+            />
+          </AlsoList>
         </Part>
         <Part
           title={S.run.title}
           sub={S.run.sub}
           tint="bg-washi"
           dye="bg-matcha-block"
-          cta={<PartCta cta={cta} note={note} />}
+          cta={<PartCta cta={cta} note={billing ? note : S.noteRun} />}
         >
           <Chapter id="students" level={3} {...S.students} scene={<StudentsScene />} />
           <Chapter id="reviews" level={3} {...S.reviews} scene={<ReviewsScene />} flip />
-          <div className="grid gap-12 md:grid-cols-2 md:gap-10 lg:grid-cols-3">
+          <AlsoList label={S.also} className="md:grid-cols-2 lg:grid-cols-3">
             <Chapter
               id="batches"
               level={3}
               compact
+              icon={Users}
               title={S.batches.title}
               sub={t.forCentresDesc}
               scene={<BatchesScene />}
             />
-            <Chapter id="summary" level={3} compact {...S.summary} scene={<SummaryScene />} />
-            <Chapter id="phone" level={3} compact {...S.phone} scene={<PhoneScene />} />
-          </div>
+            <Chapter
+              id="summary"
+              level={3}
+              compact
+              icon={CalendarCheck}
+              {...S.summary}
+              scene={<SummaryScene />}
+            />
+            <Chapter
+              id="phone"
+              level={3}
+              compact
+              icon={Languages}
+              {...S.phone}
+              scene={<PhoneScene />}
+            />
+          </AlsoList>
         </Part>
 
         {/* FAQ */}
@@ -327,7 +373,7 @@ function Part({
             className={`mb-5 block h-4 w-20 rounded-full border-2 border-ink ${dye}`}
             aria-hidden
           />
-          <h2 className="text-balance text-5xl font-black leading-[1.05] sm:text-6xl [&:lang(hi)]:leading-tight [&:lang(kn)]:leading-tight">
+          <h2 className="text-balance text-4xl font-black leading-[1.05] sm:text-6xl [&:lang(hi)]:leading-tight [&:lang(kn)]:leading-tight">
             {title}
           </h2>
           <p className="mt-4 text-pretty text-lg text-muted-foreground">{sub}</p>
@@ -355,7 +401,7 @@ function PartCta({ cta, note }: { cta: string; note: string }) {
 function PhoneMock({ F }: { F: Dict["ft"] }) {
   const m = F.mock;
   return (
-    <figure className="relative mx-auto w-full max-w-[21rem] md:mr-0">
+    <figure className="relative mx-auto mb-20 w-full max-w-[21rem] md:mr-0">
       {/* Asha Rao and her numbers are made up; the sticker says so where the eye lands. */}
       <span className="absolute -top-3 right-6 z-10 rotate-2 rounded-full border-2 border-ink bg-card px-2.5 py-0.5 text-xs font-bold text-foreground shadow-sticker">
         {F.example}
@@ -407,7 +453,7 @@ function PhoneMock({ F }: { F: Dict["ft"] }) {
       </div>
       {/* The one moment of motion: the enquiry arrives (shown straight away with reduced motion). */}
       <div
-        className="absolute -bottom-8 -left-3 max-w-[16rem] rounded-2xl rounded-bl-sm border-2 border-ink bg-card p-3 text-sm text-foreground shadow-sticker animate-in fade-in slide-in-from-bottom-3 fill-mode-both delay-700 duration-500 motion-reduce:animate-none sm:-left-10"
+        className="absolute -bottom-24 -left-3 max-w-[16rem] rounded-2xl rounded-bl-sm border-2 border-ink bg-card p-3 text-sm text-foreground shadow-sticker animate-in fade-in slide-in-from-bottom-3 fill-mode-both delay-700 duration-500 motion-reduce:animate-none sm:-left-10"
         role="note"
       >
         <p className="mb-1 flex items-center gap-1.5 text-xs font-semibold text-success">

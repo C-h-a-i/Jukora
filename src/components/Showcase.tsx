@@ -90,6 +90,7 @@ export function Chapter({
   stack: stackProp = false,
   compact = false,
   spread = false,
+  icon: Icon,
 }: {
   id: string;
   title: string;
@@ -104,12 +105,14 @@ export function Chapter({
   compact?: boolean;
   /** Once per page: the chapter laid out on a full ruled page, to break the zigzag. */
   spread?: boolean;
+  /** Shown beside a compact chapter's title when it is a row in a phone list (see AlsoList). */
+  icon?: LucideIcon;
 }) {
   const H = level === 2 ? "h2" : "h3";
   const stack = stackProp || compact;
   // Part titles are h2 at 3-3.75rem, so chapter titles under them step down.
   const size = compact
-    ? "text-2xl"
+    ? "text-lg md:text-2xl"
     : stack
       ? "text-3xl"
       : level === 3
@@ -119,36 +122,47 @@ export function Chapter({
     <section
       id={id}
       aria-labelledby={`${id}-title`}
-      className={`relative grid scroll-mt-6 gap-8 ${stack ? "content-start" : "items-center md:grid-cols-2 md:gap-14"} ${
+      className={`relative grid scroll-mt-6 ${compact ? "gap-8 py-4 md:py-0" : "gap-8"} ${stack ? "content-start" : "items-center md:grid-cols-2 md:gap-14"} ${
         spread ? "-mx-4 border-y-2 border-ink bg-card px-4 py-12 sm:-mx-6 sm:px-6 md:py-16" : ""
       }`}
     >
       {spread && (
         <div className="pointer-events-none absolute inset-0 bg-ruled opacity-60" aria-hidden />
       )}
-      <div className={`relative ${flip && !stack ? "md:order-2" : ""}`}>
-        <H
-          id={`${id}-title`}
-          className={`text-balance font-black leading-tight ${size} [&:lang(hi)]:leading-snug [&:lang(kn)]:leading-snug`}
-        >
-          {title}
-        </H>
-        <p className="mt-3 max-w-lg text-pretty text-lg text-muted-foreground">{sub}</p>
-        {points.length > 0 && (
-          <ul className="mt-5 space-y-2.5">
-            {points.map((p) => (
-              <li key={p} className="flex gap-2.5 font-bold">
-                <span
-                  className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full border-2 border-ink bg-matcha-block text-on-light"
-                  aria-hidden
-                >
-                  <Check className="size-3" strokeWidth={3.5} />
-                </span>
-                {p}
-              </li>
-            ))}
-          </ul>
+      <div
+        className={`relative ${compact ? "flex gap-3 md:block" : ""} ${flip && !stack ? "md:order-2" : ""}`}
+      >
+        {compact && Icon && (
+          <Icon className="mt-1 size-5 shrink-0 text-primary md:hidden" aria-hidden />
         )}
+        <div>
+          <H
+            id={`${id}-title`}
+            className={`text-balance font-black leading-tight ${size} [&:lang(hi)]:leading-snug [&:lang(kn)]:leading-snug`}
+          >
+            {title}
+          </H>
+          <p
+            className={`max-w-lg text-pretty text-muted-foreground ${compact ? "mt-1 text-sm md:mt-3 md:text-lg" : "mt-3 text-lg"}`}
+          >
+            {sub}
+          </p>
+          {points.length > 0 && (
+            <ul className={`mt-5 space-y-2.5 ${compact ? "hidden md:block" : ""}`}>
+              {points.map((p) => (
+                <li key={p} className="flex gap-2.5 font-bold">
+                  <span
+                    className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full border-2 border-ink bg-matcha-block text-on-light"
+                    aria-hidden
+                  >
+                    <Check className="size-3" strokeWidth={3.5} />
+                  </span>
+                  {p}
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
       </div>
       {/* Scenes sit on the page like stuck-in cards: alternately tilted, every other one taped. */}
       <div
@@ -236,5 +250,30 @@ export function Initials({ name, className = "" }: { name: string; className?: s
     >
       {ini}
     </span>
+  );
+}
+
+/**
+ * A part's lighter features. On phones they collapse into one list card (icon, title, one line) so the
+ * page stays short; from tablet width up they sit side by side with their scenes.
+ */
+export function AlsoList({
+  label,
+  className = "",
+  children,
+}: {
+  label: string;
+  className?: string;
+  children: ReactNode;
+}) {
+  return (
+    <div>
+      <p className="mb-3 font-display text-lg font-black md:hidden">{label}</p>
+      <div
+        className={`divide-y-2 divide-dashed divide-ink/15 rounded-2xl border-2 border-ink bg-card px-4 shadow-sticker md:grid md:gap-10 md:divide-y-0 md:rounded-none md:border-0 md:bg-transparent md:px-0 md:shadow-none ${className}`}
+      >
+        {children}
+      </div>
+    </div>
   );
 }

@@ -1,18 +1,14 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { Logo } from "@/components/Brand";
-import { useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import {
   ArrowLeft,
   ArrowRight,
   ArrowUp,
-  BadgeCheck,
   Check,
-  Columns3,
   Heart,
   Languages,
-  ListChecks,
   MapPin,
-  Megaphone,
   MessageCircle,
   Pencil,
   School,
@@ -26,7 +22,7 @@ import { PlacePicker, type PlaceKind, type PlacePick } from "@/components/PlaceP
 import { SITE_URL } from "@/lib/config";
 import { DICT, useT } from "@/lib/i18n";
 import { AdVideo } from "@/components/AdVideo";
-import { Chapter, Contents } from "@/components/Showcase";
+import { Chapter } from "@/components/Showcase";
 import {
   CompareScene,
   FitScene,
@@ -144,29 +140,6 @@ function Home() {
         </div>
 
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
-          <div className="mt-16 md:mt-24">
-            <Contents
-              title={s.contentsTitle}
-              sub={s.contentsSub}
-              groups={[
-                {
-                  items: [
-                    { id: "fit", dye: "bg-yuzu-block", label: s.fit.nav, icon: ListChecks },
-                    { id: "proof", dye: "bg-matcha-block", label: s.proof.nav, icon: BadgeCheck },
-                    { id: "compare", dye: "bg-sakura-block", label: s.compare.nav, icon: Columns3 },
-                    {
-                      id: "whatsapp",
-                      dye: "bg-asagi-block",
-                      label: s.whatsapp.nav,
-                      icon: MessageCircle,
-                    },
-                    { id: "request", dye: "bg-kuri-block", label: s.request.nav, icon: Megaphone },
-                  ],
-                },
-              ]}
-            />
-          </div>
-
           <section className="mt-16 md:mt-24" aria-labelledby="ad-video-title">
             <h2 id="ad-video-title" className="mb-5 text-3xl font-black sm:text-4xl">
               {t.videoParentsTitle}
@@ -185,6 +158,15 @@ function Home() {
               scene={<FitScene />}
             />
             <Chapter id="proof" {...s.proof} scene={<ProofScene />} flip spread />
+            {/* A quiet way back up to the finder halfway down. */}
+            <p className="text-center">
+              <a
+                href="#finder"
+                className="inline-flex min-h-11 items-center gap-1.5 font-bold text-primary underline underline-offset-4"
+              >
+                {s.startQuestions} <ArrowUp className="size-4" aria-hidden />
+              </a>
+            </p>
             <Chapter id="compare" {...s.compare} scene={<CompareScene />} />
             <Chapter id="whatsapp" {...s.whatsapp} scene={<WhatsAppScene />} flip />
             <Chapter id="request" {...s.request} scene={<RequestScene />} />
@@ -251,6 +233,23 @@ function MatchFlow() {
   const [mode, setMode] = useState<Mode | undefined>(initial.mode);
 
   const go = (n: number) => setStep(Math.min(Math.max(n, 1), STEPS));
+  // After each answer the next question replaces this one: bring the card's top back into view
+  // (a phone may have scrolled past it) and move focus to the new question.
+  const card = useRef<HTMLElement>(null);
+  const firstRender = useRef(true);
+  useEffect(() => {
+    if (firstRender.current) {
+      firstRender.current = false;
+      return;
+    }
+    const el = card.current;
+    if (!el) return;
+    if (el.getBoundingClientRect().top < 0) {
+      const reduce = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+      el.scrollIntoView({ block: "start", behavior: reduce ? "auto" : "smooth" });
+    }
+    el.querySelector<HTMLElement>("[data-step-title]")?.focus({ preventScroll: true });
+  }, [step]);
   const finish = () => {
     const q: MatchQuery = {
       ...(place?.slug && place.kind === "school" ? { school: place.slug } : {}),
@@ -276,6 +275,7 @@ function MatchFlow() {
 
   return (
     <section
+      ref={card}
       id="finder"
       aria-label={f.heroTitle}
       className="relative washi-tape scroll-mt-6 rounded-3xl border-2 border-ink bg-card p-5 shadow-sticker-lg sm:p-7 lg:min-h-[32rem]"
@@ -293,7 +293,9 @@ function MatchFlow() {
           <span />
         )}
         <div className="flex items-center gap-2">
-          <span className="text-sm text-muted-foreground">{f.step(step, STEPS)}</span>
+          <span className="text-sm text-muted-foreground" aria-live="polite">
+            {f.step(step, STEPS)}
+          </span>
           <div className="flex gap-1" aria-hidden>
             {Array.from({ length: STEPS }, (_, i) => (
               <span
@@ -356,7 +358,7 @@ function MatchFlow() {
           <button
             type="button"
             onClick={() => go(2)}
-            className="mt-3 min-h-11 text-sm font-semibold text-muted-foreground underline"
+            className="mt-3 min-h-11 text-sm font-bold text-foreground underline underline-offset-4"
           >
             {f.skipPlace}
           </button>
@@ -469,7 +471,7 @@ function MatchFlow() {
                 setLevel(undefined);
                 go(5);
               }}
-              className="items-start justify-start border-dashed p-4 text-left"
+              className="items-start justify-start p-4 text-left border-dashed!"
             >
               <span>
                 <span className="block text-base font-bold">{f.levelSkip[0]}</span>
@@ -520,7 +522,9 @@ function MatchFlow() {
 function Step({ title, help, children }: { title: string; help?: string; children: ReactNode }) {
   return (
     <div className="animate-in fade-in slide-in-from-right-2 duration-200 motion-reduce:animate-none">
-      <h2 className="text-xl font-bold sm:text-2xl">{title}</h2>
+      <h2 data-step-title tabIndex={-1} className="text-xl font-bold outline-none sm:text-2xl">
+        {title}
+      </h2>
       {help && <p className="mt-1 text-sm text-muted-foreground">{help}</p>}
       <div className="mt-4">{children}</div>
     </div>
