@@ -1,0 +1,681 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-10-25T05:28:17+00:00",
+  "title": "Design System: Jukora",
+  "extensions": {
+    "colorMeta": {
+      "paper": {
+        "role": "neutral",
+        "displayName": "Paper",
+        "canonical": "oklch(0.97 0.008 90)",
+        "tonalRamp": [
+          "oklch(0.15 0.008 90)",
+          "oklch(0.26 0.008 90)",
+          "oklch(0.37 0.008 90)",
+          "oklch(0.48 0.008 90)",
+          "oklch(0.60 0.008 90)",
+          "oklch(0.72 0.008 90)",
+          "oklch(0.84 0.008 90)",
+          "oklch(0.95 0.008 90)"
+        ]
+      },
+      "washi": {
+        "role": "neutral",
+        "displayName": "Washi",
+        "canonical": "oklch(0.975 0.01 85)",
+        "tonalRamp": [
+          "oklch(0.15 0.010 85)",
+          "oklch(0.26 0.010 85)",
+          "oklch(0.37 0.010 85)",
+          "oklch(0.48 0.010 85)",
+          "oklch(0.60 0.010 85)",
+          "oklch(0.72 0.010 85)",
+          "oklch(0.84 0.010 85)",
+          "oklch(0.95 0.010 85)"
+        ]
+      },
+      "card": {
+        "role": "neutral",
+        "displayName": "Card White",
+        "canonical": "oklch(1 0 0)",
+        "tonalRamp": [
+          "oklch(0.15 0.000 0)",
+          "oklch(0.26 0.000 0)",
+          "oklch(0.37 0.000 0)",
+          "oklch(0.48 0.000 0)",
+          "oklch(0.60 0.000 0)",
+          "oklch(0.72 0.000 0)",
+          "oklch(0.84 0.000 0)",
+          "oklch(0.95 0.000 0)"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Sumi Ink",
+        "canonical": "oklch(0.2 0.03 270)",
+        "tonalRamp": [
+          "oklch(0.15 0.030 270)",
+          "oklch(0.26 0.030 270)",
+          "oklch(0.37 0.030 270)",
+          "oklch(0.48 0.030 270)",
+          "oklch(0.60 0.030 270)",
+          "oklch(0.72 0.030 270)",
+          "oklch(0.84 0.030 270)",
+          "oklch(0.95 0.030 270)"
+        ]
+      },
+      "muted-ink": {
+        "role": "neutral",
+        "displayName": "Muted Ink",
+        "canonical": "oklch(0.42 0.03 270)",
+        "tonalRamp": [
+          "oklch(0.15 0.030 270)",
+          "oklch(0.26 0.030 270)",
+          "oklch(0.37 0.030 270)",
+          "oklch(0.48 0.030 270)",
+          "oklch(0.60 0.030 270)",
+          "oklch(0.72 0.030 270)",
+          "oklch(0.84 0.030 270)",
+          "oklch(0.95 0.030 270)"
+        ]
+      },
+      "secondary": {
+        "role": "neutral",
+        "displayName": "Secondary Paper",
+        "canonical": "oklch(0.94 0.01 90)",
+        "tonalRamp": [
+          "oklch(0.15 0.010 90)",
+          "oklch(0.26 0.010 90)",
+          "oklch(0.37 0.010 90)",
+          "oklch(0.48 0.010 90)",
+          "oklch(0.60 0.010 90)",
+          "oklch(0.72 0.010 90)",
+          "oklch(0.84 0.010 90)",
+          "oklch(0.95 0.010 90)"
+        ]
+      },
+      "border": {
+        "role": "neutral",
+        "displayName": "Border",
+        "canonical": "oklch(0.895 0.014 272)",
+        "tonalRamp": [
+          "oklch(0.15 0.014 272)",
+          "oklch(0.26 0.014 272)",
+          "oklch(0.37 0.014 272)",
+          "oklch(0.48 0.014 272)",
+          "oklch(0.60 0.014 272)",
+          "oklch(0.72 0.014 272)",
+          "oklch(0.84 0.014 272)",
+          "oklch(0.95 0.014 272)"
+        ]
+      },
+      "ai": {
+        "role": "primary",
+        "displayName": "Ai Indigo",
+        "canonical": "oklch(0.38 0.13 270)",
+        "tonalRamp": [
+          "oklch(0.15 0.080 270)",
+          "oklch(0.26 0.097 270)",
+          "oklch(0.37 0.114 270)",
+          "oklch(0.48 0.130 270)",
+          "oklch(0.60 0.130 270)",
+          "oklch(0.72 0.130 270)",
+          "oklch(0.84 0.113 270)",
+          "oklch(0.95 0.095 270)"
+        ]
+      },
+      "ai-soft": {
+        "role": "primary",
+        "displayName": "Ai Soft",
+        "canonical": "oklch(0.93 0.035 270)",
+        "tonalRamp": [
+          "oklch(0.15 0.035 270)",
+          "oklch(0.26 0.035 270)",
+          "oklch(0.37 0.035 270)",
+          "oklch(0.48 0.035 270)",
+          "oklch(0.60 0.035 270)",
+          "oklch(0.72 0.035 270)",
+          "oklch(0.84 0.035 270)",
+          "oklch(0.95 0.035 270)"
+        ]
+      },
+      "on-ai": {
+        "role": "primary",
+        "displayName": "On Ai",
+        "canonical": "oklch(0.99 0.005 90)",
+        "tonalRamp": [
+          "oklch(0.15 0.005 90)",
+          "oklch(0.26 0.005 90)",
+          "oklch(0.37 0.005 90)",
+          "oklch(0.48 0.005 90)",
+          "oklch(0.60 0.005 90)",
+          "oklch(0.72 0.005 90)",
+          "oklch(0.84 0.005 90)",
+          "oklch(0.95 0.005 90)"
+        ]
+      },
+      "yuzu": {
+        "role": "secondary",
+        "displayName": "Yuzu",
+        "canonical": "oklch(0.86 0.16 85)",
+        "tonalRamp": [
+          "oklch(0.15 0.094 85)",
+          "oklch(0.26 0.115 85)",
+          "oklch(0.37 0.136 85)",
+          "oklch(0.48 0.157 85)",
+          "oklch(0.60 0.160 85)",
+          "oklch(0.72 0.157 85)",
+          "oklch(0.84 0.134 85)",
+          "oklch(0.95 0.113 85)"
+        ]
+      },
+      "yuzu-soft": {
+        "role": "secondary",
+        "displayName": "Yuzu Soft",
+        "canonical": "oklch(0.96 0.06 95)",
+        "tonalRamp": [
+          "oklch(0.15 0.048 95)",
+          "oklch(0.26 0.056 95)",
+          "oklch(0.37 0.060 95)",
+          "oklch(0.48 0.060 95)",
+          "oklch(0.60 0.060 95)",
+          "oklch(0.72 0.060 95)",
+          "oklch(0.84 0.060 95)",
+          "oklch(0.95 0.055 95)"
+        ]
+      },
+      "shu-seal": {
+        "role": "tertiary",
+        "displayName": "Shu Seal",
+        "canonical": "oklch(0.58 0.2 33)",
+        "tonalRamp": [
+          "oklch(0.15 0.112 33)",
+          "oklch(0.26 0.138 33)",
+          "oklch(0.37 0.165 33)",
+          "oklch(0.48 0.191 33)",
+          "oklch(0.60 0.200 33)",
+          "oklch(0.72 0.191 33)",
+          "oklch(0.84 0.162 33)",
+          "oklch(0.95 0.136 33)"
+        ]
+      },
+      "on-seal": {
+        "role": "tertiary",
+        "displayName": "On Seal",
+        "canonical": "oklch(0.99 0.005 60)",
+        "tonalRamp": [
+          "oklch(0.15 0.005 60)",
+          "oklch(0.26 0.005 60)",
+          "oklch(0.37 0.005 60)",
+          "oklch(0.48 0.005 60)",
+          "oklch(0.60 0.005 60)",
+          "oklch(0.72 0.005 60)",
+          "oklch(0.84 0.005 60)",
+          "oklch(0.95 0.005 60)"
+        ]
+      },
+      "matcha": {
+        "role": "status",
+        "displayName": "Matcha",
+        "canonical": "oklch(0.47 0.11 145)",
+        "tonalRamp": [
+          "oklch(0.15 0.071 145)",
+          "oklch(0.26 0.085 145)",
+          "oklch(0.37 0.100 145)",
+          "oklch(0.48 0.110 145)",
+          "oklch(0.60 0.110 145)",
+          "oklch(0.72 0.110 145)",
+          "oklch(0.84 0.098 145)",
+          "oklch(0.95 0.084 145)"
+        ]
+      },
+      "matcha-soft": {
+        "role": "status",
+        "displayName": "Matcha Soft",
+        "canonical": "oklch(0.945 0.035 135)",
+        "tonalRamp": [
+          "oklch(0.15 0.035 135)",
+          "oklch(0.26 0.035 135)",
+          "oklch(0.37 0.035 135)",
+          "oklch(0.48 0.035 135)",
+          "oklch(0.60 0.035 135)",
+          "oklch(0.72 0.035 135)",
+          "oklch(0.84 0.035 135)",
+          "oklch(0.95 0.035 135)"
+        ]
+      },
+      "sakura-soft": {
+        "role": "neutral",
+        "displayName": "Sakura Soft",
+        "canonical": "oklch(0.955 0.025 0)",
+        "tonalRamp": [
+          "oklch(0.15 0.025 0)",
+          "oklch(0.26 0.025 0)",
+          "oklch(0.37 0.025 0)",
+          "oklch(0.48 0.025 0)",
+          "oklch(0.60 0.025 0)",
+          "oklch(0.72 0.025 0)",
+          "oklch(0.84 0.025 0)",
+          "oklch(0.95 0.025 0)"
+        ]
+      },
+      "asagi-soft": {
+        "role": "neutral",
+        "displayName": "Asagi Soft",
+        "canonical": "oklch(0.94 0.03 200)",
+        "tonalRamp": [
+          "oklch(0.15 0.030 200)",
+          "oklch(0.26 0.030 200)",
+          "oklch(0.37 0.030 200)",
+          "oklch(0.48 0.030 200)",
+          "oklch(0.60 0.030 200)",
+          "oklch(0.72 0.030 200)",
+          "oklch(0.84 0.030 200)",
+          "oklch(0.95 0.030 200)"
+        ]
+      },
+      "whatsapp": {
+        "role": "status",
+        "displayName": "WhatsApp Green",
+        "canonical": "oklch(0.52 0.14 150)",
+        "tonalRamp": [
+          "oklch(0.15 0.084 150)",
+          "oklch(0.26 0.103 150)",
+          "oklch(0.37 0.121 150)",
+          "oklch(0.48 0.140 150)",
+          "oklch(0.60 0.140 150)",
+          "oklch(0.72 0.140 150)",
+          "oklch(0.84 0.120 150)",
+          "oklch(0.95 0.101 150)"
+        ]
+      },
+      "warning-soft": {
+        "role": "status",
+        "displayName": "Warning Soft",
+        "canonical": "oklch(0.95 0.05 85)",
+        "tonalRamp": [
+          "oklch(0.15 0.043 85)",
+          "oklch(0.26 0.050 85)",
+          "oklch(0.37 0.050 85)",
+          "oklch(0.48 0.050 85)",
+          "oklch(0.60 0.050 85)",
+          "oklch(0.72 0.050 85)",
+          "oklch(0.84 0.050 85)",
+          "oklch(0.95 0.049 85)"
+        ]
+      },
+      "warning-ink": {
+        "role": "status",
+        "displayName": "Warning Ink",
+        "canonical": "oklch(0.32 0.07 60)",
+        "tonalRamp": [
+          "oklch(0.15 0.052 60)",
+          "oklch(0.26 0.061 60)",
+          "oklch(0.37 0.070 60)",
+          "oklch(0.48 0.070 60)",
+          "oklch(0.60 0.070 60)",
+          "oklch(0.72 0.070 60)",
+          "oklch(0.84 0.070 60)",
+          "oklch(0.95 0.061 60)"
+        ]
+      },
+      "destructive": {
+        "role": "status",
+        "displayName": "Destructive",
+        "canonical": "oklch(0.53 0.2 25)",
+        "tonalRamp": [
+          "oklch(0.15 0.112 25)",
+          "oklch(0.26 0.138 25)",
+          "oklch(0.37 0.165 25)",
+          "oklch(0.48 0.191 25)",
+          "oklch(0.60 0.200 25)",
+          "oklch(0.72 0.191 25)",
+          "oklch(0.84 0.162 25)",
+          "oklch(0.95 0.136 25)"
+        ]
+      },
+      "yuzu-block": {
+        "role": "subject",
+        "displayName": "Yuzu Line",
+        "canonical": "oklch(0.86 0.16 85)",
+        "tonalRamp": [
+          "oklch(0.15 0.094 85)",
+          "oklch(0.26 0.115 85)",
+          "oklch(0.37 0.136 85)",
+          "oklch(0.48 0.157 85)",
+          "oklch(0.60 0.160 85)",
+          "oklch(0.72 0.157 85)",
+          "oklch(0.84 0.134 85)",
+          "oklch(0.95 0.113 85)"
+        ]
+      },
+      "matcha-block": {
+        "role": "subject",
+        "displayName": "Matcha Line",
+        "canonical": "oklch(0.7 0.14 150)",
+        "tonalRamp": [
+          "oklch(0.15 0.084 150)",
+          "oklch(0.26 0.103 150)",
+          "oklch(0.37 0.121 150)",
+          "oklch(0.48 0.140 150)",
+          "oklch(0.60 0.140 150)",
+          "oklch(0.72 0.140 150)",
+          "oklch(0.84 0.120 150)",
+          "oklch(0.95 0.101 150)"
+        ]
+      },
+      "asagi-block": {
+        "role": "subject",
+        "displayName": "Asagi Line",
+        "canonical": "oklch(0.7 0.11 225)",
+        "tonalRamp": [
+          "oklch(0.15 0.071 225)",
+          "oklch(0.26 0.085 225)",
+          "oklch(0.37 0.100 225)",
+          "oklch(0.48 0.110 225)",
+          "oklch(0.60 0.110 225)",
+          "oklch(0.72 0.110 225)",
+          "oklch(0.84 0.098 225)",
+          "oklch(0.95 0.084 225)"
+        ]
+      },
+      "sakura-block": {
+        "role": "subject",
+        "displayName": "Sakura Line",
+        "canonical": "oklch(0.78 0.13 0)",
+        "tonalRamp": [
+          "oklch(0.15 0.080 0)",
+          "oklch(0.26 0.097 0)",
+          "oklch(0.37 0.114 0)",
+          "oklch(0.48 0.130 0)",
+          "oklch(0.60 0.130 0)",
+          "oklch(0.72 0.130 0)",
+          "oklch(0.84 0.113 0)",
+          "oklch(0.95 0.095 0)"
+        ]
+      },
+      "kuri-block": {
+        "role": "subject",
+        "displayName": "Kuri Line",
+        "canonical": "oklch(0.47 0.07 50)",
+        "tonalRamp": [
+          "oklch(0.15 0.052 50)",
+          "oklch(0.26 0.061 50)",
+          "oklch(0.37 0.070 50)",
+          "oklch(0.48 0.070 50)",
+          "oklch(0.60 0.070 50)",
+          "oklch(0.72 0.070 50)",
+          "oklch(0.84 0.070 50)",
+          "oklch(0.95 0.061 50)"
+        ]
+      },
+      "ai-block": {
+        "role": "subject",
+        "displayName": "Ai Line",
+        "canonical": "oklch(0.38 0.13 270)",
+        "tonalRamp": [
+          "oklch(0.15 0.080 270)",
+          "oklch(0.26 0.097 270)",
+          "oklch(0.37 0.114 270)",
+          "oklch(0.48 0.130 270)",
+          "oklch(0.60 0.130 270)",
+          "oklch(0.72 0.130 270)",
+          "oklch(0.84 0.113 270)",
+          "oklch(0.95 0.095 270)"
+        ]
+      },
+      "fuji-block": {
+        "role": "subject",
+        "displayName": "Fuji Line",
+        "canonical": "oklch(0.5 0.18 290)",
+        "tonalRamp": [
+          "oklch(0.15 0.103 290)",
+          "oklch(0.26 0.127 290)",
+          "oklch(0.37 0.150 290)",
+          "oklch(0.48 0.174 290)",
+          "oklch(0.60 0.180 290)",
+          "oklch(0.72 0.174 290)",
+          "oklch(0.84 0.148 290)",
+          "oklch(0.95 0.124 290)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "The one h1 on marketing pages; 3rem from sm."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section titles; 1.5rem for app screen titles."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Finder step questions and card headings."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Paragraphs; inputs stay 16px on phones."
+      },
+      "body-small": {
+        "displayName": "Body Small",
+        "purpose": "Card descriptions and help text, muted ink."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Buttons, chips, tabs."
+      },
+      "numeral": {
+        "displayName": "Outlined Numeral",
+        "purpose": "Step numbers only; transparent fill, 2px ink stroke."
+      }
+    },
+    "shadows": [
+      {
+        "name": "sticker",
+        "value": "3px 3px 0 var(--ink)",
+        "purpose": "Buttons, chips, cards, focused inputs."
+      },
+      {
+        "name": "sticker-lg",
+        "value": "5px 5px 0 var(--ink)",
+        "purpose": "Hero blocks, finder card, CTA band."
+      },
+      {
+        "name": "app-card",
+        "value": "2px 2px 0 var(--ink)",
+        "purpose": "Cards inside the signed-in app."
+      },
+      {
+        "name": "press-hover",
+        "value": "4px 4px 0 var(--ink)",
+        "purpose": "Hover state of the press utility, with translate(-1px,-1px)."
+      },
+      {
+        "name": "sticker-dark",
+        "value": "3px 3px 0 oklch(0 0 0 / 0.55)",
+        "purpose": "Sticker shadow in dark mode."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out",
+        "value": "cubic-bezier(0.2, 0.8, 0.2, 1)",
+        "purpose": "All state transitions."
+      },
+      {
+        "name": "duration",
+        "value": "180ms",
+        "purpose": "Press, hover and focus transitions."
+      },
+      {
+        "name": "stamp-press",
+        "value": "520ms ease-out 350ms",
+        "purpose": "The homepage seal stamp; the only orchestrated animation."
+      },
+      {
+        "name": "theme-switch",
+        "value": "250ms",
+        "purpose": "Background and text colour change on theme toggle."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "base",
+        "value": "390px design width"
+      },
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "md",
+        "value": "768px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Indigo sticker button for primary actions.",
+      "html": "<button class=\"ds-btn ds-btn-primary\">Next</button>",
+      "css": ".ds-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:44px;padding:0 16px;border-radius:20px;border:2px solid var(--ink);box-shadow:3px 3px 0 var(--ink);font-family:var(--font-sans);font-size:14px;font-weight:700;cursor:pointer;transition:transform 180ms cubic-bezier(.2,.8,.2,1),box-shadow 180ms cubic-bezier(.2,.8,.2,1)}.ds-btn:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--ink)}.ds-btn:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--ink)}.ds-btn:focus-visible{outline:2px solid var(--ring);outline-offset:2px}.ds-btn-primary{background:var(--primary);color:var(--primary-foreground)}"
+    },
+    {
+      "name": "Accent Button",
+      "kind": "button",
+      "refersTo": "button-accent",
+      "description": "The one yellow call to action per view.",
+      "html": "<button class=\"ds-btn ds-btn-accent\">Create your free page <svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 12h14\"/><path d=\"m12 5 7 7-7 7\"/></svg></button>",
+      "css": ".ds-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:44px;padding:0 16px;border-radius:20px;border:2px solid var(--ink);box-shadow:3px 3px 0 var(--ink);font-family:var(--font-sans);font-size:14px;font-weight:700;cursor:pointer;transition:transform 180ms cubic-bezier(.2,.8,.2,1),box-shadow 180ms cubic-bezier(.2,.8,.2,1)}.ds-btn:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--ink)}.ds-btn:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--ink)}.ds-btn:focus-visible{outline:2px solid var(--ring);outline-offset:2px}.ds-btn-accent{background:var(--accent);color:var(--accent-foreground)}"
+    },
+    {
+      "name": "WhatsApp Button",
+      "kind": "button",
+      "refersTo": "button-whatsapp",
+      "description": "Opens WhatsApp; enquiries and reminders.",
+      "html": "<button class=\"ds-btn ds-btn-wa\">Message on WhatsApp</button>",
+      "css": ".ds-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:44px;padding:0 16px;border-radius:20px;border:2px solid var(--ink);box-shadow:3px 3px 0 var(--ink);font-family:var(--font-sans);font-size:14px;font-weight:700;cursor:pointer;transition:transform 180ms cubic-bezier(.2,.8,.2,1),box-shadow 180ms cubic-bezier(.2,.8,.2,1)}.ds-btn:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--ink)}.ds-btn:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--ink)}.ds-btn:focus-visible{outline:2px solid var(--ring);outline-offset:2px}.ds-btn-wa{background:var(--whatsapp);color:var(--whatsapp-foreground)}"
+    },
+    {
+      "name": "Outline Button",
+      "kind": "button",
+      "refersTo": "button-outline",
+      "description": "White sticker button for secondary actions; yuzu-soft on hover.",
+      "html": "<button class=\"ds-btn ds-btn-outline\">Skip</button>",
+      "css": ".ds-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:44px;padding:0 16px;border-radius:20px;border:2px solid var(--ink);box-shadow:3px 3px 0 var(--ink);font-family:var(--font-sans);font-size:14px;font-weight:700;cursor:pointer;transition:transform 180ms cubic-bezier(.2,.8,.2,1),box-shadow 180ms cubic-bezier(.2,.8,.2,1)}.ds-btn:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--ink)}.ds-btn:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--ink)}.ds-btn:focus-visible{outline:2px solid var(--ring);outline-offset:2px}.ds-btn-outline{background:var(--card);color:var(--foreground)}.ds-btn-outline:hover{background:var(--yuzu-soft)}"
+    },
+    {
+      "name": "Text Input",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "White field with ink outline; gains the sticker shadow on focus.",
+      "html": "<input class=\"ds-input\" placeholder=\"Type your child's school\">",
+      "css": ".ds-input{height:44px;width:100%;max-width:320px;padding:4px 12px;border:2px solid var(--ink);border-radius:20px;background:var(--card);color:var(--foreground);font-family:var(--font-sans);font-size:16px;transition:box-shadow 180ms}.ds-input::placeholder{color:var(--muted-foreground)}.ds-input:focus-visible{outline:none;box-shadow:3px 3px 0 var(--ink),0 0 0 2px color-mix(in oklch,var(--ring) 40%,transparent)}"
+    },
+    {
+      "name": "Choice Chips",
+      "kind": "chip",
+      "refersTo": "chip",
+      "description": "Pill chips for finder picks; selected turns indigo.",
+      "html": "<div class=\"ds-chips\"><button class=\"ds-chip\">Home tuition</button><button class=\"ds-chip ds-chip-on\" aria-pressed=\"true\">Online</button></div>",
+      "css": ".ds-chips{display:flex;gap:8px;flex-wrap:wrap}.ds-chip{min-height:44px;padding:0 16px;border-radius:9999px;border:2px solid var(--ink);box-shadow:3px 3px 0 var(--ink);background:var(--card);color:var(--foreground);font-family:var(--font-sans);font-size:14px;font-weight:700;cursor:pointer;transition:transform 180ms,box-shadow 180ms}.ds-chip:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--ink)}.ds-chip:focus-visible{outline:2px solid var(--ring);outline-offset:2px}.ds-chip-on{background:var(--primary);color:var(--primary-foreground)}"
+    },
+    {
+      "name": "Sticker Card",
+      "kind": "card",
+      "refersTo": "card-sticker",
+      "description": "Ink-outlined card with hard offset shadow; tinted variants for themed sets.",
+      "html": "<div class=\"ds-card\"><span class=\"ds-num\">1</span><div><h3>Tell us about your child</h3><p>School, class, subject and how they're doing.</p></div></div>",
+      "css": ".ds-card{display:flex;gap:16px;align-items:center;max-width:340px;padding:16px;border:2px solid var(--ink);border-radius:24px;box-shadow:3px 3px 0 var(--ink);background:var(--yuzu-soft);color:var(--foreground);font-family:var(--font-sans)}.ds-card h3{margin:0;font-size:16px;font-weight:700}.ds-card p{margin:2px 0 0;font-size:14px;color:var(--muted-foreground)}.ds-num{font-family:var(--font-display);font-weight:900;font-size:60px;line-height:1;color:transparent;-webkit-text-stroke:2px var(--ink)}"
+    },
+    {
+      "name": "Seal Proof Line",
+      "kind": "custom",
+      "refersTo": "seal",
+      "description": "Vermilion stamp on a line proven by fee records.",
+      "html": "<p class=\"ds-proof\"><span class=\"ds-seal\" aria-hidden=\"true\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M20 6 9 17l-5-5\"/></svg></span>Teaches 4 students from NPS Koramangala</p>",
+      "css": ".ds-proof{display:flex;gap:8px;align-items:flex-start;margin:0;font-family:var(--font-sans);font-size:15px;font-weight:700;color:var(--foreground)}.ds-seal{display:inline-grid;place-items:center;flex-shrink:0;width:20px;height:20px;border-radius:5px;transform:rotate(-6deg);background:var(--seal);color:var(--seal-foreground)}"
+    },
+    {
+      "name": "Subject Badges",
+      "kind": "chip",
+      "refersTo": "subject-badge",
+      "description": "Subject line colours, always with the subject name.",
+      "html": "<div class=\"ds-badges\"><span class=\"ds-badge\" style=\"background:var(--yuzu-block);color:var(--on-light)\">Maths</span><span class=\"ds-badge\" style=\"background:var(--matcha-block);color:var(--on-light)\">Science</span><span class=\"ds-badge\" style=\"background:var(--asagi-block);color:var(--on-light)\">English</span><span class=\"ds-badge\" style=\"background:var(--kuri-block);color:var(--paper)\">Social science</span></div>",
+      "css": ".ds-badges{display:flex;gap:6px;flex-wrap:wrap}.ds-badge{display:inline-flex;align-items:center;padding:2px 10px;border:2px solid var(--ink);border-radius:9999px;font-family:var(--font-sans);font-size:12px;font-weight:700}"
+    },
+    {
+      "name": "Bottom Nav",
+      "kind": "nav",
+      "description": "App tab bar; active tab indigo with icon in a yuzu pill.",
+      "html": "<nav class=\"ds-nav\"><a class=\"ds-tab ds-on\" href=\"#\"><span class=\"ds-ic\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M3 10 12 3l9 7v10a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z\"/></svg></span>Home</a><a class=\"ds-tab\" href=\"#\"><span class=\"ds-ic\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><rect x=\"2\" y=\"6\" width=\"20\" height=\"12\" rx=\"2\"/><circle cx=\"12\" cy=\"12\" r=\"2\"/></svg></span>Fees</a><a class=\"ds-tab\" href=\"#\"><span class=\"ds-ic\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><circle cx=\"9\" cy=\"8\" r=\"4\"/><path d=\"M2 21v-1a7 7 0 0 1 14 0v1\"/></svg></span>Students</a></nav>",
+      "css": ".ds-nav{display:grid;grid-template-columns:repeat(3,1fr);width:300px;border-top:2px solid var(--ink);background:var(--card);font-family:var(--font-sans)}.ds-tab{display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 0;font-size:12px;font-weight:500;color:var(--muted-foreground);text-decoration:none}.ds-tab:focus-visible{outline:2px solid var(--ring);outline-offset:-2px}.ds-ic{display:inline-flex;padding:2px 12px;border-radius:9999px}.ds-on{color:var(--primary);font-weight:700}.ds-on .ds-ic{background:var(--accent);color:var(--on-light)}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Study Notebook",
+    "overview": "Jukora looks like the desk of an after-school study room. Paper is the ground. Sumi ink draws every edge. Ai indigo carries the brand. Yuzu yellow marks the one thing to tap. A vermilion stamp marks only what fee records prove. Surfaces read as printed stickers and index cards stuck into a notebook: a thick ink outline, a hard offset shadow with no blur, and a slight hand-placed tilt here and there. Ruled lines, graph-paper grids and washi tape provide texture, always faint and always behind the content.\n\nThe system is bold but simple. One loud block per screen (the indigo hero, the yellow For Tutors hero, the indigo CTA band) sits among calm paper and white cards. The parent and tutor surfaces share the vocabulary, and app screens (fees, students, enquiries) use the same outlined cards at a calmer density. Type is rounded and friendly in headings and plain and square in reading text, so the same voice holds in English, Kannada and Hindi.\n\nDark mode is the \"night study room\": a sumi-ink desk, paper-white outlines, the same dyes a little brighter, and sticker shadows that become translucent black instead of ink.",
+    "keyCharacteristics": [
+      "2px ink outlines plus a solid, unblurred offset shadow (3px or 5px) on every interactive or featured surface.",
+      "Paper background (warm off-white) with white cards; colour comes in flat blocks, never gradients on content.",
+      "Rounded Zen Maru Gothic headings at weight 900; Zen Kaku Gothic New for reading text.",
+      "One yellow call to action per view; indigo for brand and primary actions.",
+      "The vermilion seal appears only on proof from fee records and in the logo dot.",
+      "Subjects keep one \"line colour\" everywhere, like metro lines, and always appear with their name."
+    ],
+    "rules": [
+      {
+        "name": "The Seal Is Proof Rule",
+        "body": "Vermilion appears only on the seal and the logo dot. If a number did not come from fee records, it gets no seal and no vermilion.",
+        "section": "colors"
+      },
+      {
+        "name": "The One Yuzu Rule",
+        "body": "One yellow call to action per view. A second yellow element must be a state (selected tab, active nav), never a competing button.",
+        "section": "colors"
+      },
+      {
+        "name": "The Name Beside the Colour Rule",
+        "body": "A subject colour never appears without its subject name. Colour helps scanning; it never carries meaning alone.",
+        "section": "colors"
+      },
+      {
+        "name": "The Weight Contrast Rule",
+        "body": "Headings sit at 900 and body at 400. Avoid the middle weights for hierarchy; use size and weight jumps, not 500 versus 600.",
+        "section": "typography"
+      },
+      {
+        "name": "The Script Room Rule",
+        "body": "Any fixed line-height on a heading needs a `:lang(kn)` and `:lang(hi)` override; Kannada and Devanagari clip without it.",
+        "section": "typography"
+      },
+      {
+        "name": "The No Blur Rule",
+        "body": "Shadows are hard offsets in ink. If a shadow has a blur radius, it does not belong to this system.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** outline interactive and featured surfaces with 2px ink and give them a hard offset shadow (3px, or 5px for hero blocks).",
+      "**Do** keep one Yuzu call to action per view, and use Ai Indigo for every other primary action.",
+      "**Do** stamp the seal only on numbers computed from fee records.",
+      "**Do** keep tap targets at 44px or more and inputs at 16px text on phones.",
+      "**Do** pair every subject colour with its subject name, using the block classes from `src/lib/subject-colors.ts`.",
+      "**Do** add `:lang(kn)` and `:lang(hi)` line-height overrides to tight headings.",
+      "**Do** define colours as OKLCH tokens in `src/styles.css` with a `.dark` counterpart, and check AA in both themes.",
+      "**Do** keep textures (ruled, grid, washi, seigaiha) faint and behind content."
+    ],
+    "donts": [
+      "**Don't** use vermilion for anything except the seal and the logo dot: not for errors, badges or highlights.",
+      "**Don't** use blurred drop shadows or gradients on content surfaces.",
+      "**Don't** add new 塾 watermarks or other Japanese characters. The existing ones (homepage hero, For Tutors hero, tutor page header) are retiring.",
+      "**Don't** use the unused legacy patterns `bg-asanoha` and `divider-brush`, or the blurred `shadow-soft` / `shadow-lift`, in new work.",
+      "**Don't** show a subject colour without its name, or rely on colour alone for status.",
+      "**Don't** put fake tutors, counts or reviews into designs as if real; empty states stay honest.",
+      "**Don't** add motion beyond small press feedback and the single stamp moment; everything must stop under reduced motion."
+    ]
+  }
+}
