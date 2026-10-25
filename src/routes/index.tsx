@@ -85,7 +85,7 @@ function Home() {
       <main className="relative pb-16">
         {/* Notebook cover: a bold indigo block with a label sticker, the teacher's seal and the finder. */}
         <div className="mx-auto max-w-6xl px-3 sm:px-6">
-          <section className="relative flex flex-col overflow-hidden rounded-[1.75rem] border-2 border-ink bg-primary px-4 pb-8 pt-6 text-primary-foreground shadow-sticker-lg sm:px-8 sm:pt-10 lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:grid-rows-[auto_1fr] lg:gap-x-10 lg:px-12 lg:py-12">
+          <section className="relative flex flex-col overflow-hidden rounded-[1.75rem] border-2 border-ink bg-primary bg-grid px-4 pb-8 pt-6 [--ink-line:oklch(1_0_0/0.1)] dark:[--ink-line:oklch(0.2_0.03_270/0.12)] text-primary-foreground shadow-sticker-lg sm:px-8 sm:pt-10 lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:grid-rows-[auto_1fr] lg:gap-x-10 lg:px-12 lg:py-12">
             {/* Cover binding stripes. */}
             <div
               className="pointer-events-none absolute inset-y-0 left-0 w-3 bg-accent"
