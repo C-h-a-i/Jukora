@@ -24,7 +24,7 @@
 - Pending migration contracts live in a separate typed client adapter that reuses the generated client; never edit generated schema types or treat contracts as proof a migration is installed.
 - "Areas" are stored in the `societies` table/list (kind "society" in code and URLs params). UI says "Area"; public SEO URLs use `/tutors/area/...`. `src/lib/areas.ts` is the source of `drizzle/seed/0031_areas.sql`.
 - Route files export only `Route`: screens live in `src/components/` (e.g. `AuthPage`). Extra exports from a route file break TanStack code splitting and caused a crash on the `/home` → `/auth` redirect.
-- Brand is **Jukora** (jukora.in). Logo and verified-proof seal live in `src/components/Brand.tsx` (`<Logo />`, `<Seal />`); the vermilion `seal` colour is only for the seal. Keep internal storage keys (`feebook-*`) as they are.
+- Brand is **Jukora** (jukora.in). The logo is the lowercase wordmark whose "j" dot is the vermilion seal with a tick; it is vector data in `src/lib/logo.ts`, drawn by `<Logo />` in `src/components/Brand.tsx` and by `brand()` in `src/lib/poster.ts` (Path2D). Icons/favicon/OG image in `public/` are rendered from the same shapes. `<Seal />` is the verified-proof stamp; the vermilion `seal` colour is only for the seal/logo dot. Keep internal storage keys (`feebook-*`) as they are.
 
 ## Speed rules
 - Fonts are self-hosted in `public/fonts` with `@font-face` in `src/fonts.css` (Latin subsets of the Zen fonts, plus tiny files for 塾 and １２３ only). Don't add Google Fonts links back: the Japanese stylesheet alone was 171 KB. If a new Japanese character is used, add its Fontsource chunk with a narrow `unicode-range`.

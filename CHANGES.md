@@ -715,3 +715,7 @@ break Lovable's sync.
 - New 27 s parent ad and 37 s tutor ad with an AI voiceover, original synthesised music and sound effects. Made in 9:16 (reels), 16:9 and 4:5.
 - Parent homepage ("See Jukora in 30 seconds") and For Tutors ("How Jukora gets you more students") show the ad: 16:9 on wide screens, 4:5 on phones (720p web encodes, ~0.85–1.35 MB), loaded only when near the screen, autoplays muted in view (not with reduced motion), play/pause and sound buttons, English captions track, "Video in English" note on Kannada/Hindi pages.
 - Labels in en/kn/hi. Checks: 80 tests, build, axe clean in all three languages, no sideways scroll, autoplay and sound toggle verified in a browser.
+
+## New logo
+- Logo B: "jukora" in Zen Maru Gothic Black outlines with the dot of the j replaced by the vermilion tick seal (no Japanese characters). Vector data in `src/lib/logo.ts`; header logo, poster/link-preview canvas logo, favicon (SVG + ICO), app icons (192, 512, maskable, Apple) and the default link-preview image all use it.
+- Homepage hero stamp now shows the tick instead of 塾.

@@ -1,25 +1,47 @@
 import { Check } from "lucide-react";
+import { LOGO } from "@/lib/logo";
 
 /**
- * Jukora's mark: a vermilion hanko (the seal a Japanese teacher stamps on checked work) with 塾, "juku",
- * Japanese for a tuition class, beside the lowercase wordmark. The seal is the brand's one bold element:
- * it also stamps verified proof on tutor pages (see <Seal />).
+ * Jukora's logo: the lowercase wordmark with the dot of the "j" replaced by the vermilion seal and tick,
+ * the same stamp that marks verified proof on tutor pages (see <Seal />). Drawn from vector data
+ * (src/lib/logo.ts), so it is crisp at any size and needs no font.
  */
-export function Logo({ size = "md", tone = "ink" }: { size?: "sm" | "md" | "lg"; tone?: "ink" | "light" }) {
-  const box = size === "lg" ? "size-10 text-[1.35rem] rounded-[0.6rem]" : size === "sm" ? "size-7 text-[0.95rem] rounded-[0.45rem]" : "size-8 text-[1.1rem] rounded-[0.5rem]";
-  const word = size === "lg" ? "text-[1.85rem]" : size === "sm" ? "text-lg" : "text-[1.4rem]";
+export function Logo({
+  size = "md",
+  tone = "ink",
+}: {
+  size?: "sm" | "md" | "lg";
+  tone?: "ink" | "light";
+}) {
+  const h = size === "lg" ? "h-11" : size === "sm" ? "h-6" : "h-8";
+  const s = LOGO.seal;
+  const k = (s.size / 24) * 0.66;
   return (
-    <span className="inline-flex items-center gap-2" translate="no">
-      <span
-        className={`grid shrink-0 -rotate-6 place-items-center bg-seal font-display font-black leading-none text-seal-foreground shadow-[inset_0_0_0_2px_oklch(1_0_0/0.35)] ${box}`}
-        aria-hidden
-      >
-        塾
-      </span>
-      <span className={`font-display font-black leading-none tracking-tight ${tone === "light" ? "text-primary-foreground" : "text-primary"} ${word}`}>
-        jukora
-      </span>
-    </span>
+    <svg viewBox={LOGO.viewBox} className={`${h} w-auto shrink-0`} role="img" aria-label="Jukora">
+      <path
+        d={LOGO.word}
+        className={tone === "light" ? "fill-primary-foreground" : "fill-primary"}
+      />
+      <g transform={`translate(${s.cx} ${s.cy}) rotate(${s.rotate})`}>
+        <rect
+          x={-s.size / 2}
+          y={-s.size / 2}
+          width={s.size}
+          height={s.size}
+          rx={s.size * 0.24}
+          className="fill-seal"
+        />
+        <path
+          d={LOGO.tick}
+          transform={`translate(${-12 * k} ${-12 * k}) scale(${k})`}
+          fill="none"
+          className="stroke-seal-foreground"
+          strokeWidth={3.6}
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+      </g>
+    </svg>
   );
 }
 
@@ -30,7 +52,10 @@ export function Logo({ size = "md", tone = "ink" }: { size?: "sm" | "md" | "lg";
 export function Seal({ size = "md", className = "" }: { size?: "sm" | "md"; className?: string }) {
   const box = size === "sm" ? "size-3.5 rounded-[0.2rem]" : "size-5 rounded-[0.3rem]";
   return (
-    <span className={`inline-grid shrink-0 -rotate-6 place-items-center bg-seal text-seal-foreground ${box} ${className}`} aria-hidden>
+    <span
+      className={`inline-grid shrink-0 -rotate-6 place-items-center bg-seal text-seal-foreground ${box} ${className}`}
+      aria-hidden
+    >
       <Check className={size === "sm" ? "size-2.5" : "size-3.5"} strokeWidth={3.5} />
     </span>
   );

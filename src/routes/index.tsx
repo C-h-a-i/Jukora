@@ -1,7 +1,16 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { Logo, Seal } from "@/components/Brand";
 import { useState, type ReactNode } from "react";
-import { ArrowLeft, ArrowRight, Heart, Languages, MapPin, School, ShieldCheck } from "lucide-react";
+import {
+  ArrowLeft,
+  ArrowRight,
+  Check,
+  Heart,
+  Languages,
+  MapPin,
+  School,
+  ShieldCheck,
+} from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
@@ -84,10 +93,10 @@ function Home() {
                 {f.heroSub}
               </p>
               <span
-                className="absolute -bottom-5 -right-3 grid size-14 place-items-center rounded-[0.7rem] border-2 border-ink bg-seal font-display text-[1.7rem] font-black text-seal-foreground animate-stamp"
+                className="absolute -bottom-5 -right-3 grid size-14 place-items-center rounded-[0.7rem] border-2 border-ink bg-seal text-seal-foreground animate-stamp"
                 aria-hidden
               >
-                塾
+                <Check className="size-8" strokeWidth={3.5} />
               </span>
             </div>
             <div className="relative ml-3 mt-8 text-foreground">

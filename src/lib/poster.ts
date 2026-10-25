@@ -1,5 +1,6 @@
 import { subjectColor, type LineColor } from "./subject-colors";
 import QRCode from "qrcode";
+import { LOGO } from "./logo";
 
 /**
  * Images drawn in the tutor's browser (so every language renders properly):
@@ -20,13 +21,42 @@ export interface PosterInput {
 }
 
 // Jukora palette: paper, sumi ink, ai indigo, and the vermilion seal for verified proof.
-const C = { primary: "#2c3c8c", soft: "#e0e5f6", bg: "#f7f5ef", ink: "#141826", muted: "#4a4f63", success: "#b8361f", sealSoft: "#fbe8e3", seal: "#e0452b", white: "#ffffff", yuzu: "#ffc93c" };
+const C = {
+  primary: "#2c3c8c",
+  soft: "#e0e5f6",
+  bg: "#f7f5ef",
+  ink: "#141826",
+  muted: "#4a4f63",
+  success: "#b8361f",
+  sealSoft: "#fbe8e3",
+  seal: "#e0452b",
+  white: "#ffffff",
+  yuzu: "#ffc93c",
+};
 // Subject line colours (match src/lib/subject-colors.ts).
-const LINE_HEX: Record<LineColor, string> = { yuzu: "#ffc93c", matcha: "#4caf6a", asagi: "#2fa4c7", sakura: "#ff8fb1", kuri: "#8a5a3b", ai: "#2c3c8c", fuji: "#7b5cd6", ink: "#141826" };
+const LINE_HEX: Record<LineColor, string> = {
+  yuzu: "#ffc93c",
+  matcha: "#4caf6a",
+  asagi: "#2fa4c7",
+  sakura: "#ff8fb1",
+  kuri: "#8a5a3b",
+  ai: "#2c3c8c",
+  fuji: "#7b5cd6",
+  ink: "#141826",
+};
 const lineHex = (subjects: string) => LINE_HEX[subjectColor(subjects.split(/[,·]/)[0]?.trim())];
 
 /** Printed-sticker box: solid offset ink shadow, then fill with an ink outline. */
-function sticker(ctx: CanvasRenderingContext2D, x: number, y: number, w: number, h: number, r: number, fill: string, line: number) {
+function sticker(
+  ctx: CanvasRenderingContext2D,
+  x: number,
+  y: number,
+  w: number,
+  h: number,
+  r: number,
+  fill: string,
+  line: number,
+) {
   ctx.fillStyle = C.ink;
   ctx.beginPath();
   ctx.roundRect(x + line * 2, y + line * 2, w, h, r);
@@ -44,7 +74,10 @@ const SANS = `"Zen Kaku Gothic New", "Noto Sans Kannada", "Noto Sans Devanagari"
 
 async function fontsReady() {
   try {
-    await Promise.all([document.fonts.load(`900 40px "Zen Maru Gothic"`, "jukora塾"), document.fonts.load(`700 40px "Zen Kaku Gothic New"`)]);
+    await Promise.all([
+      document.fonts.load(`900 40px "Zen Maru Gothic"`, "jukora"),
+      document.fonts.load(`700 40px "Zen Kaku Gothic New"`),
+    ]);
     await document.fonts.ready;
   } catch {
     // fall back to system fonts
@@ -62,7 +95,12 @@ function loadImage(src: string): Promise<HTMLImageElement | null> {
 }
 
 /** Wrap text to at most maxLines lines within width, adding "…" if cut. Returns the lines. */
-export function wrapLines(measure: (s: string) => number, text: string, width: number, maxLines: number): string[] {
+export function wrapLines(
+  measure: (s: string) => number,
+  text: string,
+  width: number,
+  maxLines: number,
+): string[] {
   const words = text.replace(/\s+/g, " ").trim().split(" ").filter(Boolean);
   const lines: string[] = [];
   let cur = "";
@@ -88,7 +126,17 @@ export function wrapLines(measure: (s: string) => number, text: string, width: n
   return lines;
 }
 
-function text(ctx: CanvasRenderingContext2D, s: string, x: number, y: number, font: string, color: string, width: number, maxLines = 1, lh = 1.25): number {
+function text(
+  ctx: CanvasRenderingContext2D,
+  s: string,
+  x: number,
+  y: number,
+  font: string,
+  color: string,
+  width: number,
+  maxLines = 1,
+  lh = 1.25,
+): number {
   ctx.font = font;
   ctx.fillStyle = color;
   const size = Number(/([\d.]+)px/.exec(font)?.[1] ?? 20);
@@ -97,7 +145,13 @@ function text(ctx: CanvasRenderingContext2D, s: string, x: number, y: number, fo
   return y + lines.length * size * lh;
 }
 
-async function avatar(ctx: CanvasRenderingContext2D, input: PosterInput, cx: number, cy: number, r: number) {
+async function avatar(
+  ctx: CanvasRenderingContext2D,
+  input: PosterInput,
+  cx: number,
+  cy: number,
+  r: number,
+) {
   ctx.save();
   ctx.beginPath();
   ctx.arc(cx, cy, r, 0, Math.PI * 2);
@@ -108,7 +162,13 @@ async function avatar(ctx: CanvasRenderingContext2D, input: PosterInput, cx: num
   const img = input.photoUrl ? await loadImage(input.photoUrl) : null;
   if (img) {
     const s = Math.max((2 * r) / img.width, (2 * r) / img.height);
-    ctx.drawImage(img, cx - (img.width * s) / 2, cy - (img.height * s) / 2, img.width * s, img.height * s);
+    ctx.drawImage(
+      img,
+      cx - (img.width * s) / 2,
+      cy - (img.height * s) / 2,
+      img.width * s,
+      img.height * s,
+    );
   } else {
     ctx.fillStyle = C.primary;
     ctx.font = `800 ${Math.round(r)}px ${DISPLAY}`;
@@ -121,7 +181,15 @@ async function avatar(ctx: CanvasRenderingContext2D, input: PosterInput, cx: num
   ctx.restore();
 }
 
-function pill(ctx: CanvasRenderingContext2D, s: string, x: number, y: number, size: number, bg: string, fg: string) {
+function pill(
+  ctx: CanvasRenderingContext2D,
+  s: string,
+  x: number,
+  y: number,
+  size: number,
+  bg: string,
+  fg: string,
+) {
   ctx.font = `700 ${size}px ${SANS}`;
   const w = ctx.measureText(s).width + size * 1.4;
   const h = size * 1.9;
@@ -134,36 +202,43 @@ function pill(ctx: CanvasRenderingContext2D, s: string, x: number, y: number, si
 }
 
 function canvasToBlob(c: HTMLCanvasElement): Promise<Blob> {
-  return new Promise((resolve, reject) => c.toBlob((b) => (b ? resolve(b) : reject(new Error("toBlob failed"))), "image/png"));
+  return new Promise((resolve, reject) =>
+    c.toBlob((b) => (b ? resolve(b) : reject(new Error("toBlob failed"))), "image/png"),
+  );
 }
 
-/** The Jukora mark on the indigo band: a tilted vermilion seal with 塾, then the lowercase wordmark (white). */
-function brand(ctx: CanvasRenderingContext2D, x: number, midY: number, px: number, align: "left" | "center") {
+/** The Jukora logo (white wordmark, vermilion seal with tick as the j's dot) on the indigo band. `px` sets the size. */
+function brand(
+  ctx: CanvasRenderingContext2D,
+  x: number,
+  midY: number,
+  px: number,
+  align: "left" | "center",
+) {
+  const [bx, by, bw, bh] = LOGO.box;
+  const sc = (px * 1.45) / bh;
+  const w = bw * sc;
+  const left = align === "center" ? x - w / 2 : x;
   ctx.save();
-  ctx.font = `900 ${px}px ${DISPLAY}`;
-  const word = "jukora";
-  const seal = px * 1.15;
-  const gap = px * 0.3;
-  const total = seal + gap + ctx.measureText(word).width;
-  const left = align === "center" ? x - total / 2 : x;
-  ctx.translate(left + seal / 2, midY);
-  ctx.rotate((-6 * Math.PI) / 180);
+  ctx.translate(left - bx * sc, midY - (by + bh / 2) * sc);
+  ctx.scale(sc, sc);
+  ctx.fillStyle = C.white;
+  ctx.fill(new Path2D(LOGO.word));
+  const s = LOGO.seal;
+  ctx.translate(s.cx, s.cy);
+  ctx.rotate((s.rotate * Math.PI) / 180);
   ctx.fillStyle = C.seal;
   ctx.beginPath();
-  ctx.roundRect(-seal / 2, -seal / 2, seal, seal, seal * 0.18);
+  ctx.roundRect(-s.size / 2, -s.size / 2, s.size, s.size, s.size * 0.24);
   ctx.fill();
-  ctx.fillStyle = C.white;
-  ctx.textAlign = "center";
-  ctx.textBaseline = "middle";
-  ctx.font = `900 ${px * 0.78}px ${DISPLAY}`;
-  ctx.fillText("塾", 0, px * 0.04);
-  ctx.restore();
-  ctx.save();
-  ctx.font = `900 ${px}px ${DISPLAY}`;
-  ctx.fillStyle = C.white;
-  ctx.textAlign = "left";
-  ctx.textBaseline = "middle";
-  ctx.fillText(word, left + seal + gap, midY + px * 0.02);
+  const k = (s.size / 24) * 0.66;
+  ctx.translate(-12 * k, -12 * k);
+  ctx.scale(k, k);
+  ctx.strokeStyle = C.white;
+  ctx.lineWidth = 3.6;
+  ctx.lineCap = "round";
+  ctx.lineJoin = "round";
+  ctx.stroke(new Path2D(LOGO.tick));
   ctx.restore();
 }
 
@@ -185,11 +260,22 @@ export async function renderOgImage(input: PosterInput): Promise<Blob> {
   await avatar(ctx, input, 210, 270, 150);
   let y = 150;
   y = text(ctx, input.name, 420, y, `800 64px ${DISPLAY}`, C.ink, 720, 2, 1.1);
-  if (input.headline) y = text(ctx, input.headline, 420, y + 14, `500 30px ${SANS}`, C.muted, 720, 2) + 4;
-  y = text(ctx, [input.subjects, input.classes].filter(Boolean).join(" · "), 420, y + 18, `700 30px ${SANS}`, C.primary, 720, 2);
+  if (input.headline)
+    y = text(ctx, input.headline, 420, y + 14, `500 30px ${SANS}`, C.muted, 720, 2) + 4;
+  y = text(
+    ctx,
+    [input.subjects, input.classes].filter(Boolean).join(" · "),
+    420,
+    y + 18,
+    `700 30px ${SANS}`,
+    C.primary,
+    720,
+    2,
+  );
   const meta = [input.area, input.fee].filter(Boolean).join(" · ");
   if (meta) y = text(ctx, meta, 420, y + 10, `600 28px ${SANS}`, C.ink, 720, 1);
-  if (input.badge) pill(ctx, `✓ ${input.badge}`, 420, Math.min(y + 14, 448), 24, C.sealSoft, C.success);
+  if (input.badge)
+    pill(ctx, `✓ ${input.badge}`, 420, Math.min(y + 14, 448), 24, C.sealSoft, C.success);
   brand(ctx, 60, 580, 40, "left");
   ctx.textAlign = "right";
   text(ctx, input.url.replace(/^https?:\/\//, ""), 1140, 592, `600 28px ${SANS}`, C.white, 760);
@@ -225,16 +311,44 @@ export async function renderPoster(input: PosterInput, format: "a4" | "square"):
     await avatar(ctx, input, mid, 190 * u, 100 * u);
     y = 390 * u;
     y = text(ctx, input.name, mid, y, `800 ${80 * u}px ${DISPLAY}`, C.ink, inner, 1);
-    y = text(ctx, input.subjects, mid, y + 4 * u, `800 ${48 * u}px ${DISPLAY}`, C.primary, inner, 1);
+    y = text(
+      ctx,
+      input.subjects,
+      mid,
+      y + 4 * u,
+      `800 ${48 * u}px ${DISPLAY}`,
+      C.primary,
+      inner,
+      1,
+    );
     const meta = [input.classes, input.area].filter(Boolean).join(" · ");
     if (meta) y = text(ctx, meta, mid, y, `700 ${34 * u}px ${SANS}`, C.ink, inner, 1);
     if (input.fee) y = text(ctx, input.fee, mid, y, `600 ${34 * u}px ${SANS}`, C.muted, inner, 1);
-    if (input.badge) y = text(ctx, `✓ ${input.badge}`, mid, y + 6 * u, `700 ${34 * u}px ${SANS}`, C.success, inner, 1);
+    if (input.badge)
+      y = text(
+        ctx,
+        `✓ ${input.badge}`,
+        mid,
+        y + 6 * u,
+        `700 ${34 * u}px ${SANS}`,
+        C.success,
+        inner,
+        1,
+      );
     y += 10 * u;
   } else {
     y = 120 * u;
     y = text(ctx, input.name, mid, y, `800 ${68 * u}px ${DISPLAY}`, C.ink, inner, 1);
-    y = text(ctx, input.subjects, mid, y + 4 * u, `800 ${40 * u}px ${DISPLAY}`, C.primary, inner, 1);
+    y = text(
+      ctx,
+      input.subjects,
+      mid,
+      y + 4 * u,
+      `800 ${40 * u}px ${DISPLAY}`,
+      C.primary,
+      inner,
+      1,
+    );
     const meta = [input.classes, input.area].filter(Boolean).join(" · ");
     if (meta) y = text(ctx, meta, mid, y, `600 ${32 * u}px ${SANS}`, C.muted, inner, 1);
     y += 20 * u;
@@ -244,14 +358,46 @@ export async function renderPoster(input: PosterInput, format: "a4" | "square"):
   const footer = format === "a4" ? 430 * u : 170 * u;
   const qrSize = Math.min(W - pad * 4, H - y - footer);
   const qr = document.createElement("canvas");
-  await QRCode.toCanvas(qr, input.url, { width: qrSize, margin: 1, errorCorrectionLevel: "M", color: { dark: C.ink, light: C.white } });
+  await QRCode.toCanvas(qr, input.url, {
+    width: qrSize,
+    margin: 1,
+    errorCorrectionLevel: "M",
+    color: { dark: C.ink, light: C.white },
+  });
   const cardPad = 30 * u;
-  sticker(ctx, mid - qrSize / 2 - cardPad, y, qrSize + cardPad * 2, qrSize + cardPad * 2, 40 * u, C.white, 5 * u);
+  sticker(
+    ctx,
+    mid - qrSize / 2 - cardPad,
+    y,
+    qrSize + cardPad * 2,
+    qrSize + cardPad * 2,
+    40 * u,
+    C.white,
+    5 * u,
+  );
   ctx.drawImage(qr, mid - qrSize / 2, y + cardPad, qrSize, qrSize);
   y += qrSize + cardPad * 2 + 60 * u;
 
-  y = text(ctx, input.scanLine, mid, y, `700 ${(format === "a4" ? 46 : 34) * u}px ${SANS}`, C.ink, inner, 2);
-  text(ctx, input.url.replace(/^https?:\/\//, ""), mid, y + 6 * u, `600 ${(format === "a4" ? 40 : 30) * u}px ${SANS}`, C.primary, inner, 1);
+  y = text(
+    ctx,
+    input.scanLine,
+    mid,
+    y,
+    `700 ${(format === "a4" ? 46 : 34) * u}px ${SANS}`,
+    C.ink,
+    inner,
+    2,
+  );
+  text(
+    ctx,
+    input.url.replace(/^https?:\/\//, ""),
+    mid,
+    y + 6 * u,
+    `600 ${(format === "a4" ? 40 : 30) * u}px ${SANS}`,
+    C.primary,
+    inner,
+    1,
+  );
   if (format === "a4") {
     ctx.fillStyle = C.primary;
     ctx.fillRect(0, H - 150 * u, W, 150 * u);
