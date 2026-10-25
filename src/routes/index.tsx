@@ -140,10 +140,8 @@ function Home() {
         </div>
 
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
-          <section className="mt-16 md:mt-24" aria-labelledby="ad-video-title">
-            <h2 id="ad-video-title" className="mb-5 text-3xl font-black sm:text-4xl">
-              {t.videoParentsTitle}
-            </h2>
+          {/* No visible heading: the video speaks for itself. Screen readers still get its name. */}
+          <section className="mt-16 md:mt-24" aria-label={t.videoParentsTitle}>
             <div className="mx-auto max-w-4xl">
               <AdVideo name="parents" />
             </div>
