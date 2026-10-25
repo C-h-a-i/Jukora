@@ -899,22 +899,7 @@ const en = {
     levelParam: (l: string) => `Showing tutors suited to: ${l}`,
   },
   consent: {
-    method: "How did the parent agree to Jukora storing these details?",
-    methods: {
-      verbal: "Told me in person or on a call",
-      written: "Signed or written note",
-      whatsapp: "On WhatsApp",
-      import_attestation: "Confirmed during bulk import",
-    } as Record<string, string>,
-    choose: "Choose one",
-    required: "Please record how the parent agreed",
-    listing: "Parent also agrees this child can be counted, without their name, in my public page's school, area and retention numbers",
-    listingShort: "Counted in public stats",
-    missing: "Parent consent not recorded",
-    nudge: (n: number) =>
-      `${n} ${n === 1 ? "student doesn't" : "students don't"} have parent consent recorded yet. Please add it (Edit on each student).`,
-    review: "Review",
-    filter: "Needs consent",
+    onSave: "By saving, you confirm the parent is OK with Jukora keeping these details. The child may be counted, without their name, in your page's numbers.",
     importAttest: "I confirm the parents of these students agreed to Jukora storing their details",
     importListing: "Their parents also agreed to be counted, without names, in my public stats",
     importAttestRequired: "Please confirm parent consent first",

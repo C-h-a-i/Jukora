@@ -1,7 +1,19 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { useMemo } from "react";
-import { ArrowRight, BadgeCheck, Copy, ExternalLink, Eye, Inbox, IndianRupee, MessageCircle, Pencil, QrCode, Star } from "lucide-react";
+import {
+  ArrowRight,
+  BadgeCheck,
+  Copy,
+  ExternalLink,
+  Eye,
+  Inbox,
+  IndianRupee,
+  MessageCircle,
+  Pencil,
+  QrCode,
+  Star,
+} from "lucide-react";
 import { toast } from "sonner";
 import { supabase } from "@/lib/pending-database";
 import { AppShell, Card } from "@/components/AppShell";
@@ -53,12 +65,17 @@ function HomePage() {
   // A one-line fee summary, so tutors still see money at a glance.
   const fees = useMemo(() => {
     if (!data || data.students.length === 0) return null;
-    const rows = buildMonthRows(data.students, data.payments, data.reminders, monthKey(new Date()), new Date());
+    const rows = buildMonthRows(
+      data.students,
+      data.payments,
+      data.reminders,
+      monthKey(new Date()),
+      new Date(),
+    );
     const pending = rows.reduce((a, r) => a + r.pending, 0);
     return { pending };
   }, [data]);
 
-  const missingConsent = data?.students.filter((x) => !x.consent_method).length ?? 0;
   const completeness = page ? profileCompleteness(page) : 0;
   const next = page ? nextProfileSteps(page).slice(0, 3) : [];
   const newEnq = growth.data?.by_status["new"] ?? 0;
@@ -81,16 +98,33 @@ function HomePage() {
           <Card className="space-y-4">
             <div className="flex items-start gap-3">
               {page.photo_url ? (
-                <img src={page.photo_url} alt="" width={56} height={56} className="size-14 shrink-0 rounded-full object-cover" />
+                <img
+                  src={page.photo_url}
+                  alt=""
+                  width={56}
+                  height={56}
+                  className="size-14 shrink-0 rounded-full object-cover"
+                />
               ) : (
-                <div className="grid size-14 shrink-0 place-items-center rounded-full bg-primary-soft font-display text-xl font-bold text-primary" aria-hidden>
+                <div
+                  className="grid size-14 shrink-0 place-items-center rounded-full bg-primary-soft font-display text-xl font-bold text-primary"
+                  aria-hidden
+                >
                   {initials(data?.profile?.full_name ?? "")}
                 </div>
               )}
               <div className="min-w-0 flex-1">
-                <p className="truncate font-display text-lg font-bold">{data?.profile?.full_name}</p>
-                {page.headline && <p className="line-clamp-2 text-sm text-muted-foreground">{page.headline}</p>}
-                <p className={`mt-1 text-sm font-semibold ${live ? "text-success" : "text-muted-foreground"}`}>{live ? G.live : G.draft}</p>
+                <p className="truncate font-display text-lg font-bold">
+                  {data?.profile?.full_name}
+                </p>
+                {page.headline && (
+                  <p className="line-clamp-2 text-sm text-muted-foreground">{page.headline}</p>
+                )}
+                <p
+                  className={`mt-1 text-sm font-semibold ${live ? "text-success" : "text-muted-foreground"}`}
+                >
+                  {live ? G.live : G.draft}
+                </p>
               </div>
             </div>
 
@@ -101,7 +135,8 @@ function HomePage() {
               <Progress value={completeness} aria-label={G.complete(completeness)} />
               {next.length > 0 && (
                 <p className="text-sm">
-                  <span className="text-muted-foreground">{G.addNext}</span> {next.map((k) => G.checklist[k]).join(", ")}
+                  <span className="text-muted-foreground">{G.addNext}</span>{" "}
+                  {next.map((k) => G.checklist[k]).join(", ")}
                 </p>
               )}
             </div>
@@ -109,7 +144,11 @@ function HomePage() {
             {live ? (
               <div className="space-y-2">
                 <Button asChild variant="whatsapp" size="lg" className="h-12 w-full">
-                  <a href={`https://wa.me/?text=${encodeURIComponent(t.pf.shareText(url))}`} target="_blank" rel="noopener noreferrer">
+                  <a
+                    href={`https://wa.me/?text=${encodeURIComponent(t.pf.shareText(url))}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
                     <MessageCircle /> {t.pf.shareWa}
                   </a>
                 </Button>
@@ -124,17 +163,29 @@ function HomePage() {
                   >
                     <Copy /> {t.pf.copyLink}
                   </Button>
-                  <Button asChild variant="outline" className="h-auto min-h-11 whitespace-normal px-2 py-2 leading-tight">
+                  <Button
+                    asChild
+                    variant="outline"
+                    className="h-auto min-h-11 whitespace-normal px-2 py-2 leading-tight"
+                  >
                     <a href={url} target="_blank" rel="noopener noreferrer">
                       <ExternalLink /> {G.viewPage}
                     </a>
                   </Button>
-                  <Button asChild variant="outline" className="h-auto min-h-11 whitespace-normal px-2 py-2 leading-tight">
+                  <Button
+                    asChild
+                    variant="outline"
+                    className="h-auto min-h-11 whitespace-normal px-2 py-2 leading-tight"
+                  >
                     <Link to="/profile">
                       <QrCode /> {G.posters}
                     </Link>
                   </Button>
-                  <Button asChild variant="outline" className="h-auto min-h-11 whitespace-normal px-2 py-2 leading-tight">
+                  <Button
+                    asChild
+                    variant="outline"
+                    className="h-auto min-h-11 whitespace-normal px-2 py-2 leading-tight"
+                  >
                     <Link to="/profile">
                       <Pencil /> {G.editPage}
                     </Link>
@@ -155,9 +206,21 @@ function HomePage() {
         {/* Is it working? */}
         {page && (
           <div className="grid grid-cols-3 gap-2">
-            <Stat icon={<Eye className="size-4" />} value={growth.data?.views_7d} label={G.views7} />
-            <Stat icon={<Eye className="size-4" />} value={growth.data?.views_30d} label={G.views30} />
-            <Stat icon={<Inbox className="size-4" />} value={growth.data?.enquiries_30d} label={G.enquiries30} />
+            <Stat
+              icon={<Eye className="size-4" />}
+              value={growth.data?.views_7d}
+              label={G.views7}
+            />
+            <Stat
+              icon={<Eye className="size-4" />}
+              value={growth.data?.views_30d}
+              label={G.views30}
+            />
+            <Stat
+              icon={<Inbox className="size-4" />}
+              value={growth.data?.enquiries_30d}
+              label={G.enquiries30}
+            />
           </div>
         )}
         {newEnq > 0 && (
@@ -169,7 +232,11 @@ function HomePage() {
           </Card>
         )}
 
-        <MatchingLeads published={live} slug={page?.slug ?? null} tutorName={data?.profile?.full_name ?? ""} />
+        <MatchingLeads
+          published={live}
+          slug={page?.slug ?? null}
+          tutorName={data?.profile?.full_name ?? ""}
+        />
 
         {live && (
           <Button asChild variant="outline" className="h-11 w-full justify-start">
@@ -180,15 +247,6 @@ function HomePage() {
         )}
 
         <InstallCard />
-
-        {missingConsent > 0 && (
-          <Card className="space-y-2 bg-warning-soft">
-            <p className="text-sm">{t.consent.nudge(missingConsent)}</p>
-            <Button asChild size="sm" variant="outline" className="h-11">
-              <Link to="/students" search={{ consent: "missing" }}>{t.consent.review}</Link>
-            </Button>
-          </Card>
-        )}
 
         {/* Fee tracking: a supporting feature that also earns the verified badges. */}
         <Card className="space-y-2">
@@ -221,7 +279,15 @@ const initials = (name: string) =>
     .map((w) => w[0]!.toUpperCase())
     .join("") || "?";
 
-function Stat({ icon, value, label }: { icon: React.ReactNode; value: number | undefined; label: string }) {
+function Stat({
+  icon,
+  value,
+  label,
+}: {
+  icon: React.ReactNode;
+  value: number | undefined;
+  label: string;
+}) {
   return (
     <Card className="p-3">
       <p className="flex items-center gap-1 text-muted-foreground">{icon}</p>
