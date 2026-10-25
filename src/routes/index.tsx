@@ -201,8 +201,7 @@ function Home() {
           </section>
 
           {/* The close: back to the finder. */}
-          <section className="relative mt-16 overflow-hidden rounded-3xl border-2 border-ink bg-card px-6 py-10 shadow-sticker-lg sm:px-12 sm:py-14 md:flex md:items-center md:justify-between md:gap-10">
-            <div className="pointer-events-none absolute inset-0 bg-ruled opacity-70" aria-hidden />
+          <section className="relative mt-16 overflow-hidden rounded-3xl border-2 border-ink bg-card bg-grid px-6 py-10 shadow-sticker-lg sm:px-12 sm:py-14 md:flex md:items-center md:justify-between md:gap-10">
             <div className="relative">
               <h2 className="text-balance text-3xl font-black sm:text-5xl">{s.finalTitle}</h2>
               <p className="mt-2 text-lg text-muted-foreground">{s.finalSub}</p>

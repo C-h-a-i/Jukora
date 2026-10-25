@@ -203,7 +203,7 @@ function ForTutors() {
           <Chapter id="inbox" level={3} {...S.inbox} scene={<InboxScene />} />
           <Chapter id="leads" level={3} {...S.leads} scene={<LeadsScene />} flip />
         </Part>
-        <Part title={S.paid.title} sub={S.paid.sub} tint="bg-asagi-soft">
+        <Part title={S.paid.title} sub={S.paid.sub} tint="bg-asagi-soft bg-grid">
           <Chapter id="fees" level={3} {...S.fees} scene={<FeesScene />} />
           <Chapter id="remind" level={3} {...S.remind} scene={<RemindScene />} flip spread />
           <Chapter id="upi" level={3} {...S.upi} scene={<UpiScene />} />
