@@ -1,0 +1,252 @@
+{
+ "parents": {
+  "scenes": [
+   {
+    "id": "p1",
+    "start": 0.0,
+    "dur": 5.902,
+    "lines": [
+     {
+      "el": "p1l0",
+      "text": "Is your child just a roll number?",
+      "start": 0.35,
+      "dur": 1.635,
+      "wav": "vo/parents_0_0.wav"
+     },
+     {
+      "el": "p1s0",
+      "text": "In a batch of sixty, nobody notices when they fall behind.",
+      "start": 2.165,
+      "dur": 3.187,
+      "wav": "vo/parents_0_1.wav"
+     }
+    ]
+   },
+   {
+    "id": "p2",
+    "start": 5.902,
+    "dur": 5.097,
+    "lines": [
+     {
+      "el": "p2l0",
+      "text": "Switch to a tutor who teaches five kids, not sixty.",
+      "start": 6.452,
+      "dur": 2.776,
+      "wav": "vo/parents_1_0.wav"
+     },
+     {
+      "el": "p2s0",
+      "text": "Right in your neighbourhood.",
+      "start": 9.408,
+      "dur": 1.041,
+      "wav": "vo/parents_1_1.wav"
+     }
+    ]
+   },
+   {
+    "id": "p3",
+    "start": 10.999,
+    "dur": 5.879,
+    "lines": [
+     {
+      "el": "p3l0",
+      "text": "See which tutors families from your child's school already trust.",
+      "start": 11.449,
+      "dur": 3.105,
+      "wav": "vo/parents_2_0.wav"
+     },
+     {
+      "el": "p3s0",
+      "text": "Real records. Not ads.",
+      "start": 14.734,
+      "dur": 1.595,
+      "wav": "vo/parents_2_1.wav"
+     }
+    ]
+   },
+   {
+    "id": "p4",
+    "start": 16.878,
+    "dur": 3.721,
+    "lines": [
+     {
+      "el": "p4l0",
+      "text": "Gaps get spotted early,",
+      "start": 17.278,
+      "dur": 1.271,
+      "wav": "vo/parents_3_0.wav"
+     },
+     {
+      "el": "p4l1",
+      "text": "and fixed before exams.",
+      "start": 18.73,
+      "dur": 1.319,
+      "wav": "vo/parents_3_1.wav"
+     }
+    ]
+   },
+   {
+    "id": "p5",
+    "start": 20.599,
+    "dur": 6.575,
+    "lines": [
+     {
+      "el": "p5l0",
+      "text": "Exams don't wait.",
+      "start": 21.049,
+      "dur": 1.072,
+      "wav": "vo/parents_4_0.wav"
+     },
+     {
+      "el": "p5l1",
+      "text": "Find your child's tutor today.",
+      "start": 22.301,
+      "dur": 1.575,
+      "wav": "vo/parents_4_1.wav"
+     },
+     {
+      "el": "p5btn",
+      "text": "Free, at Jukora dot in.",
+      "start": 24.057,
+      "dur": 1.517,
+      "wav": "vo/parents_4_2.wav"
+     }
+    ]
+   }
+  ],
+  "total": 27.174,
+  "voice": "af_heart"
+ },
+ "tutors": {
+  "scenes": [
+   {
+    "id": "t1",
+    "start": 0.0,
+    "dur": 5.302,
+    "lines": [
+     {
+      "el": "t1l0",
+      "text": "You're a great teacher.",
+      "start": 0.35,
+      "dur": 0.977,
+      "wav": "vo/tutors_0_0.wav"
+     },
+     {
+      "el": "t1s0",
+      "text": "So why are you still waiting on word of mouth, and chasing fees?",
+      "start": 1.507,
+      "dur": 3.245,
+      "wav": "vo/tutors_0_1.wav"
+     }
+    ]
+   },
+   {
+    "id": "t2",
+    "start": 5.302,
+    "dur": 9.054,
+    "lines": [
+     {
+      "el": "t2l0",
+      "text": "Jukora gives you a free page that parents near you can find.",
+      "start": 5.802,
+      "dur": 3.407,
+      "wav": "vo/tutors_1_0.wav"
+     },
+     {
+      "el": "t2s0",
+      "text": "Show up for your area and your students' schools. Enquiries come straight to WhatsApp.",
+      "start": 9.389,
+      "dur": 4.416,
+      "wav": "vo/tutors_1_1.wav"
+     }
+    ]
+   },
+   {
+    "id": "t3",
+    "start": 14.355,
+    "dur": 5.012,
+    "lines": [
+     {
+      "el": "t3l0",
+      "text": "Your fee records become proof parents trust,",
+      "start": 14.805,
+      "dur": 2.252,
+      "wav": "vo/tutors_2_0.wav"
+     },
+     {
+      "el": "t3s0",
+      "text": "like how long students stay with you.",
+      "start": 17.238,
+      "dur": 1.579,
+      "wav": "vo/tutors_2_1.wav"
+     }
+    ]
+   },
+   {
+    "id": "t4",
+    "start": 19.367,
+    "dur": 7.559,
+    "lines": [
+     {
+      "el": "t4l0",
+      "text": "Track every due.",
+      "start": 19.817,
+      "dur": 0.89,
+      "wav": "vo/tutors_3_0.wav"
+     },
+     {
+      "el": "t4s0",
+      "text": "One-tap WhatsApp reminders with a UPI link, and receipts. In English, Kannada or Hindi.",
+      "start": 20.887,
+      "dur": 5.489,
+      "wav": "vo/tutors_3_1.wav"
+     }
+    ]
+   },
+   {
+    "id": "t5",
+    "start": 26.926,
+    "dur": 3.8,
+    "lines": [
+     {
+      "el": "t5l0",
+      "text": "Share your QR poster, and watch your batch grow.",
+      "start": 27.326,
+      "dur": 2.634,
+      "wav": "vo/tutors_4_0.wav"
+     }
+    ]
+   },
+   {
+    "id": "t6",
+    "start": 30.726,
+    "dur": 6.264,
+    "lines": [
+     {
+      "el": "t6l0",
+      "text": "More students.",
+      "start": 31.176,
+      "dur": 0.792,
+      "wav": "vo/tutors_5_0.wav"
+     },
+     {
+      "el": "t6l1",
+      "text": "Zero chasing.",
+      "start": 32.148,
+      "dur": 0.9,
+      "wav": "vo/tutors_5_1.wav"
+     },
+     {
+      "el": "t6btn",
+      "text": "Free. No commission. Jukora dot in.",
+      "start": 33.228,
+      "dur": 2.162,
+      "wav": "vo/tutors_5_2.wav"
+     }
+    ]
+   }
+  ],
+  "total": 36.99,
+  "voice": "af_bella"
+ }
+}
