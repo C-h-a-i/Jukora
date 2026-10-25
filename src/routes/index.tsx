@@ -14,6 +14,7 @@ import {
   MapPin,
   Megaphone,
   MessageCircle,
+  Pencil,
   School,
   ShieldCheck,
 } from "lucide-react";
@@ -29,8 +30,6 @@ import { Chapter, Contents } from "@/components/Showcase";
 import {
   CompareScene,
   FitScene,
-  LanguageScene,
-  NearScene,
   ProofScene,
   RequestScene,
   WhatsAppScene,
@@ -80,7 +79,16 @@ function Home() {
         <Link to="/" className="inline-flex min-h-11 items-center">
           <Logo />
         </Link>
-        <LanguageSwitcher />
+        <div className="flex items-center gap-1">
+          {/* Tutors who type jukora.in land here; on wider screens they get a way across at once. */}
+          <Button asChild variant="ghost" size="sm" className="hidden h-11 sm:inline-flex">
+            <Link to="/for-tutors">{s.navTutors}</Link>
+          </Button>
+          <Button asChild variant="ghost" size="sm" className="hidden h-11 sm:inline-flex">
+            <Link to="/auth">{t.signIn}</Link>
+          </Button>
+          <LanguageSwitcher />
+        </div>
       </header>
       <main className="relative pb-16">
         {/* Notebook cover: a bold indigo block with a label sticker, the teacher's seal and the finder. */}
@@ -153,8 +161,6 @@ function Home() {
                       icon: MessageCircle,
                     },
                     { id: "request", dye: "bg-kuri-block", label: s.request.nav, icon: Megaphone },
-                    { id: "near", dye: "bg-ai-block", label: s.near.nav, icon: MapPin },
-                    { id: "language", dye: "bg-fuji-block", label: s.lang.nav, icon: Languages },
                   ],
                 },
               ]}
@@ -171,34 +177,18 @@ function Home() {
           </section>
 
           <div className="mt-20 space-y-20 md:mt-28 md:space-y-32">
-            <Chapter id="fit" {...s.fit} scene={<FitScene />} />
+            {/* "Tutors near your school" folds into this chapter; "In your language" is in the hero's list. */}
+            <Chapter
+              id="fit"
+              {...s.fit}
+              points={[...s.fit.points, s.near.points[0] ?? ""]}
+              scene={<FitScene />}
+            />
             <Chapter id="proof" {...s.proof} scene={<ProofScene />} flip spread />
             <Chapter id="compare" {...s.compare} scene={<CompareScene />} />
             <Chapter id="whatsapp" {...s.whatsapp} scene={<WhatsAppScene />} flip />
             <Chapter id="request" {...s.request} scene={<RequestScene />} />
-            <Chapter id="near" {...s.near} scene={<NearScene />} flip />
-            <Chapter id="language" {...s.lang} scene={<LanguageScene />} />
           </div>
-
-          <section className="mt-20 md:mt-32">
-            <h2 className="text-3xl font-black sm:text-4xl">{f.howTitle}</h2>
-            <ol className="mt-6 grid gap-4 sm:grid-cols-3">
-              {f.howSteps.map(([title, desc], i) => (
-                <li
-                  key={i}
-                  className={`flex gap-4 rounded-2xl border-2 border-ink p-4 shadow-sticker sm:block sm:p-6 ${["bg-yuzu-soft", "bg-matcha-soft", "bg-sakura-soft"][i] ?? "bg-card"}`}
-                >
-                  <span className="numeral-outline text-6xl" aria-hidden>
-                    {["１", "２", "３"][i] ?? i + 1}
-                  </span>
-                  <div className="sm:mt-3">
-                    <h3 className="font-bold">{title}</h3>
-                    <p className="text-sm text-muted-foreground">{desc}</p>
-                  </div>
-                </li>
-              ))}
-            </ol>
-          </section>
 
           {/* The close: back to the finder. */}
           <section className="relative mt-16 overflow-hidden rounded-3xl border-2 border-ink bg-card bg-grid px-6 py-10 shadow-sticker-lg sm:px-12 sm:py-14 md:flex md:items-center md:justify-between md:gap-10">
@@ -209,6 +199,7 @@ function Home() {
             <Button
               asChild
               size="lg"
+              variant="accent"
               className="relative mt-6 h-14 w-full shrink-0 px-8 text-base sm:w-auto md:mt-0"
             >
               <a href="#finder">
@@ -217,9 +208,10 @@ function Home() {
             </Button>
           </section>
 
-          <div className="mt-8 flex flex-col items-start gap-4 rounded-3xl border-2 border-ink shadow-sticker-lg bg-primary bg-seigaiha px-6 py-7 text-primary-foreground sm:flex-row sm:items-center sm:justify-between">
-            <p className="text-lg">{f.tutorCta}</p>
-            <Button asChild variant="accent" className="h-11 px-5 font-bold">
+          {/* A quiet way across for tutors: the parent close above keeps the page's one yellow button. */}
+          <div className="mt-6 flex flex-col items-start gap-3 rounded-2xl border-2 border-dashed border-ink/40 px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
+            <p className="font-bold">{f.tutorCta}</p>
+            <Button asChild variant="outline" className="h-11 px-5 font-bold">
               <Link to="/for-tutors">
                 {f.tutorCtaLink} <ArrowRight className="size-5" />
               </Link>
@@ -253,6 +245,7 @@ function MatchFlow() {
   const [grade, setGrade] = useState<number | undefined>(initial.grade);
   const [subject, setSubject] = useState<string | undefined>(initial.subject);
   const [otherSubject, setOtherSubject] = useState("");
+  const [subjectError, setSubjectError] = useState(false);
   const [level, setLevel] = useState<Level | undefined>(initial.level);
   const [budget, setBudget] = useState<Budget | undefined>(initial.budget);
   const [mode, setMode] = useState<Mode | undefined>(initial.mode);
@@ -273,12 +266,19 @@ function MatchFlow() {
   };
 
   const grades = [0, ...Array.from({ length: 12 }, (_, i) => i + 1), 13];
+  const gradeLabel = (g: number) => (g === 0 ? f.kg : g === 13 ? f.college : f.classN(g));
+  const answers = [
+    place && step > 1 ? { step: 1, label: place.name } : null,
+    grade !== undefined && step > 2 ? { step: 2, label: gradeLabel(grade) } : null,
+    subject && step > 3 ? { step: 3, label: subjectLabel(subject, lang) } : null,
+    level && step > 4 ? { step: 4, label: f.levels[level]?.[0] ?? level } : null,
+  ].filter((a): a is { step: number; label: string } => a !== null);
 
   return (
     <section
       id="finder"
       aria-label={f.heroTitle}
-      className="relative washi-tape scroll-mt-6 rounded-3xl border-2 border-ink bg-card p-5 shadow-sticker-lg sm:p-7"
+      className="relative washi-tape scroll-mt-6 rounded-3xl border-2 border-ink bg-card p-5 shadow-sticker-lg sm:p-7 lg:min-h-[32rem]"
     >
       <div className="mb-5 flex items-center justify-between gap-3">
         {step > 1 ? (
@@ -292,9 +292,9 @@ function MatchFlow() {
         ) : (
           <span />
         )}
-        <div className="flex items-center gap-2" aria-label={f.step(step, STEPS)}>
+        <div className="flex items-center gap-2">
           <span className="text-sm text-muted-foreground">{f.step(step, STEPS)}</span>
-          <div className="flex gap-1">
+          <div className="flex gap-1" aria-hidden>
             {Array.from({ length: STEPS }, (_, i) => (
               <span
                 key={i}
@@ -304,6 +304,24 @@ function MatchFlow() {
           </div>
         </div>
       </div>
+
+      {/* What's been picked so far, so nothing has to be remembered; tap one to change it. */}
+      {step > 1 && answers.length > 0 && (
+        <ul className="-mt-2 mb-4 flex flex-wrap gap-1.5">
+          {answers.map((a) => (
+            <li key={a.step}>
+              <button
+                type="button"
+                onClick={() => go(a.step)}
+                className="inline-flex min-h-11 items-center gap-1.5 rounded-full border-2 border-ink/25 bg-secondary px-3 text-sm font-bold hover:border-ink"
+              >
+                {a.label}
+                <Pencil className="size-3.5 text-muted-foreground" aria-hidden />
+              </button>
+            </li>
+          ))}
+        </ul>
+      )}
 
       {step === 1 && (
         <Step title={f.q1} help={f.q1Help}>
@@ -347,17 +365,19 @@ function MatchFlow() {
 
       {step === 2 && (
         <Step title={f.q2}>
-          <div className="grid grid-cols-3 gap-2 sm:grid-cols-4">
+          <div className="grid grid-cols-4 gap-2 sm:grid-cols-5">
             {grades.map((g) => (
               <Choice
                 key={g}
+                label={gradeLabel(g)}
+                className={g === 0 || g === 13 ? "col-span-2" : ""}
                 selected={grade === g}
                 onClick={() => {
                   setGrade(g);
                   go(3);
                 }}
               >
-                {g === 0 ? f.kg : g === 13 ? f.college : f.classN(g)}
+                {g === 0 ? t.sp.kgShort : g === 13 ? f.college : g}
               </Choice>
             ))}
           </div>
@@ -394,12 +414,15 @@ function MatchFlow() {
               if (k) {
                 setSubject(k);
                 go(4);
-              }
+              } else if (otherSubject.trim()) setSubjectError(true);
             }}
           >
             <Input
               value={otherSubject}
-              onChange={(e) => setOtherSubject(e.target.value)}
+              onChange={(e) => {
+                setOtherSubject(e.target.value);
+                setSubjectError(false);
+              }}
               placeholder={f.otherSubject}
               className="h-12"
               maxLength={40}
@@ -409,6 +432,11 @@ function MatchFlow() {
               <ArrowRight />
             </Button>
           </form>
+          {subjectError && (
+            <p role="alert" className="mt-2 text-sm font-medium text-destructive">
+              {t.sp.noSubject}
+            </p>
+          )}
         </Step>
       )}
 
@@ -504,17 +532,21 @@ function Choice({
   onClick,
   children,
   className = "",
+  label,
 }: {
   selected: boolean;
   onClick: () => void;
   children: ReactNode;
   className?: string;
+  /** Full name for screen readers when the visible text is short (e.g. "8" for "Class 8"). */
+  label?: string;
 }) {
   return (
     <button
       type="button"
       onClick={onClick}
       aria-pressed={selected}
+      aria-label={label}
       className={`sticker press flex min-h-12 items-center justify-center rounded-xl px-3 py-2 font-bold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 ${
         selected ? "bg-primary text-primary-foreground" : "bg-card"
       } ${className}`}

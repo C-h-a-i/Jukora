@@ -87,7 +87,8 @@ export function Chapter({
   scene,
   flip = false,
   level = 2,
-  stack = false,
+  stack: stackProp = false,
+  compact = false,
   spread = false,
 }: {
   id: string;
@@ -99,10 +100,21 @@ export function Chapter({
   level?: 2 | 3;
   /** Text above the scene at every width (for chapters laid out side by side). */
   stack?: boolean;
+  /** A lighter feature: text above a smaller scene, and on phones the text alone. */
+  compact?: boolean;
   /** Once per page: the chapter laid out on a full ruled page, to break the zigzag. */
   spread?: boolean;
 }) {
   const H = level === 2 ? "h2" : "h3";
+  const stack = stackProp || compact;
+  // Part titles are h2 at 3-3.75rem, so chapter titles under them step down.
+  const size = compact
+    ? "text-2xl"
+    : stack
+      ? "text-3xl"
+      : level === 3
+        ? "text-2xl sm:text-3xl"
+        : "text-3xl sm:text-4xl";
   return (
     <section
       id={id}
@@ -117,7 +129,7 @@ export function Chapter({
       <div className={`relative ${flip && !stack ? "md:order-2" : ""}`}>
         <H
           id={`${id}-title`}
-          className={`text-balance font-black leading-tight ${stack ? "text-3xl" : "text-3xl sm:text-4xl"} [&:lang(hi)]:leading-snug [&:lang(kn)]:leading-snug`}
+          className={`text-balance font-black leading-tight ${size} [&:lang(hi)]:leading-snug [&:lang(kn)]:leading-snug`}
         >
           {title}
         </H>
@@ -140,7 +152,7 @@ export function Chapter({
       </div>
       {/* Scenes sit on the page like stuck-in cards: alternately tilted, every other one taped. */}
       <div
-        className={`relative ${flip && !stack ? "md:order-1" : ""} ${
+        className={`relative ${compact ? "hidden md:block" : ""} ${flip && !stack ? "md:order-1" : ""} ${
           spread ? "" : flip ? "washi-tape rotate-[0.7deg]" : "-rotate-[0.7deg]"
         } motion-reduce:rotate-0`}
       >

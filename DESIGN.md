@@ -177,7 +177,7 @@ A paper-and-ink palette with indigo as the brand dye, citrus yellow as the one b
 - **Ai Indigo** (`ai`): the brand colour. Primary buttons, the homepage hero block, the wordmark, links, selected chips, progress dots, active nav labels. **Ai Soft** (`ai-soft`) tints info banners.
 
 ### Secondary
-- **Yuzu** (`yuzu`): the single bright call to action ("Create your free page", the CTA button on the indigo band), the selected School/Area tab, the active bottom-nav pill, the left margin stripe on the hero. Always carries ink text. **Yuzu Soft** (`yuzu-soft`) is the outline-button hover and the first "how it works" card.
+- **Yuzu** (`yuzu`): the single bright call to action (on the homepage, the parent close "Start now"; the tutor link below it is a quiet dashed card) ("Create your free page", the CTA button on the indigo band), the selected School/Area tab, the active bottom-nav pill, the left margin stripe on the hero. Always carries ink text. **Yuzu Soft** (`yuzu-soft`) is the outline-button hover and the first "how it works" card.
 
 ### Tertiary
 - **Shu Seal** (`shu-seal`): vermilion, deepened slightly so white text passes AA. Used only for `<Seal />`, the logo's j-dot and the homepage stamp moment.
@@ -197,6 +197,8 @@ A paper-and-ink palette with indigo as the brand dye, citrus yellow as the one b
 
 ### Subject line colours
 Solid blocks with fixed text colours: **yuzu, matcha, asagi, sakura** carry ink text; **kuri, ai, fuji** carry paper text; **ink** for "all subjects". The mapping lives in `src/lib/subject-colors.ts` (maths/commerce yuzu, sciences matcha, English asagi, languages sakura, social science kuri, computer science ai, anything else fuji). Each dye also has a strong tone and a `-soft` tint (`--asagi`, `--asagi-soft`, and so on) for text and section backgrounds.
+
+The For Tutors hero block uses `yuzu-hero`: full yuzu in light mode, a deeper yuzu (`oklch(0.7 0.12 80)`) in dark mode so it doesn't glare.
 
 ### Named Rules
 **The Seal Is Proof Rule.** Vermilion appears only on the seal and the logo dot. If a number did not come from fee records, it gets no seal and no vermilion.
@@ -292,7 +294,10 @@ A vermilion rounded square with a white tick, tilted -6deg, 20px (14px small). I
 The marketing pages open their feature list as a notebook contents page: a white sticker card with the sakura `card-index` margin rule, one ruled line per feature, each line a link to its chapter. Each line carries a small vertical index tab in a dye (one per line on the homepage, one per group on For Tutors, also on the group headings); chapters themselves carry no tab; hovering or focusing a line swipes a yuzu highlighter across the label (`highlighter` utility, 320ms ease-out). For Tutors groups lines under three headings (Get students in yuzu, Get paid on time in asagi, Run your tuition in matcha).
 
 ### Chapter
-One feature per chapter: a 900-weight heading, a muted lead and up to three bold points with matcha check discs, beside a product scene. Sides alternate on wide screens; scenes tilt ±0.7deg and every other one wears washi tape. Once per page a chapter sits on a flat band of ruled paper (`spread`: ink rules top and bottom, no corners or shadow) to break the rhythm. `stack` puts text above the scene for chapters shown three across.
+One feature per chapter: a 900-weight heading, a muted lead and up to three bold points with matcha check discs, beside a product scene. Sides alternate on wide screens; scenes tilt ±0.7deg and every other one wears washi tape. Once per page a chapter sits on a flat band of ruled paper (`spread`: ink rules top and bottom, no corners or shadow) to break the rhythm. `stack` puts text above the scene for chapters shown side by side. `compact` marks a lighter feature: smaller title, shown two or three across on wider screens, and as text only on phones so long pages stay short.
+
+### Part Divider (For Tutors)
+Each group of chapters opens like a notebook divider page: a wide dye tab (yuzu, asagi, matcha) matching its contents group, a 900-weight title at 3 to 3.75rem, and a short lead. Chapter titles under a part step down to 1.5 to 1.875rem. Every part closes with the yellow sign-up button and its note, so a tutor convinced halfway down has somewhere to tap.
 
 ### Scene
 A tinted sticker frame (24px corners, 5px sticker shadow) holding a working-looking piece of the product: a result card, compare table, inbox, fee list, reminder, receipt. Text comes from the app's own strings and message builders; names and numbers are made up, so the frame carries a white "Example" sticker on its top edge. Scenes with nothing made up drop the sticker.

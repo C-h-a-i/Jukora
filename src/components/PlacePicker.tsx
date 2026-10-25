@@ -106,7 +106,7 @@ export function PlacePicker({
         {!loading && picked && <Check className="absolute right-3 top-1/2 size-5 -translate-y-1/2 text-success" />}
       </div>
       {showList && (
-        <ul id={listId} role="listbox" className="absolute inset-x-0 top-full z-30 mt-1 overflow-hidden rounded-xl border bg-card shadow-soft">
+        <ul id={listId} role="listbox" className="absolute inset-x-0 top-full z-30 mt-1.5 overflow-hidden rounded-xl border-2 border-ink bg-card shadow-sticker">
           {rows.map((r) => (
             <li key={r.id} role="option" aria-selected={value?.id === r.id}>
               <button

@@ -66,11 +66,23 @@ export function ProofPageScene() {
         </ul>
       </figure>
       <figure className="card-index washi-tape relative rounded-2xl border-2 border-ink bg-card p-5 pl-8 shadow-sticker-lg">
+        <span className="absolute -top-3 right-4 rotate-2 rounded-full border-2 border-ink bg-card px-2.5 py-0.5 text-xs font-bold text-foreground shadow-sticker">
+          {t.sp.example}
+        </span>
         <figcaption className="mb-3 text-sm font-semibold text-primary">{F.pageLabel}</figcaption>
         <ul className="space-y-3">
-          {F.mock.badges.map((b) => (
+          {/* Fee-record numbers get the seal; star ratings come from parents, so they get a star. */}
+          {F.mock.badges.map((b, i) => (
             <li key={b} className="flex gap-2.5 text-base font-semibold leading-snug">
-              <Seal className="mt-0.5" />
+              {i === 2 ? (
+                <Star
+                  className="mt-0.5 size-5 shrink-0 fill-accent text-ink"
+                  strokeWidth={1.5}
+                  aria-hidden
+                />
+              ) : (
+                <Seal className="mt-0.5" />
+              )}
               {b}
             </li>
           ))}

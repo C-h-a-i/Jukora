@@ -90,7 +90,7 @@ function ForTutors() {
 
       <main>
         {/* Hero: the promise on the left, the product (a tutor page getting an enquiry) on the right. */}
-        <section className="relative mx-3 mb-10 grid max-w-6xl items-center gap-10 overflow-hidden rounded-[1.75rem] border-2 border-ink bg-accent bg-grid px-4 pb-16 [--ink-line:oklch(0.2_0.03_270/0.1)] pt-8 text-accent-foreground shadow-sticker-lg sm:mx-6 sm:px-8 md:grid-cols-[1.1fr_1fr] md:pb-20 md:pt-12 xl:mx-auto">
+        <section className="relative mx-3 mb-10 grid max-w-6xl items-center gap-10 overflow-hidden rounded-[1.75rem] border-2 border-ink bg-yuzu-hero bg-grid px-4 pb-16 [--ink-line:oklch(0.2_0.03_270/0.1)] pt-8 text-accent-foreground shadow-sticker-lg sm:mx-6 sm:px-8 md:grid-cols-[1.1fr_1fr] md:pb-20 md:pt-12 xl:mx-auto">
           <div className="space-y-6">
             <h1 className="text-balance font-display text-[2.6rem] font-black leading-[1.02] tracking-tight sm:text-6xl lg:text-7xl [&:lang(hi)]:leading-[1.25] [&:lang(kn)]:leading-[1.35] [&:lang(kn)]:tracking-normal">
               {billing ? F.heroTitlePaid : F.heroTitle}
@@ -155,7 +155,7 @@ function ForTutors() {
         >
           <h2
             id="ad-video-title"
-            className="mb-6 max-w-2xl text-balance text-3xl font-extrabold sm:text-4xl"
+            className="mb-6 max-w-2xl text-balance text-3xl font-black sm:text-4xl"
           >
             {t.videoTutorsTitle}
           </h2>
@@ -167,7 +167,7 @@ function ForTutors() {
         {/* How it works: a real sequence, so it's numbered. */}
         <section className="border-y-2 border-ink bg-matcha-soft">
           <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6 md:py-20">
-            <h2 className="max-w-2xl text-balance text-3xl font-extrabold sm:text-4xl">
+            <h2 className="max-w-2xl text-balance text-3xl font-black sm:text-4xl">
               {F.stepsTitle}
             </h2>
             <ol className="mt-10 grid gap-8 md:grid-cols-3 md:gap-10">
@@ -181,7 +181,7 @@ function ForTutors() {
                   </span>
                   <div className="space-y-1.5">
                     <h3 className="text-lg font-bold">{title}</h3>
-                    <p className="text-muted-foreground">{desc}</p>
+                    <p className="text-pretty text-muted-foreground">{desc}</p>
                   </div>
                 </li>
               ))}
@@ -190,7 +190,13 @@ function ForTutors() {
         </section>
 
         {/* The features, in three chapters of the notebook. */}
-        <Part title={S.get.title} sub={S.get.sub} tint="bg-washi">
+        <Part
+          title={S.get.title}
+          sub={S.get.sub}
+          tint="bg-washi"
+          dye="bg-yuzu-block"
+          cta={<PartCta cta={cta} note={note} />}
+        >
           <Chapter
             id="page"
             level={3}
@@ -199,36 +205,53 @@ function ForTutors() {
             points={S.page.points}
             scene={<ProofPageScene />}
           />
-          <Chapter id="posters" level={3} {...S.posters} scene={<PosterScene />} flip />
-          <Chapter id="inbox" level={3} {...S.inbox} scene={<InboxScene />} />
-          <Chapter id="leads" level={3} {...S.leads} scene={<LeadsScene />} flip />
+          <Chapter id="inbox" level={3} {...S.inbox} scene={<InboxScene />} flip />
+          {/* The lighter features of each part sit side by side; on phones they show as text only. */}
+          <div className="grid gap-12 md:grid-cols-2 md:gap-10">
+            <Chapter id="posters" level={3} compact {...S.posters} scene={<PosterScene />} />
+            <Chapter id="leads" level={3} compact {...S.leads} scene={<LeadsScene />} />
+          </div>
         </Part>
-        <Part title={S.paid.title} sub={S.paid.sub} tint="bg-asagi-soft bg-grid">
+        <Part
+          title={S.paid.title}
+          sub={S.paid.sub}
+          tint="bg-asagi-soft bg-grid"
+          dye="bg-asagi-block"
+          cta={<PartCta cta={cta} note={note} />}
+        >
           <Chapter id="fees" level={3} {...S.fees} scene={<FeesScene />} />
           <Chapter id="remind" level={3} {...S.remind} scene={<RemindScene />} flip spread />
-          <Chapter id="upi" level={3} {...S.upi} scene={<UpiScene />} />
-          <Chapter id="receipt" level={3} {...S.receipt} scene={<ReceiptScene />} flip />
+          <div className="grid gap-12 md:grid-cols-2 md:gap-10">
+            <Chapter id="upi" level={3} compact {...S.upi} scene={<UpiScene />} />
+            <Chapter id="receipt" level={3} compact {...S.receipt} scene={<ReceiptScene />} />
+          </div>
         </Part>
-        <Part title={S.run.title} sub={S.run.sub} tint="bg-washi">
+        <Part
+          title={S.run.title}
+          sub={S.run.sub}
+          tint="bg-washi"
+          dye="bg-matcha-block"
+          cta={<PartCta cta={cta} note={note} />}
+        >
           <Chapter id="students" level={3} {...S.students} scene={<StudentsScene />} />
           <Chapter id="reviews" level={3} {...S.reviews} scene={<ReviewsScene />} flip />
-          <div className="grid gap-16 lg:grid-cols-3 lg:gap-10">
+          <div className="grid gap-12 md:grid-cols-2 md:gap-10 lg:grid-cols-3">
             <Chapter
               id="batches"
               level={3}
-              stack
+              compact
               title={S.batches.title}
               sub={t.forCentresDesc}
               scene={<BatchesScene />}
             />
-            <Chapter id="summary" level={3} stack {...S.summary} scene={<SummaryScene />} />
-            <Chapter id="phone" level={3} stack {...S.phone} scene={<PhoneScene />} />
+            <Chapter id="summary" level={3} compact {...S.summary} scene={<SummaryScene />} />
+            <Chapter id="phone" level={3} compact {...S.phone} scene={<PhoneScene />} />
           </div>
         </Part>
 
         {/* FAQ */}
         <section className="mx-auto max-w-3xl px-4 py-14 sm:px-6 md:py-20">
-          <h2 className="text-balance text-2xl font-extrabold sm:text-3xl">{F.faqTitle}</h2>
+          <h2 className="text-balance text-2xl font-black sm:text-3xl">{F.faqTitle}</h2>
           <div className="mt-6">
             {[
               [F.faqFreeQ, billing ? F.faqPaidA(PLAN_PRICE) : F.faqFreeA] as [string, string],
@@ -241,7 +264,7 @@ function ForTutors() {
                 <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-4 py-3 font-semibold [&::-webkit-details-marker]:hidden">
                   {q}
                   <span
-                    className="text-xl leading-none text-muted-foreground transition-transform group-open:rotate-45 motion-reduce:transition-none"
+                    className="text-xl leading-none text-foreground transition-transform group-open:rotate-45 motion-reduce:transition-none"
                     aria-hidden
                   >
                     +
@@ -255,9 +278,9 @@ function ForTutors() {
 
         {/* Final call */}
         <section className="px-4 pb-16 sm:px-6">
-          <div className="mx-auto max-w-6xl rounded-3xl border-2 border-ink bg-primary bg-seigaiha px-6 py-12 text-primary-foreground shadow-sticker-lg sm:px-12 md:flex md:items-center md:justify-between md:gap-10">
+          <div className="mx-auto max-w-6xl rounded-3xl border-2 border-ink bg-primary bg-seigaiha px-6 py-12 text-primary-foreground dark:bg-ai-block dark:text-foreground shadow-sticker-lg sm:px-12 md:flex md:items-center md:justify-between md:gap-10">
             <div className="space-y-2">
-              <h2 className="text-balance text-3xl font-extrabold sm:text-4xl">{F.finalTitle}</h2>
+              <h2 className="text-balance text-3xl font-black sm:text-4xl">{F.finalTitle}</h2>
               <p className="text-lg opacity-90">{F.finalSub}</p>
             </div>
             <Button
@@ -282,23 +305,49 @@ function Part({
   title,
   sub,
   tint,
+  dye,
+  cta,
   children,
 }: {
   title: string;
   sub: string;
   tint: string;
+  /** The part's line colour, the same tab as its group on the contents page. */
+  dye: string;
+  /** Closes the part, so a tutor convinced halfway down has somewhere to tap. */
+  cta: ReactNode;
   children: ReactNode;
 }) {
   return (
     <section className={`border-b-2 border-ink ${tint}`} aria-label={title}>
       <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 md:py-24">
+        {/* A notebook divider page: big dye tab, big title, clearly above the chapters. */}
         <div className="max-w-2xl">
-          <h2 className="text-balance text-4xl font-black sm:text-5xl">{title}</h2>
-          <p className="mt-3 text-lg text-muted-foreground">{sub}</p>
+          <span
+            className={`mb-5 block h-4 w-20 rounded-full border-2 border-ink ${dye}`}
+            aria-hidden
+          />
+          <h2 className="text-balance text-5xl font-black leading-[1.05] sm:text-6xl [&:lang(hi)]:leading-tight [&:lang(kn)]:leading-tight">
+            {title}
+          </h2>
+          <p className="mt-4 text-pretty text-lg text-muted-foreground">{sub}</p>
         </div>
         <div className="mt-14 space-y-20 md:mt-20 md:space-y-28">{children}</div>
+        {cta}
       </div>
     </section>
+  );
+}
+
+/** The sign-up button that closes each part. */
+function PartCta({ cta, note }: { cta: string; note: string }) {
+  return (
+    <div className="mt-16 flex flex-col items-center gap-2 text-center md:mt-20">
+      <Button asChild size="lg" variant="accent" className="h-13 w-full px-7 text-base sm:w-auto">
+        <Link to="/auth">{cta}</Link>
+      </Button>
+      <p className="text-sm font-medium text-muted-foreground">{note}</p>
+    </div>
   );
 }
 
@@ -307,6 +356,10 @@ function PhoneMock({ F }: { F: Dict["ft"] }) {
   const m = F.mock;
   return (
     <figure className="relative mx-auto w-full max-w-[21rem] md:mr-0">
+      {/* Asha Rao and her numbers are made up; the sticker says so where the eye lands. */}
+      <span className="absolute -top-3 right-6 z-10 rotate-2 rounded-full border-2 border-ink bg-card px-2.5 py-0.5 text-xs font-bold text-foreground shadow-sticker">
+        {F.example}
+      </span>
       <div className="rounded-[2.4rem] border-[10px] border-ink bg-background p-4 pt-6 text-foreground shadow-sticker-lg">
         <div className="mx-auto mb-4 h-1.5 w-16 rounded-full bg-foreground/15" aria-hidden />
         <div className="flex items-center gap-3">
@@ -318,7 +371,7 @@ function PhoneMock({ F }: { F: Dict["ft"] }) {
           </div>
           <div className="min-w-0">
             <p className="font-display text-lg font-bold leading-tight">{m.name}</p>
-            <p className="text-sm leading-snug text-muted-foreground">{m.headline}</p>
+            <p className="text-balance text-sm leading-snug text-muted-foreground">{m.headline}</p>
           </div>
         </div>
         <p className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-muted-foreground">
@@ -362,9 +415,7 @@ function PhoneMock({ F }: { F: Dict["ft"] }) {
         </p>
         <p className="leading-snug">{m.bubble}</p>
       </div>
-      <figcaption className="mt-12 text-center text-xs text-muted-foreground">
-        {F.example}
-      </figcaption>
+      <figcaption className="sr-only">{F.example}</figcaption>
     </figure>
   );
 }

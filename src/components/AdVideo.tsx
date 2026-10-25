@@ -131,7 +131,7 @@ export function AdVideo({ name }: { name: "parents" | "tutors" }) {
             onClick={toggleSound}
             aria-label={muted ? t.videoSoundOn : t.videoSoundOff}
             aria-pressed={!muted}
-            className="press grid size-11 place-items-center rounded-full border-2 border-ink bg-accent text-accent-foreground shadow-sticker"
+            className="press grid size-11 place-items-center rounded-full border-2 border-ink bg-card text-foreground shadow-sticker"
           >
             {muted ? (
               <VolumeX className="size-5" aria-hidden />

@@ -1,4 +1,4 @@
-import { Bookmark, CheckCircle2, MapPin, MessageCircle, School, Star } from "lucide-react";
+import { Bookmark, CheckCircle2, MapPin, MessageCircle, Star } from "lucide-react";
 import { Seal } from "@/components/Brand";
 import { Initials, Scene, WaBubble } from "@/components/Showcase";
 import { useT } from "@/lib/i18n";
@@ -61,7 +61,7 @@ export function FitScene() {
           <span className="flex min-h-11 items-center py-1 text-center leading-tight justify-center gap-1.5 rounded-xl border-2 border-ink bg-whatsapp text-sm font-bold text-whatsapp-foreground">
             <MessageCircle className="size-4" /> {r.whatsapp}
           </span>
-          <span className="flex min-h-11 items-center py-1 text-center leading-tight justify-center gap-1.5 rounded-xl border-2 border-ink bg-accent text-sm font-bold text-accent-foreground">
+          <span className="flex min-h-11 items-center py-1 text-center leading-tight justify-center gap-1.5 rounded-xl border-2 border-ink bg-primary-soft text-sm font-bold text-primary">
             <Bookmark className="size-4 fill-current" /> {r.shortlisted}
           </span>
         </div>
@@ -237,64 +237,6 @@ export function RequestScene() {
         <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-success" aria-hidden />
         {l.done}
       </p>
-    </Scene>
-  );
-}
-
-/** Area and school pages: who already teaches near you. */
-export function NearScene() {
-  const { t, lang } = useT();
-  const x = t.ex;
-  return (
-    <Scene label={t.sp.near.title}>
-      <div className="grid grid-cols-2 gap-2" aria-hidden>
-        <span className="flex min-h-11 items-center py-1 text-center leading-tight justify-center gap-2 rounded-xl border-2 border-ink bg-accent font-bold text-accent-foreground shadow-sticker">
-          <School className="size-4" /> {t.find.tabSchool}
-        </span>
-        <span className="flex min-h-11 items-center py-1 text-center leading-tight justify-center gap-2 rounded-xl border-2 border-ink bg-card font-bold shadow-sticker">
-          <MapPin className="size-4" /> {t.find.tabSociety}
-        </span>
-      </div>
-      <div className="mt-4 rounded-2xl border-2 border-ink bg-primary p-4 text-primary-foreground">
-        <p className="text-xs font-semibold opacity-80">jukora.in/tutors/area/…</p>
-        <p className="mt-1 font-display text-xl font-black leading-tight">
-          {t.results.seoTitle(subjectLabel("maths", lang), t.find.classN(8), x.area)}
-        </p>
-      </div>
-      <ul className="mt-4 flex flex-wrap gap-2">
-        {x.areas.map((a, i) => (
-          <li
-            key={a}
-            className={`rounded-full border-2 border-ink px-3 py-1 text-sm font-bold ${i === 0 ? "bg-yuzu-soft" : "bg-card"}`}
-          >
-            {a}
-          </li>
-        ))}
-      </ul>
-    </Scene>
-  );
-}
-
-/** The same question in all three languages. */
-export function LanguageScene() {
-  const { t } = useT();
-  const langs = ["en", "kn", "hi"] as const;
-  const names = ["English", "ಕನ್ನಡ", "हिन्दी"];
-  const tints = ["bg-card", "bg-yuzu-soft", "bg-matcha-soft"];
-  return (
-    <Scene label={t.sp.lang.title} tint="bg-primary" example={false}>
-      <ul className="space-y-3">
-        {t.sp.langSamples.map((s, i) => (
-          <li
-            key={i}
-            lang={langs[i]}
-            className={`rounded-2xl border-2 border-ink p-4 shadow-sticker ${tints[i]} ${["-rotate-1", "rotate-1", "-rotate-[0.5deg]"][i]} motion-reduce:rotate-0`}
-          >
-            <p className="text-xs font-bold text-muted-foreground">{names[i]}</p>
-            <p className="mt-1 font-display text-lg font-black leading-snug">{s}</p>
-          </li>
-        ))}
-      </ul>
     </Scene>
   );
 }

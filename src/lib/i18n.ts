@@ -188,7 +188,7 @@ const en = {
     listingLabel: "A typical listing",
     listingLines: ["★★★★★ Best tutor!!", "10+ years experience", "Result-oriented teaching", "Call for details"],
     pageLabel: "Your Jukora page",
-    verified: "Worked out from real fee records",
+    verified: "On your page, these come from your fee records",
     runTitle: "Run your tuition from the same app",
     runSub: "Fee tracking, reminders and receipts are built in. Every fee you record also builds the proof on your page.",
     faqTitle: "Questions tutors ask",
@@ -256,6 +256,9 @@ const en = {
     finalTitle: "Find a tutor in a minute",
     finalSub: "Five quick questions. No sign-up, and free for parents.",
     finalCta: "Start now",
+    navTutors: "For tutors",
+    kgShort: "KG",
+    noSubject: "Please type the subject in English letters, e.g. Physics.",
   },
   // For Tutors feature showcase
   st: {
@@ -314,7 +317,7 @@ const en = {
       nav: "Add students fast",
       title: "Your whole list in one go",
       sub: "Paste your list from Excel, Google Sheets or WhatsApp and add everyone at once.",
-      points: ["Or add students one by one", "Parents' consent is recorded for each child"],
+      points: ["Or add students one by one", "Parents' consent is recorded for each child", "Students' names are never shown on your page"],
     },
     batches: {
       nav: "Batches for centres",

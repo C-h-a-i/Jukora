@@ -79,6 +79,7 @@
   --color-washi: var(--washi);
   --color-paper: var(--paper);
   --color-yuzu-block: var(--yuzu-block);
+  --color-yuzu-hero: var(--yuzu-hero);
   --color-matcha-block: var(--matcha-block);
   --color-asagi-block: var(--asagi-block);
   --color-sakura-block: var(--sakura-block);
@@ -114,6 +115,8 @@
   --seal-foreground: oklch(0.99 0.005 60);
   /* Line-colour blocks (big flat colour). Light ones carry ink text, dark ones paper text. */
   --yuzu-block: oklch(0.86 0.16 85);
+  /* The For Tutors hero block: full yuzu by day, a deeper yuzu at night so it doesn't glare. */
+  --yuzu-hero: oklch(0.86 0.16 85);
   --matcha-block: oklch(0.7 0.14 150);
   --asagi-block: oklch(0.7 0.11 225);
   --sakura-block: oklch(0.78 0.13 0);
@@ -198,6 +201,7 @@
   --accent-foreground: oklch(0.2 0.03 270);
   --seal: oklch(0.62 0.2 33);
   --yuzu-block: oklch(0.82 0.14 85);
+  --yuzu-hero: oklch(0.7 0.12 80);
   --matcha-block: oklch(0.7 0.13 150);
   --asagi-block: oklch(0.72 0.1 225);
   --sakura-block: oklch(0.78 0.11 0);
