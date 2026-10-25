@@ -228,9 +228,9 @@ Solid blocks with fixed text colours: **yuzu, matcha, asagi, sakura** carry ink 
 
 ## Layout
 
-Mobile first at 390 px. Marketing pages sit in a 48rem (`max-w-3xl`) column with a 16px gutter (12px around the hero). App screens use a 36rem (`max-w-xl`) column with a sticky header (2px ink bottom rule) and a fixed five-tab bottom nav (2px ink top rule), leaving 96px of bottom padding for it.
+Mobile first at 390 px. Marketing pages (homepage, For Tutors) sit in a 72rem (`max-w-6xl`) column with a 16px gutter (12px around the hero); on wide screens the homepage hero splits into the title card with its trust list on the left and the finder on the right. App screens use a 36rem (`max-w-xl`) column with a sticky header (2px ink bottom rule) and a fixed five-tab bottom nav (2px ink top rule), leaving 96px of bottom padding for it.
 
-Rhythm is a 4px grid. Cards pad 16px (20 to 28px for the featured finder card). Sections on marketing pages are separated by 56 to 64px; items inside a section by 16 to 20px. Grids collapse to one column on phones and go to three columns from `sm` (640px) for steps and proof cards. Every tap target is at least 44px (`--tap`, the `tap` utility, `h-11` buttons).
+Rhythm is a 4px grid. Cards pad 16px (20 to 28px for the featured finder card). Sections on marketing pages are separated by 64 to 96px and feature chapters by 80 to 128px; items inside a section by 16 to 20px. Grids collapse to one column on phones and go to three columns from `sm` (640px) for steps and proof cards. Every tap target is at least 44px (`--tap`, the `tap` utility, `h-11` buttons).
 
 ## Elevation & Depth
 
@@ -288,6 +288,18 @@ Chunky printed stickers that press flat.
 ### The Seal (signature)
 A vermilion rounded square with a white tick, tilted -6deg, 20px (14px small). It stamps verified lines on tutor pages ("Teaches 4 students from NPS"). On the homepage a 56px seal presses onto the hero card once (`animate-stamp`, 520ms, 350ms delay), the single orchestrated motion on the site.
 
+### Contents Page (signature)
+The marketing pages open their feature list as a notebook contents page: a white sticker card with the sakura `card-index` margin rule, one ruled line per feature, each line a link to its chapter. Each line carries a small vertical index tab in a dye (one per line on the homepage, one per group on For Tutors, also on the group headings); chapters themselves carry no tab; hovering or focusing a line swipes a yuzu highlighter across the label (`highlighter` utility, 320ms ease-out). For Tutors groups lines under three headings (Get students in yuzu, Get paid on time in asagi, Run your tuition in matcha).
+
+### Chapter
+One feature per chapter: a 900-weight heading, a muted lead and up to three bold points with matcha check discs, beside a product scene. Sides alternate on wide screens; scenes tilt ±0.7deg and every other one wears washi tape. Once per page a chapter sits on a flat band of ruled paper (`spread`: ink rules top and bottom, no corners or shadow) to break the rhythm. `stack` puts text above the scene for chapters shown three across.
+
+### Scene
+A tinted sticker frame (24px corners, 5px sticker shadow) holding a working-looking piece of the product: a result card, compare table, inbox, fee list, reminder, receipt. Text comes from the app's own strings and message builders; names and numbers are made up, so the frame carries a white "Example" sticker on its top edge. Scenes with nothing made up drop the sticker.
+
+### WhatsApp Bubble
+A message as WhatsApp shows it: 16px corners with one sharp corner on the sender's side, matcha-soft for sent and white for received, 2px ink outline, sticker shadow, time in the corner. Used for enquiries, reminders, receipts and review invites, always on a graph-paper chat ground.
+
 ### Subject Badge
 Full pill, 2px ink outline, bold 12px, filled with the subject's line-colour block and its fixed text colour. Always shows the subject name.
 
@@ -313,4 +325,4 @@ White sticker card with washi tape across the top, slightly tilted, a seal or in
 - **Don't** use the unused legacy patterns `bg-asanoha` and `divider-brush`, or the blurred `shadow-soft` / `shadow-lift`, in new work.
 - **Don't** show a subject colour without its name, or rely on colour alone for status.
 - **Don't** put fake tutors, counts or reviews into designs as if real; empty states stay honest.
-- **Don't** add motion beyond small press feedback and the single stamp moment; everything must stop under reduced motion.
+- **Don't** add motion beyond press feedback, the contents highlighter swipe and one entrance moment per page (the homepage stamp, the For Tutors enquiry bubble); everything must stop under reduced motion.

@@ -517,6 +517,11 @@
         "name": "theme-switch",
         "value": "250ms",
         "purpose": "Background and text colour change on theme toggle."
+      },
+      {
+        "name": "highlighter",
+        "value": "background-size 0→100%, 320ms ease-out",
+        "purpose": "Yuzu highlighter swipe on contents lines on hover or keyboard focus."
       }
     ],
     "breakpoints": [
@@ -531,6 +536,10 @@
       {
         "name": "md",
         "value": "768px"
+      },
+      {
+        "name": "lg",
+        "value": "1024px (homepage hero splits into two columns)"
       }
     ]
   },
@@ -675,7 +684,7 @@
       "**Don't** use the unused legacy patterns `bg-asanoha` and `divider-brush`, or the blurred `shadow-soft` / `shadow-lift`, in new work.",
       "**Don't** show a subject colour without its name, or rely on colour alone for status.",
       "**Don't** put fake tutors, counts or reviews into designs as if real; empty states stay honest.",
-      "**Don't** add motion beyond small press feedback and the single stamp moment; everything must stop under reduced motion."
+      "**Don't** add motion beyond press feedback, the contents highlighter swipe and one entrance moment per page (the homepage stamp, the For Tutors enquiry bubble); everything must stop under reduced motion."
     ]
   }
 }

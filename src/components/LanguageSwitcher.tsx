@@ -6,7 +6,7 @@ import { ThemeToggle } from "@/components/ThemeToggle";
 export function LanguageSwitcher({ className = "" }: { className?: string }) {
   const lang = useUILang();
   return (
-    <div className={`inline-flex items-center gap-2 ${className}`}>
+    <div className={`inline-flex items-center gap-1.5 sm:gap-2 ${className}`}>
       <div role="group" aria-label="Language / ಭಾಷೆ / भाषा" className="inline-flex rounded-full border-2 border-ink bg-card p-0.5 text-sm">
         {LANGS.map((l) => (
           <button
@@ -14,7 +14,7 @@ export function LanguageSwitcher({ className = "" }: { className?: string }) {
             type="button"
             onClick={() => setUILang(l.code)}
             aria-pressed={lang === l.code}
-            className={`min-h-11 min-w-11 rounded-full px-3 font-bold transition ${
+            className={`min-h-11 min-w-11 rounded-full px-2 font-bold transition sm:px-3 ${
               lang === l.code ? "bg-primary text-primary-foreground" : "text-foreground"
             }`}
           >

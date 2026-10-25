@@ -1,12 +1,45 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Logo, Seal } from "@/components/Brand";
-import { BellRing, MapPin, MessageCircle, Receipt, Smartphone, Star, Wallet } from "lucide-react";
+import {
+  BadgeCheck,
+  BellRing,
+  CalendarCheck,
+  ClipboardPaste,
+  Inbox,
+  Languages,
+  MapPin,
+  Megaphone,
+  MessageCircle,
+  QrCode,
+  Receipt,
+  Smartphone,
+  Star,
+  Users,
+  Wallet,
+} from "lucide-react";
+import type { ReactNode } from "react";
 import { Button } from "@/components/ui/button";
 import { LegalFooter } from "@/components/LegalPage";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 import { PLAN_PRICE, SITE_URL } from "@/lib/config";
 import { DICT, useT, type Dict } from "@/lib/i18n";
 import { AdVideo } from "@/components/AdVideo";
+import { Chapter, Contents } from "@/components/Showcase";
+import {
+  BatchesScene,
+  FeesScene,
+  InboxScene,
+  LeadsScene,
+  PhoneScene,
+  PosterScene,
+  ProofPageScene,
+  ReceiptScene,
+  RemindScene,
+  ReviewsScene,
+  StudentsScene,
+  SummaryScene,
+  UpiScene,
+} from "@/components/TutorScenes";
 import { fetchBillingEnabledQuick, useBillingEnabled } from "@/lib/billing";
 
 // jukora.in/for-tutors: why a tutor should sign up. The pitch is visibility (a page parents trust,
@@ -29,24 +62,27 @@ export const Route = createFileRoute("/for-tutors")({
   component: ForTutors,
 });
 
-const RUN_ICONS = [Receipt, BellRing, MessageCircle, Smartphone, Wallet];
-
 function ForTutors() {
   const { t } = useT();
   const F = t.ft;
+  const S = t.st;
   const billing = useBillingEnabled(Route.useLoaderData().billing);
   const cta = billing ? F.ctaPaid : F.cta;
   const note = billing ? F.ctaNotePaid(PLAN_PRICE) : F.ctaNote;
 
   return (
     <div className="min-h-screen overflow-x-hidden bg-washi">
-      <header className="mx-auto flex max-w-6xl items-center justify-between gap-2 px-4 py-3 sm:px-6">
-        <Link to="/" className="inline-flex min-h-11 items-center">
+      <header className="mx-auto flex max-w-6xl items-center justify-between gap-1 px-3 py-3 sm:gap-2 sm:px-6">
+        {/* A slightly smaller logo on phones leaves room for "Sign in" in Kannada and Hindi. */}
+        <Link
+          to="/"
+          className="inline-flex min-h-11 shrink-0 items-center [&_svg]:h-7 sm:[&_svg]:h-8"
+        >
           <Logo />
         </Link>
-        <div className="flex items-center gap-1">
+        <div className="flex items-center gap-0.5 sm:gap-1">
           <LanguageSwitcher />
-          <Button asChild variant="ghost" size="sm" className="h-11">
+          <Button asChild variant="ghost" size="sm" className="h-11 px-1.5 sm:px-3">
             <Link to="/auth">{t.signIn}</Link>
           </Button>
         </div>
@@ -55,12 +91,6 @@ function ForTutors() {
       <main>
         {/* Hero: the promise on the left, the product (a tutor page getting an enquiry) on the right. */}
         <section className="relative mx-3 mb-10 grid max-w-6xl items-center gap-10 overflow-hidden rounded-[1.75rem] border-2 border-ink bg-accent bg-grid px-4 pb-16 pt-8 text-accent-foreground shadow-sticker-lg sm:mx-6 sm:px-8 md:grid-cols-[1.1fr_1fr] md:pb-20 md:pt-12 xl:mx-auto">
-          <span
-            className="pointer-events-none absolute -bottom-10 -left-4 select-none font-display text-[12rem] font-black leading-none text-on-light/[0.07]"
-            aria-hidden
-          >
-            塾
-          </span>
           <div className="space-y-6">
             <h1 className="text-balance font-display text-[2.6rem] font-black leading-[1.02] tracking-tight sm:text-6xl lg:text-7xl [&:lang(hi)]:leading-[1.25] [&:lang(kn)]:leading-[1.35] [&:lang(kn)]:tracking-normal">
               {billing ? F.heroTitlePaid : F.heroTitle}
@@ -78,9 +108,49 @@ function ForTutors() {
           <PhoneMock F={F} />
         </section>
 
+        <div className="mx-auto max-w-6xl px-4 pb-14 sm:px-6 md:pb-20">
+          <Contents
+            title={S.contentsTitle}
+            sub={S.contentsSub}
+            groups={[
+              {
+                title: S.get.title,
+                dye: "bg-yuzu-block",
+                items: [
+                  { id: "page", label: S.page.nav, icon: BadgeCheck },
+                  { id: "posters", label: S.posters.nav, icon: QrCode },
+                  { id: "inbox", label: S.inbox.nav, icon: Inbox },
+                  { id: "leads", label: S.leads.nav, icon: Megaphone },
+                ],
+              },
+              {
+                title: S.paid.title,
+                dye: "bg-asagi-block",
+                items: [
+                  { id: "fees", label: S.fees.nav, icon: Wallet },
+                  { id: "remind", label: S.remind.nav, icon: BellRing },
+                  { id: "upi", label: S.upi.nav, icon: Smartphone },
+                  { id: "receipt", label: S.receipt.nav, icon: Receipt },
+                ],
+              },
+              {
+                title: S.run.title,
+                dye: "bg-matcha-block",
+                items: [
+                  { id: "students", label: S.students.nav, icon: ClipboardPaste },
+                  { id: "batches", label: S.batches.nav, icon: Users },
+                  { id: "reviews", label: S.reviews.nav, icon: Star },
+                  { id: "summary", label: S.summary.nav, icon: CalendarCheck },
+                  { id: "phone", label: S.phone.nav, icon: Languages },
+                ],
+              },
+            ]}
+          />
+        </div>
+
         {/* The ad: what Jukora does for a tutor, in about 35 seconds. */}
         <section
-          className="mx-auto max-w-5xl px-4 pb-14 sm:px-6 md:pb-20"
+          className="mx-auto max-w-6xl px-4 pb-14 sm:px-6 md:pb-20"
           aria-labelledby="ad-video-title"
         >
           <h2
@@ -89,7 +159,9 @@ function ForTutors() {
           >
             {t.videoTutorsTitle}
           </h2>
-          <AdVideo name="tutors" />
+          <div className="mx-auto max-w-5xl">
+            <AdVideo name="tutors" />
+          </div>
         </section>
 
         {/* How it works: a real sequence, so it's numbered. */}
@@ -117,65 +189,42 @@ function ForTutors() {
           </div>
         </section>
 
-        {/* Proof vs claims: the argument in one picture. */}
-        <section className="mx-auto max-w-6xl px-4 py-14 sm:px-6 md:py-20">
-          <div className="grid gap-10 md:grid-cols-[1fr_1.15fr] md:items-center">
-            <div className="space-y-4">
-              <h2 className="text-balance text-3xl font-extrabold sm:text-4xl">{F.proofTitle}</h2>
-              <p className="max-w-lg text-lg leading-relaxed text-muted-foreground">{F.proofSub}</p>
-            </div>
-            <div className="grid gap-4 sm:grid-cols-2">
-              <figure className="rounded-2xl border-2 border-dashed border-ink/40 bg-kuri-soft p-5 text-muted-foreground">
-                <figcaption className="mb-3 text-sm font-semibold">{F.listingLabel}</figcaption>
-                <ul className="space-y-2 text-[0.95rem]">
-                  {F.listingLines.map((l) => (
-                    <li key={l}>{l}</li>
-                  ))}
-                </ul>
-              </figure>
-              <figure className="relative washi-tape card-index rounded-2xl border-2 border-ink bg-card p-5 pl-8 shadow-sticker-lg">
-                <figcaption className="mb-3 text-sm font-semibold text-primary">
-                  {F.pageLabel}
-                </figcaption>
-                <ul className="space-y-3">
-                  {F.mock.badges.map((b) => (
-                    <li key={b} className="flex gap-2.5 text-[0.95rem] font-semibold leading-snug">
-                      <Seal className="mt-0.5" />
-                      {b}
-                    </li>
-                  ))}
-                </ul>
-                <p className="mt-4 border-t border-dashed pt-3 text-sm text-muted-foreground">
-                  {F.verified}
-                </p>
-              </figure>
-            </div>
+        {/* The features, in three chapters of the notebook. */}
+        <Part title={S.get.title} sub={S.get.sub} tint="bg-washi">
+          <Chapter
+            id="page"
+            level={3}
+            title={F.proofTitle}
+            sub={F.proofSub}
+            points={S.page.points}
+            scene={<ProofPageScene />}
+          />
+          <Chapter id="posters" level={3} {...S.posters} scene={<PosterScene />} flip />
+          <Chapter id="inbox" level={3} {...S.inbox} scene={<InboxScene />} />
+          <Chapter id="leads" level={3} {...S.leads} scene={<LeadsScene />} flip />
+        </Part>
+        <Part title={S.paid.title} sub={S.paid.sub} tint="bg-asagi-soft">
+          <Chapter id="fees" level={3} {...S.fees} scene={<FeesScene />} />
+          <Chapter id="remind" level={3} {...S.remind} scene={<RemindScene />} flip spread />
+          <Chapter id="upi" level={3} {...S.upi} scene={<UpiScene />} />
+          <Chapter id="receipt" level={3} {...S.receipt} scene={<ReceiptScene />} flip />
+        </Part>
+        <Part title={S.run.title} sub={S.run.sub} tint="bg-washi">
+          <Chapter id="students" level={3} {...S.students} scene={<StudentsScene />} />
+          <Chapter id="reviews" level={3} {...S.reviews} scene={<ReviewsScene />} flip />
+          <div className="grid gap-16 lg:grid-cols-3 lg:gap-10">
+            <Chapter
+              id="batches"
+              level={3}
+              stack
+              title={S.batches.title}
+              sub={t.forCentresDesc}
+              scene={<BatchesScene />}
+            />
+            <Chapter id="summary" level={3} stack {...S.summary} scene={<SummaryScene />} />
+            <Chapter id="phone" level={3} stack {...S.phone} scene={<PhoneScene />} />
           </div>
-        </section>
-
-        {/* Fee tracking: included, and it feeds the proof above. */}
-        <section className="border-y-2 border-ink bg-asagi-soft bg-grid">
-          <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6 md:py-20">
-            <div className="max-w-2xl space-y-3">
-              <h2 className="text-balance text-2xl font-extrabold sm:text-3xl">{F.runTitle}</h2>
-              <p className="text-lg text-muted-foreground">{F.runSub}</p>
-            </div>
-            <ul className="mt-8 grid gap-x-10 gap-y-6 sm:grid-cols-2 lg:grid-cols-3">
-              {t.features.slice(0, 5).map(([title, desc], i) => {
-                const Icon = RUN_ICONS[i] ?? Receipt;
-                return (
-                  <li key={title} className="flex gap-3">
-                    <Icon className="mt-0.5 size-5 shrink-0 text-primary" aria-hidden />
-                    <div>
-                      <h3 className="font-bold">{title}</h3>
-                      <p className="text-sm text-muted-foreground">{desc}</p>
-                    </div>
-                  </li>
-                );
-              })}
-            </ul>
-          </div>
-        </section>
+        </Part>
 
         {/* FAQ */}
         <section className="mx-auto max-w-3xl px-4 py-14 sm:px-6 md:py-20">
@@ -225,6 +274,31 @@ function ForTutors() {
 
       <LegalFooter />
     </div>
+  );
+}
+
+/** A band of the notebook: one group of features under a big heading. */
+function Part({
+  title,
+  sub,
+  tint,
+  children,
+}: {
+  title: string;
+  sub: string;
+  tint: string;
+  children: ReactNode;
+}) {
+  return (
+    <section className={`border-b-2 border-ink ${tint}`} aria-label={title}>
+      <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 md:py-24">
+        <div className="max-w-2xl">
+          <h2 className="text-balance text-4xl font-black sm:text-5xl">{title}</h2>
+          <p className="mt-3 text-lg text-muted-foreground">{sub}</p>
+        </div>
+        <div className="mt-14 space-y-20 md:mt-20 md:space-y-28">{children}</div>
+      </div>
+    </section>
   );
 }
 

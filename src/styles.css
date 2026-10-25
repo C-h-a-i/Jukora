@@ -323,6 +323,18 @@ html { transition: background-color 250ms var(--ease-out), color 250ms var(--eas
   &:hover { transform: translate(-1px, -1px); box-shadow: 4px 4px 0 var(--ink); }
   &:active { transform: translate(3px, 3px); box-shadow: 0 0 0 var(--ink); }
 }
+/* A yuzu highlighter pen swiped across a line of text on hover or keyboard focus (contents pages). */
+@utility highlighter {
+  --hl: color-mix(in oklch, var(--accent) 70%, transparent);
+  background-image: linear-gradient(transparent 55%, var(--hl) 55%, var(--hl) 92%, transparent 92%);
+  background-repeat: no-repeat;
+  background-size: 0% 100%;
+  transition: background-size 320ms var(--ease-out);
+  .group:hover &, .group:focus-visible & { background-size: 100% 100%; }
+}
+.dark .highlighter {
+  --hl: color-mix(in oklch, var(--accent) 35%, transparent);
+}
 /* Graph-paper grid. */
 @utility bg-grid {
   background-image:

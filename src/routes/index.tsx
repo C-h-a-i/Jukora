@@ -1,13 +1,19 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
-import { Logo, Seal } from "@/components/Brand";
+import { Logo } from "@/components/Brand";
 import { useState, type ReactNode } from "react";
 import {
   ArrowLeft,
   ArrowRight,
+  ArrowUp,
+  BadgeCheck,
   Check,
+  Columns3,
   Heart,
   Languages,
+  ListChecks,
   MapPin,
+  Megaphone,
+  MessageCircle,
   School,
   ShieldCheck,
 } from "lucide-react";
@@ -19,6 +25,16 @@ import { PlacePicker, type PlaceKind, type PlacePick } from "@/components/PlaceP
 import { SITE_URL } from "@/lib/config";
 import { DICT, useT } from "@/lib/i18n";
 import { AdVideo } from "@/components/AdVideo";
+import { Chapter, Contents } from "@/components/Showcase";
+import {
+  CompareScene,
+  FitScene,
+  LanguageScene,
+  NearScene,
+  ProofScene,
+  RequestScene,
+  WhatsAppScene,
+} from "@/components/ParentScenes";
 import {
   BUDGETS,
   LEVELS,
@@ -57,67 +73,120 @@ const STEPS = 5;
 function Home() {
   const { t } = useT();
   const f = t.find;
+  const s = t.sp;
   return (
     <div className="relative min-h-screen bg-washi">
-      <header className="relative mx-auto flex max-w-3xl items-center justify-between gap-2 px-4 py-3">
+      <header className="relative mx-auto flex max-w-6xl items-center justify-between gap-2 px-4 py-3 sm:px-6">
         <Link to="/" className="inline-flex min-h-11 items-center">
           <Logo />
         </Link>
         <LanguageSwitcher />
       </header>
       <main className="relative pb-16">
-        {/* Notebook cover: a bold indigo block with a label sticker and the teacher's seal. */}
-        <div className="mx-auto max-w-3xl px-3 sm:px-4">
-          <section className="relative overflow-hidden rounded-[1.75rem] border-2 border-ink bg-primary px-4 pb-8 pt-6 text-primary-foreground shadow-sticker-lg sm:px-8 sm:pt-10">
-            {/* Cover binding stripes and a giant decorative kanji. */}
+        {/* Notebook cover: a bold indigo block with a label sticker, the teacher's seal and the finder. */}
+        <div className="mx-auto max-w-6xl px-3 sm:px-6">
+          <section className="relative flex flex-col overflow-hidden rounded-[1.75rem] border-2 border-ink bg-primary px-4 pb-8 pt-6 text-primary-foreground shadow-sticker-lg sm:px-8 sm:pt-10 lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:grid-rows-[auto_1fr] lg:gap-x-10 lg:px-12 lg:py-12">
+            {/* Cover binding stripes. */}
             <div
               className="pointer-events-none absolute inset-y-0 left-0 w-3 bg-accent"
               aria-hidden
             />
             <div className="pointer-events-none absolute inset-y-0 left-3 w-1 bg-ink" aria-hidden />
-            <span
-              className="pointer-events-none absolute -right-6 -top-8 select-none font-display text-[11rem] font-black leading-none text-primary-foreground/10 sm:text-[15rem]"
-              aria-hidden
-            >
-              塾
-            </span>
-            <div className="relative ml-3 rounded-2xl border-2 border-ink bg-card p-4 text-center text-foreground shadow-sticker sm:p-6">
-              <div
-                className="pointer-events-none absolute inset-0 rounded-2xl bg-ruled opacity-60"
-                aria-hidden
-              />
-              <h1 className="relative text-balance text-[2.1rem] font-black leading-[1.08] sm:text-5xl [&:lang(hi)]:leading-[1.3] [&:lang(kn)]:leading-[1.4]">
-                {f.heroTitle}
-              </h1>
-              <p className="relative mx-auto mt-3 max-w-xl text-pretty text-base text-muted-foreground sm:text-lg">
-                {f.heroSub}
-              </p>
-              <span
-                className="absolute -bottom-5 -right-3 grid size-14 place-items-center rounded-[0.7rem] border-2 border-ink bg-seal text-seal-foreground animate-stamp"
-                aria-hidden
-              >
-                <Check className="size-8" strokeWidth={3.5} />
-              </span>
+            <div className="relative ml-3 lg:col-start-1 lg:row-start-1">
+              <div className="relative rounded-2xl border-2 border-ink bg-card p-4 pb-10 text-center text-foreground shadow-sticker sm:p-6 sm:pb-10 lg:p-8 lg:pb-10 lg:text-left">
+                <div
+                  className="pointer-events-none absolute inset-0 rounded-2xl bg-ruled opacity-60"
+                  aria-hidden
+                />
+                <h1 className="relative text-balance text-[2.1rem] font-black leading-[1.08] sm:text-5xl [&:lang(hi)]:leading-[1.3] [&:lang(kn)]:leading-[1.4]">
+                  {f.heroTitle}
+                </h1>
+                <p className="relative mx-auto mt-3 max-w-xl text-pretty text-base text-muted-foreground sm:text-lg lg:mx-0">
+                  {f.heroSub}
+                </p>
+                <span
+                  className="absolute -bottom-5 -right-3 grid size-14 place-items-center rounded-[0.7rem] border-2 border-ink bg-seal text-seal-foreground animate-stamp"
+                  aria-hidden
+                >
+                  <Check className="size-8" strokeWidth={3.5} />
+                </span>
+              </div>
             </div>
-            <div className="relative ml-3 mt-8 text-foreground">
+            {/* What parents get: under the finder on phones, under the title on wide screens. */}
+            <ul className="relative order-last ml-3 mt-8 space-y-4 lg:order-none lg:col-start-1 lg:row-start-2 lg:mt-10">
+              {f.trust.map(([title, desc], i) => {
+                const Icon = [ShieldCheck, Heart, Languages][i] ?? ShieldCheck;
+                return (
+                  <li key={title} className="flex gap-3">
+                    <span className="grid size-9 shrink-0 place-items-center rounded-full border-2 border-ink bg-accent text-accent-foreground">
+                      <Icon className="size-4" aria-hidden />
+                    </span>
+                    <span>
+                      <span className="block font-bold">{title}</span>
+                      <span className="block text-sm text-primary-foreground/80">{desc}</span>
+                    </span>
+                  </li>
+                );
+              })}
+            </ul>
+            <div className="relative ml-3 mt-8 text-foreground lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:mt-0">
               <MatchFlow />
             </div>
           </section>
         </div>
-        <div className="mx-auto max-w-3xl px-4">
-          <section className="mt-14" aria-labelledby="ad-video-title">
-            <h2 id="ad-video-title" className="mb-5 text-3xl font-black">
+
+        <div className="mx-auto max-w-6xl px-4 sm:px-6">
+          <div className="mt-16 md:mt-24">
+            <Contents
+              title={s.contentsTitle}
+              sub={s.contentsSub}
+              groups={[
+                {
+                  items: [
+                    { id: "fit", dye: "bg-yuzu-block", label: s.fit.nav, icon: ListChecks },
+                    { id: "proof", dye: "bg-matcha-block", label: s.proof.nav, icon: BadgeCheck },
+                    { id: "compare", dye: "bg-sakura-block", label: s.compare.nav, icon: Columns3 },
+                    {
+                      id: "whatsapp",
+                      dye: "bg-asagi-block",
+                      label: s.whatsapp.nav,
+                      icon: MessageCircle,
+                    },
+                    { id: "request", dye: "bg-kuri-block", label: s.request.nav, icon: Megaphone },
+                    { id: "near", dye: "bg-ai-block", label: s.near.nav, icon: MapPin },
+                    { id: "language", dye: "bg-fuji-block", label: s.lang.nav, icon: Languages },
+                  ],
+                },
+              ]}
+            />
+          </div>
+
+          <section className="mt-16 md:mt-24" aria-labelledby="ad-video-title">
+            <h2 id="ad-video-title" className="mb-5 text-3xl font-black sm:text-4xl">
               {t.videoParentsTitle}
             </h2>
-            <AdVideo name="parents" />
+            <div className="mx-auto max-w-4xl">
+              <AdVideo name="parents" />
+            </div>
           </section>
-          <section className="mt-16">
-            <h2 className="text-3xl font-black">{f.howTitle}</h2>
+
+          <div className="mt-20 space-y-20 md:mt-28 md:space-y-32">
+            <Chapter id="fit" {...s.fit} scene={<FitScene />} />
+            <Chapter id="proof" {...s.proof} scene={<ProofScene />} flip spread />
+            <Chapter id="compare" {...s.compare} scene={<CompareScene />} />
+            <Chapter id="whatsapp" {...s.whatsapp} scene={<WhatsAppScene />} flip />
+            <Chapter id="request" {...s.request} scene={<RequestScene />} />
+            <Chapter id="near" {...s.near} scene={<NearScene />} flip />
+            <Chapter id="language" {...s.lang} scene={<LanguageScene />} />
+          </div>
+
+          <section className="mt-20 md:mt-32">
+            <h2 className="text-3xl font-black sm:text-4xl">{f.howTitle}</h2>
             <ol className="mt-6 grid gap-4 sm:grid-cols-3">
               {f.howSteps.map(([title, desc], i) => (
                 <li
                   key={i}
-                  className={`flex gap-4 rounded-2xl border-2 border-ink p-4 shadow-sticker sm:block ${["bg-yuzu-soft", "bg-matcha-soft", "bg-sakura-soft"][i] ?? "bg-card"}`}
+                  className={`flex gap-4 rounded-2xl border-2 border-ink p-4 shadow-sticker sm:block sm:p-6 ${["bg-yuzu-soft", "bg-matcha-soft", "bg-sakura-soft"][i] ?? "bg-card"}`}
                 >
                   <span className="numeral-outline text-6xl" aria-hidden>
                     {["１", "２", "３"][i] ?? i + 1}
@@ -131,30 +200,25 @@ function Home() {
             </ol>
           </section>
 
-          {/* Trust points as stickers stuck slightly askew. */}
-          <ul className="mt-12 grid gap-5 sm:grid-cols-3">
-            {f.trust.map(([title, desc], i) => {
-              const Icon = [ShieldCheck, Heart, Languages][i] ?? ShieldCheck;
-              return (
-                <li
-                  key={i}
-                  className={`relative washi-tape flex gap-3 rounded-2xl border-2 border-ink bg-card p-4 pt-5 shadow-sticker ${["-rotate-1", "rotate-1", "-rotate-[0.5deg]"][i] ?? ""} motion-reduce:rotate-0`}
-                >
-                  {i === 0 ? (
-                    <Seal className="mt-0.5" />
-                  ) : (
-                    <Icon className="mt-0.5 size-5 shrink-0 text-primary" aria-hidden />
-                  )}
-                  <div>
-                    <p className="font-bold">{title}</p>
-                    <p className="text-sm text-muted-foreground">{desc}</p>
-                  </div>
-                </li>
-              );
-            })}
-          </ul>
+          {/* The close: back to the finder. */}
+          <section className="relative mt-16 overflow-hidden rounded-3xl border-2 border-ink bg-card px-6 py-10 shadow-sticker-lg sm:px-12 sm:py-14 md:flex md:items-center md:justify-between md:gap-10">
+            <div className="pointer-events-none absolute inset-0 bg-ruled opacity-70" aria-hidden />
+            <div className="relative">
+              <h2 className="text-balance text-3xl font-black sm:text-5xl">{s.finalTitle}</h2>
+              <p className="mt-2 text-lg text-muted-foreground">{s.finalSub}</p>
+            </div>
+            <Button
+              asChild
+              size="lg"
+              className="relative mt-6 h-14 w-full shrink-0 px-8 text-base sm:w-auto md:mt-0"
+            >
+              <a href="#finder">
+                {s.finalCta} <ArrowUp className="size-5" />
+              </a>
+            </Button>
+          </section>
 
-          <div className="mt-14 flex flex-col items-start gap-4 rounded-3xl border-2 border-ink shadow-sticker-lg bg-primary bg-seigaiha px-6 py-7 text-primary-foreground sm:flex-row sm:items-center sm:justify-between">
+          <div className="mt-8 flex flex-col items-start gap-4 rounded-3xl border-2 border-ink shadow-sticker-lg bg-primary bg-seigaiha px-6 py-7 text-primary-foreground sm:flex-row sm:items-center sm:justify-between">
             <p className="text-lg">{f.tutorCta}</p>
             <Button asChild variant="accent" className="h-11 px-5 font-bold">
               <Link to="/for-tutors">
@@ -213,8 +277,9 @@ function MatchFlow() {
 
   return (
     <section
+      id="finder"
       aria-label={f.heroTitle}
-      className="relative washi-tape rounded-3xl border-2 border-ink bg-card p-5 shadow-sticker-lg sm:p-7"
+      className="relative washi-tape scroll-mt-6 rounded-3xl border-2 border-ink bg-card p-5 shadow-sticker-lg sm:p-7"
     >
       <div className="mb-5 flex items-center justify-between gap-3">
         {step > 1 ? (
