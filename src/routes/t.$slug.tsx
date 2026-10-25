@@ -12,7 +12,6 @@ import {
   MapPin,
   MessageCircle,
   MessageSquareQuote,
-  ShieldCheck,
   Sparkles,
   Target,
   Trophy,
@@ -136,7 +135,6 @@ function TutorPage() {
       <section className="overflow-hidden rounded-3xl border-2 border-ink bg-card shadow-sticker-lg" aria-labelledby="tutor-name">
         <div className={`relative h-24 overflow-hidden border-b-2 border-ink ${LINE_BLOCK[subjectColor(p.subjects[0])]}`}>
           <div className="absolute inset-0 bg-grid opacity-60" aria-hidden />
-          <span className="absolute -top-4 right-3 font-display text-8xl font-black leading-none opacity-20" aria-hidden>塾</span>
         </div>
         <div className="-mt-12 space-y-3 px-5 pb-5">
           <div className="relative size-24 overflow-hidden rounded-full border-[3px] border-ink bg-secondary shadow-sticker">

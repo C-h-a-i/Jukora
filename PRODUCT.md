@@ -37,14 +37,14 @@ Proof that comes from real fee records, not from what tutors say about themselve
 - Jukora is free. A paid plan exists behind an admin-only database switch (`app_settings.billing_enabled`); never write "free for now", just "free".
 - Stack: React 19, TanStack Router/Start, Tailwind, shadcn/ui (Radix), Supabase. Rules in `AGENTS.md` are binding (route files export only `Route`, self-hosted fonts, on-demand kn/hi text, lazy ad videos, outbound links use `SITE_URL`).
 - Terminology: UI says "Area" (stored as `societies`); "tutor", "student", "parent", "enquiry", "fees", "reminder".
-- Undecided: whether the remaining decorative 塾 watermarks (homepage hero, For Tutors hero, tutor page header) stay; Kannada/Hindi voiceover for the ads; moving off Lovable (only after ~50 tutors).
+- Undecided: Kannada/Hindi voiceover for the ads; moving off Lovable (only after ~50 tutors).
 
 ## Brand Commitments
 
 - Name **Jukora**, lowercase wordmark whose "j" dot is the vermilion seal with a tick (`src/lib/logo.ts`, `<Logo />` in `src/components/Brand.tsx`). Keep it.
 - **The seal means verified.** `<Seal />` stamps only numbers proven by fee records; self-reported claims stay unstamped. The vermilion seal colour is reserved for the seal and the logo dot.
 - **Copy is short and plain**, in all three languages.
-- No Japanese characters in new brand work (logo, ads).
+- No Japanese characters anywhere on the site.
 
 ## Evidence on Hand
 

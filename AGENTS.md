@@ -27,7 +27,7 @@
 - Brand is **Jukora** (jukora.in). The logo is the lowercase wordmark whose "j" dot is the vermilion seal with a tick; it is vector data in `src/lib/logo.ts`, drawn by `<Logo />` in `src/components/Brand.tsx` and by `brand()` in `src/lib/poster.ts` (Path2D). Icons/favicon/OG image in `public/` are rendered from the same shapes. `<Seal />` is the verified-proof stamp; the vermilion `seal` colour is only for the seal/logo dot. Keep internal storage keys (`feebook-*`) as they are.
 
 ## Speed rules
-- Fonts are self-hosted in `public/fonts` with `@font-face` in `src/fonts.css` (Latin subsets of the Zen fonts, plus tiny files for 塾 and １２３ only). Don't add Google Fonts links back: the Japanese stylesheet alone was 171 KB. If a new Japanese character is used, add its Fontsource chunk with a narrow `unicode-range`.
+- Fonts are self-hosted in `public/fonts` with `@font-face` in `src/fonts.css` (Latin subsets of the Zen fonts; no Japanese characters are used). Don't add Google Fonts links back: the Japanese stylesheet alone was 171 KB. If a new Japanese character is used, add its Fontsource chunk with a narrow `unicode-range`.
 - Noto Kannada/Devanagari are only in the font stack on Kannada/Hindi pages (`:root:lang(kn|hi)` in styles.css).
 - Kannada and Hindi text live in `src/lib/i18n-kn.ts` and `src/lib/i18n-hi.ts` and load on demand (`loadLang`). Read text through `useT()`/`getT()`; `DICT.kn`/`DICT.hi` are undefined until loaded. Server `head()` uses `DICT.en` only.
 - Server loaders must not wait long on the database for non-essential data: use `fetchBillingEnabledQuick()` (300 ms cap) in loaders.

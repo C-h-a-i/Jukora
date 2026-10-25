@@ -719,3 +719,13 @@ break Lovable's sync.
 ## New logo
 - Logo B: "jukora" in Zen Maru Gothic Black outlines with the dot of the j replaced by the vermilion tick seal (no Japanese characters). Vector data in `src/lib/logo.ts`; header logo, poster/link-preview canvas logo, favicon (SVG + ICO), app icons (192, 512, maskable, Apple) and the default link-preview image all use it.
 - Homepage hero stamp now shows the tick instead of 塾.
+
+## Feature showcases, critiques and an audit (25 Oct 2026)
+- **Design docs.** PRODUCT.md (who Jukora is for) and DESIGN.md ("The Study Notebook": paper, ink outlines, hard sticker shadows, one yellow call to action, the seal only for proof), with `.impeccable/design.json`.
+- **Homepage.** Wider, two-column hero on desktop with the trust points; the finder shows your answers as chips you can tap to change, short class labels, keeps itself in view on phones and moves focus to each new question, and says when a typed subject can't be read. Five feature chapters with labelled "Example" scenes built from the app's own text, a "Start the 5 questions" link, "Why a tutor near you?" above the video, and a calm closing card with the one yellow "Start now". Subtitle no longer promises tutors that aren't there yet.
+- **For Tutors.** A notebook contents page of all 13 features; three parts (Get students, Get paid on time, Run your tuition) that open as divider pages and close with the sign-up button and a part-specific note; lighter features shown side by side on wider screens and as one "Also in this part" list on phones; a reassurance row under the hero button; Example stickers on the phone and the listing scene, and the star line no longer carries the seal; deeper yellow hero in dark mode.
+- **Everywhere.** Grid paper visible in light and dark mode; branded 404 page in three languages; restyled server-error page; missing-tutor page has a real heading; focus ring on the profile link field; sign-in tab title follows the page; the last 塾 watermark and its two font files removed.
+- **Speed.** The Supabase client loads on first use (lazy sign-in middleware in `src/lib/auth-middleware.ts`, loaders, school search, billing check). First-load JavaScript is about 169 KB gzipped, down from about 225 KB.
+- Checks: 80 tests, build, axe with zero violations on the public pages in light and dark, no sideways scroll at 375 px in en/kn/hi.
+- Still to do: native proofreading of the new Kannada and Hindi copy; check the finder's scroll-into-view on a real phone.
+

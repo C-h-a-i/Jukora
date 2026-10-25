@@ -8,7 +8,7 @@ import { useT } from "@/lib/i18n";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { useAppData, useWriteGuard } from "@/lib/app-data";
-import { ordinal, rupees } from "@/lib/format";
+import { rupees } from "@/lib/format";
 import { LINE_BLOCK, LINE_EDGE, subjectColor } from "@/lib/subject-colors";
 import { StatusPill } from "@/components/fee-actions";
 import { buildMonthRows, monthKey } from "@/lib/fees";

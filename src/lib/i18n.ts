@@ -110,7 +110,6 @@ const en = {
 
   // landing
   signIn: "Sign in",
-  videoParentsTitle: "See Jukora in 30 seconds",
   videoTutorsTitle: "How Jukora gets you more students",
   videoParentsAlt: "Short video: why a local tutor beats a crowded batch, and how Jukora shows which tutors families from your child's school trust.",
   videoTutorsAlt: "Short video: how Jukora brings tutors more students, and handles fee reminders, UPI links and receipts.",
@@ -207,52 +206,35 @@ const en = {
   },
   // Homepage feature showcase (parents)
   sp: {
-    contentsTitle: "Everything you get, free",
-    contentsSub: "No sign-up and nothing to pay. Tap any line to see it.",
     example: "Example",
     fit: {
-      nav: "See why each tutor fits",
       title: "Know why a tutor fits before you call",
       sub: "Tutors are ranked for your child: who already teaches children from your school or area, who suits your child's level, and who fits your budget.",
       points: ["The reasons are written on every tutor", "Close matches when nothing fits exactly"],
     },
     proof: {
-      nav: "Proof you can trust",
       title: "Proof, not promises",
       sub: "A seal means Jukora worked it out from the tutor's real fee records. Reviews come only from parents who pay the tutor.",
       points: ["How long students stay, from real records", "Anything else is marked as the tutor's own words"],
     },
     compare: {
-      nav: "Shortlist and compare",
       title: "Shortlist, then compare side by side",
       sub: "Save the tutors you like and compare up to 3 at once.",
       points: ["Fees, experience and local students in one table", "See which tutors children come back to"],
     },
     whatsapp: {
-      nav: "Message tutors on WhatsApp",
       title: "Talk to tutors on WhatsApp",
       sub: "Add a few details and WhatsApp opens with your message ready. No account, no middleman, nothing to pay.",
       points: ["Your message tells the tutor what your child needs", "Or skip the form and message directly"],
     },
     request: {
-      nav: "Let tutors find you",
       title: "No good match? Let tutors find you",
       sub: "Tell us what you need once. Tutors who teach that subject and class see your request and can WhatsApp you.",
       points: ["Only matching tutors see it", "Deleted after 90 days"],
     },
     near: {
-      nav: "Tutors near your school",
-      title: "Tutors around your school and area",
-      sub: "Every Bengaluru area and school has its own page, so you can see who already teaches near you.",
       points: ["Search by school or by area", "For every class and subject"],
     },
-    lang: {
-      nav: "In your language",
-      title: "In English, ಕನ್ನಡ and हिन्दी",
-      sub: "Switch language at the top of any page. The questions, results and buttons change with you.",
-      points: [] as string[],
-    },
-    langSamples: ["Find the perfect tutor for your child", "ನಿಮ್ಮ ಮಗುವಿಗೆ ಸರಿಯಾದ ಟ್ಯೂಟರ್ ಹುಡುಕಿ", "अपने बच्चे के लिए सही ट्यूटर ढूंढें"],
     finalTitle: "Find a tutor in a minute",
     finalSub: "Five quick questions. No sign-up, and free for parents.",
     finalCta: "Start now",
@@ -354,8 +336,6 @@ const en = {
   },
   ex: {
     area: "Koramangala",
-    area2: "Indiranagar",
-    areas: ["Koramangala", "Indiranagar", "Whitefield", "Jayanagar", "JP Nagar", "Yelahanka"],
     school: "NPS Koramangala",
     tutors: ["Meera K.", "Rahul S.", "Priya N."],
     bestAt: ["Building basics", "Board exams", "Olympiads"],
@@ -690,12 +670,6 @@ const en = {
     mode: "Where should classes happen?",
     modes: { any: "Any", home: "At our home", centre: "At the tutor's place", online: "Online" } as Record<string, string>,
     showTutors: "Show tutors",
-    howTitle: "How it works",
-    howSteps: [
-      ["Tell us about your child", "School, class, subject and how they're doing."],
-      ["See tutors who fit", "Ranked by who already teaches your school or area, and who suits your child's level."],
-      ["Talk on WhatsApp", "Message tutors directly. No sign-up, nothing to pay."],
-    ] as [string, string][],
     trust: [
       ["Verified from real records", "Retention and local badges come from Jukora fee records, not tutors' claims."],
       ["Free for parents", "No account, no commission."],

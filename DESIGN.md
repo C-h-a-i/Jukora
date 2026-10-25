@@ -216,7 +216,7 @@ The For Tutors hero block uses `yuzu-hero`: full yuzu in light mode, a deeper yu
 
 ### Hierarchy
 - **Display** (900, 2.1rem on phones, 3rem from `sm`, line-height 1.08): the one h1 on marketing pages, balanced, centred inside the hero card. Kannada uses line-height 1.4, Hindi 1.3.
-- **Headline** (900, 1.875rem): section titles ("How it works", "See Jukora in 30 seconds"). App screen titles in the sticky header use 1.5rem at 900.
+- **Headline** (900, 1.875rem): section titles ("Why a tutor near you?", "Proof, not promises"). App screen titles in the sticky header use 1.5rem at 900.
 - **Title** (700, 1.25rem to 1.5rem): finder step questions, card headings.
 - **Body** (400, 1rem, max about 36rem in hero copy): descriptions and paragraphs. Inputs stay at 16px on phones so iOS does not zoom.
 - **Body Small** (400, 0.875rem, muted ink): card descriptions, help text. The most-used size in the app.
@@ -291,7 +291,7 @@ Chunky printed stickers that press flat.
 A vermilion rounded square with a white tick, tilted -6deg, 20px (14px small). It stamps verified lines on tutor pages ("Teaches 4 students from NPS"). On the homepage a 56px seal presses onto the hero card once (`animate-stamp`, 520ms, 350ms delay), the single orchestrated motion on the site.
 
 ### Contents Page (signature)
-The marketing pages open their feature list as a notebook contents page: a white sticker card with the sakura `card-index` margin rule, one ruled line per feature, each line a link to its chapter. Each line carries a small vertical index tab in a dye (one per line on the homepage, one per group on For Tutors, also on the group headings); chapters themselves carry no tab; hovering or focusing a line swipes a yuzu highlighter across the label (`highlighter` utility, 320ms ease-out). For Tutors groups lines under three headings (Get students in yuzu, Get paid on time in asagi, Run your tuition in matcha).
+For Tutors opens its feature list as a notebook contents page (the homepage, with only five chapters, goes straight to them): a white sticker card with the sakura `card-index` margin rule, one ruled line per feature, each line a link to its chapter. Each line carries a small vertical index tab in its group's dye, also shown on the group headings; chapters themselves carry no tab; hovering or focusing a line swipes a yuzu highlighter across the label (`highlighter` utility, 320ms ease-out). For Tutors groups lines under three headings (Get students in yuzu, Get paid on time in asagi, Run your tuition in matcha).
 
 ### Chapter
 One feature per chapter: a 900-weight heading, a muted lead and up to three bold points with matcha check discs, beside a product scene. Sides alternate on wide screens; scenes tilt ±0.7deg and every other one wears washi tape. Once per page a chapter sits on a flat band of ruled paper (`spread`: ink rules top and bottom, no corners or shadow) to break the rhythm. `stack` puts text above the scene for chapters shown side by side. `compact` marks a lighter feature: smaller title, shown two or three across on wider screens, and as text only on phones so long pages stay short.
@@ -326,7 +326,7 @@ White sticker card with washi tape across the top, slightly tilted, a seal or in
 ### Don't:
 - **Don't** use vermilion for anything except the seal and the logo dot: not for errors, badges or highlights.
 - **Don't** use blurred drop shadows or gradients on content surfaces.
-- **Don't** add new 塾 watermarks or other Japanese characters. The existing ones (homepage hero, For Tutors hero, tutor page header) are retiring.
+- **Don't** use 塾 or any other Japanese characters, as watermarks or anywhere else (the last ones were removed in Oct 2026).
 - **Don't** use the unused legacy patterns `bg-asanoha` and `divider-brush`, or the blurred `shadow-soft` / `shadow-lift`, in new work.
 - **Don't** show a subject colour without its name, or rely on colour alone for status.
 - **Don't** put fake tutors, counts or reviews into designs as if real; empty states stay honest.

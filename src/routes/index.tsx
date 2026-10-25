@@ -9,7 +9,6 @@ import {
   Heart,
   Languages,
   MapPin,
-  MessageCircle,
   Pencil,
   School,
   ShieldCheck,
