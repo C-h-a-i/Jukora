@@ -346,6 +346,11 @@ const en = {
     },
   },
   // Made-up names and places for the example scenes on the homepage and For Tutors (always labelled "Example").
+  nf: {
+    title: "Page not found",
+    body: "This page doesn't exist, or it has moved.",
+    metaTitle: "Page not found — Jukora",
+  },
   ex: {
     area: "Koramangala",
     area2: "Indiranagar",

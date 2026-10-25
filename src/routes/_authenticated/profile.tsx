@@ -332,7 +332,8 @@ function ProfilePage() {
 
           {/* Link */}
           <Section title={pf.linkTitle}>
-            <div className="flex items-center overflow-hidden rounded-md border bg-card">
+            {/* The input inside has no outline of its own, so the whole field shows keyboard focus. */}
+            <div className="flex items-center overflow-hidden rounded-md border bg-card focus-within:ring-2 focus-within:ring-ring focus-within:ring-offset-2">
               <span className="shrink-0 bg-secondary px-3 py-3 text-sm text-muted-foreground">jukora.in/t/</span>
               <input
                 value={p.slug ?? ""}

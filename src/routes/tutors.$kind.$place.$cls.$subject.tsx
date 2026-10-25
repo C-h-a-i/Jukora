@@ -7,9 +7,7 @@ import { SITE_URL } from "@/lib/config";
 import { gradeLabel, parseClassParam } from "@/lib/filters";
 import { DICT, useT } from "@/lib/i18n";
 import { LEVELS, type Level, type MatchQuery } from "@/lib/match";
-import { searchTutors } from "@/lib/search";
 import { subjectLabel } from "@/lib/subjects";
-import { supabase } from "@/lib/pending-database";
 
 // Search-engine landing pages: /tutors/school/<slug>/class-10/maths or /tutors/area/<slug>/... (optionally ?level=struggling).
 // Server-rendered. Placeholder places and pages with no tutors are served but marked noindex.
@@ -34,6 +32,8 @@ export const Route = createFileRoute("/tutors/$kind/$place/$cls/$subject")({
     if ((kind !== "school" && kind !== "society") || grade === null || !/^[a-z0-9_]{2,40}$/.test(subject) || !/^[a-z0-9-]{2,80}$/.test(params.place)) {
       throw notFound();
     }
+    // Loaders ship in the first-load bundle, so the database client is fetched here, when needed.
+    const [{ supabase }, { searchTutors }] = await Promise.all([import("@/lib/pending-database"), import("@/lib/search")]);
     const { data, error } = await supabase.rpc("get_place", { _kind: kind, _slug: params.place });
     if (error) throw error;
     const place = data as unknown as Place | null;

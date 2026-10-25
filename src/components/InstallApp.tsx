@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Download, Share, X } from "lucide-react";
-import { Card } from "@/components/AppShell";
+import { Card } from "@/components/AppCard";
 import { Button } from "@/components/ui/button";
 import { useT } from "@/lib/i18n";
 

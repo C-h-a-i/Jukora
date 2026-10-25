@@ -20,7 +20,6 @@ import {
 } from "lucide-react";
 import { useEffect, useState, type ReactNode } from "react";
 import { toast } from "sonner";
-import { supabase } from "@/lib/pending-database";
 import { Button } from "@/components/ui/button";
 import { EnquiryForm } from "@/components/EnquiryForm";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
@@ -38,6 +37,8 @@ export const Route = createFileRoute("/t/$slug")({
     const slug = params.slug.toLowerCase();
     // Unknown, unpublished or expired pages are a real 404 (not a 200 "not found" page) so Google drops them.
     if (!/^[a-z0-9-]{3,40}$/.test(slug)) throw notFound();
+    // Loaders ship in the first-load bundle, so the database client is fetched here, when needed.
+    const { supabase } = await import("@/lib/pending-database");
     const [{ data, error }, rv] = await Promise.all([
       supabase.rpc("get_public_profile", { _slug: slug }),
       supabase.rpc("get_public_reviews", { _slug: slug }).then(
@@ -116,7 +117,7 @@ function TutorPage() {
   // Count one view per visitor per day (only a hash of a random browser ID is stored; no IP addresses).
   useEffect(() => {
     const id = visitorId();
-    if (id) void supabase.rpc("record_profile_view", { _slug: p.slug, _visitor: id }).then(() => undefined);
+    if (id) void import("@/lib/pending-database").then(({ supabase }) => supabase.rpc("record_profile_view", { _slug: p.slug, _visitor: id }));
   }, [p.slug]);
   const url = `${SITE_URL}/t/${p.slug}`;
   const since = new Date(p.member_since).toLocaleDateString(locale, { month: "long", year: "numeric" });
@@ -348,7 +349,7 @@ function NotFoundPage() {
   return (
     <Shell>
       <div className="rounded-3xl border-2 border-ink bg-card shadow-sticker p-8 text-center">
-        <p className="font-display text-xl font-bold">{t.pf.notFoundTitle}</p>
+        <h1 className="font-display text-xl font-bold">{t.pf.notFoundTitle}</h1>
         <p className="mt-2 text-muted-foreground">{t.pf.notFoundBody}</p>
         <Link to="/" className="mt-4 inline-flex min-h-11 items-center font-semibold text-primary underline">
           {t.find.heroTitle}

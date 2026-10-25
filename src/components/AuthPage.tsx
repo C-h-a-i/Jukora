@@ -20,6 +20,10 @@ export function AuthPage() {
   const { t } = useT();
   const billing = useBillingEnabled();
   const [mode, setMode] = useState<"signup" | "signin">("signup");
+  // The browser tab names what the page is showing: creating an account or signing in.
+  useEffect(() => {
+    document.title = `${mode === "signup" ? (billing ? t.startTrialTitle : t.freeSignupTitle) : t.signIn} — Jukora`;
+  }, [mode, billing, t]);
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [busy, setBusy] = useState(false);

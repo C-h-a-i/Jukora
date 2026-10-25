@@ -1,5 +1,4 @@
 import { useQuery } from "@tanstack/react-query";
-import { supabase } from "@/lib/pending-database";
 
 /**
  * Is the paid plan switched on? Jukora is free while we onboard tutors.
@@ -13,6 +12,8 @@ const CACHE_MS = 60_000;
 
 export async function fetchBillingEnabled(): Promise<boolean> {
   if (cached && Date.now() - cached.at < CACHE_MS) return cached.value;
+  // Loaded on first use: page loaders call this, and they ship in the first-load bundle.
+  const { supabase } = await import("@/lib/pending-database");
   const { data, error } = await supabase.rpc("billing_status");
   if (error || !data) return false; // not cached: try again next time
   const value = data.enabled === true;

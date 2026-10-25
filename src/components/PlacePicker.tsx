@@ -1,6 +1,5 @@
 import { useEffect, useId, useState } from "react";
 import { Check, Loader2, MapPin, School } from "lucide-react";
-import { supabase } from "@/integrations/supabase/client";
 import { Input } from "@/components/ui/input";
 import { useT } from "@/lib/i18n";
 
@@ -65,6 +64,8 @@ export function PlacePicker({
     setLoading(true);
     const id = setTimeout(async () => {
       const fn = kind === "school" ? "find_schools" : "find_societies";
+      // The database client loads with the first search, not with the homepage.
+      const { supabase } = await import("@/integrations/supabase/client");
       const { data } = await supabase.rpc(fn, { _q: term, _limit: 6 });
       setRows((data as Row[] | null) ?? []);
       setLoading(false);
