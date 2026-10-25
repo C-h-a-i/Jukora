@@ -1,6 +1,6 @@
 import os, sys, subprocess, json
 from playwright.sync_api import sync_playwright
-D=os.path.dirname(os.path.abspath(__file__)); GS="/tmp/claude-0/-home-claude/64388e1e-5eee-5fb8-9bd6-22ea4c332904/scratchpad/fs/node_modules/gsap/dist/gsap.min.js"
+D=os.path.dirname(os.path.abspath(__file__)); GS=os.environ.get("GSAP_JS","node_modules/gsap/dist/gsap.min.js")  # local copy of gsap 3.12.5
 VP={"916":(540,960),"169":(960,540),"45":(540,675)}
 ad,f=sys.argv[1],sys.argv[2]; FPS=30; cues_only=len(sys.argv)>3
 with sync_playwright() as p:

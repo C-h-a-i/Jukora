@@ -7,7 +7,7 @@ from fontTools.pens.transformPen import TransformPen
 from fontTools.pens.boundsPen import BoundsPen
 
 D = os.path.dirname(os.path.abspath(__file__))
-F = "/tmp/claude-0/-home-claude/64388e1e-5eee-5fb8-9bd6-22ea4c332904/scratchpad/fs/node_modules/@fontsource/zen-maru-gothic/files/zen-maru-gothic-latin-900-normal.woff"
+F = os.environ.get("ZEN_MARU_WOFF", "node_modules/@fontsource/zen-maru-gothic/files/zen-maru-gothic-latin-900-normal.woff")
 font = TTFont(F); gs = font.getGlyphSet(); cmap = font.getBestCmap(); hmtx = font["hmtx"]
 TRACK = -22  # font units (1000 upem): slightly tight, like the canvas design
 INK, SEAL, AI, WHITE = "#141826", "#e0452b", "#2c3c8c", "#ffffff"

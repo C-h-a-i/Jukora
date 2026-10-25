@@ -8,7 +8,7 @@ import numpy as np
 import soundfile as sf
 
 D = os.path.dirname(os.path.abspath(__file__))
-TTS = "/tmp/claude-0/-home-claude/64388e1e-5eee-5fb8-9bd6-22ea4c332904/scratchpad/tts"
+TTS = os.environ.get("KOKORO_DIR", "tts")  # folder with kokoro-v1.0.onnx and voices-v1.0.bin
 GAP = 0.18   # pause between lines
 TAIL = 0.55  # hold after the last line before the next scene
 
