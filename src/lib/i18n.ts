@@ -257,6 +257,7 @@ const en = {
     finalSub: "Five quick questions. No sign-up, and free for parents.",
     finalCta: "Start now",
     startQuestions: "Start the 5 questions",
+    videoTitle: "Why a tutor near you?",
     navTutors: "For tutors",
     kgShort: "KG",
     noSubject: "Please type the subject in English letters, e.g. Physics.",

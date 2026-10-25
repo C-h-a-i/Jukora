@@ -170,6 +170,7 @@ const hi: Dict = {
     finalSub: "पांच छोटे सवाल। न साइन-अप, और माता-पिता के लिए मुफ्त।",
     finalCta: "अभी शुरू करें",
     startQuestions: "5 सवाल शुरू करें",
+    videoTitle: "पास का ट्यूटर क्यों?",
     navTutors: "ट्यूटर्स के लिए",
     kgShort: "केजी",
     noSubject: "विषय अंग्रेज़ी अक्षरों में लिखें, जैसे Physics.",
