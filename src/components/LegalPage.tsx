@@ -2,6 +2,7 @@ import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 import { Logo } from "@/components/Brand";
 import { Link } from "@tanstack/react-router";
 import type { ReactNode } from "react";
+import { OPERATOR_NAME, OPERATOR_URL } from "@/lib/config";
 import { useT } from "@/lib/i18n";
 
 /** Simple readable layout for the privacy policy and terms pages. */
@@ -30,6 +31,18 @@ export function LegalFooter() {
   const { t } = useT();
   return (
     <footer className="pb-8 text-center text-sm text-muted-foreground">
+      <p>
+        {t.madeBy[0]}
+        <a
+          href={OPERATOR_URL}
+          target="_blank"
+          rel="noopener author"
+          className="inline-flex min-h-11 items-center font-bold text-foreground underline"
+        >
+          {OPERATOR_NAME}
+        </a>
+        {t.madeBy[1]}
+      </p>
       © {new Date().getFullYear()} Jukora ·{" "}
       <Link to="/privacy" className="underline">
         {t.privacy}

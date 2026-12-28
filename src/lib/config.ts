@@ -8,8 +8,10 @@ export const SUPPORT_CONTACT = "WhatsApp +91 96061 00664";
 export const SUPPORT_WA_LINK = "https://wa.me/919606100664";
 /** Payment screenshots are emailed here. */
 export const ADMIN_EMAIL = "chaitanya.assudani@gmail.com";
-/** Shown on the privacy policy and terms pages. */
+/** Shown in the footer and on the privacy policy and terms pages. */
 export const OPERATOR_NAME = "Chaitanya Assudani";
+/** Linked from the "Made by" credit in the footer. */
+export const OPERATOR_URL = "https://github.com/C-h-a-i";
 export const SUPPORT_EMAIL = "chaitanya.assudani@gmail.com";
 
 /** Public site address, used for canonical links, sitemaps and share links. */

@@ -106,6 +106,8 @@ const en = {
   privacy: "Privacy",
   privacyPolicy: "Privacy Policy",
   terms: "Terms",
+  /** Footer credit: the text before and after the maker's name. */
+  madeBy: ["Made by ", ""] as [string, string],
   language: "Language",
 
   // landing

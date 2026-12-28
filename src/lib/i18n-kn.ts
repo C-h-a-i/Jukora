@@ -21,6 +21,7 @@ const kn: Dict = {
   privacy: "ಗೌಪ್ಯತೆ",
   privacyPolicy: "ಗೌಪ್ಯತಾ ನೀತಿ",
   terms: "ನಿಯಮಗಳು",
+  madeBy: ["ತಯಾರಿಸಿದವರು: ", ""] as [string, string],
   language: "ಭಾಷೆ",
 
   signIn: "ಸೈನ್ ಇನ್",

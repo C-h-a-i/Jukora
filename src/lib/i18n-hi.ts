@@ -21,6 +21,7 @@ const hi: Dict = {
   privacy: "प्राइवेसी",
   privacyPolicy: "प्राइवेसी पॉलिसी",
   terms: "शर्तें",
+  madeBy: ["", " ने बनाया"] as [string, string],
   language: "भाषा",
 
   signIn: "साइन इन",
